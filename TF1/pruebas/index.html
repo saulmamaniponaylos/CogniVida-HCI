@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pruebas de aceptación - CogniVida</title>
+  <link rel="icon" type="image/svg+xml" href="../iconos/favicon.svg">
+  <style>
+    body { margin: 0; padding: 2rem 4%; font-family: Arial, sans-serif; color: #1E293B; background: #F9FAFB; }
+    h1 { color: #0E5A8A; margin: 0 0 .5rem; }
+    p { max-width: 70ch; line-height: 1.5; }
+    button { min-height: 48px; padding: .6rem 1.4rem; font: inherit; font-weight: 700; color: #fff; background: #0E5A8A; border: 0; border-radius: 10px; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: default; }
+    button:focus-visible { outline: 3px solid #2563EA; outline-offset: 3px; }
+    #resumen { font-weight: 700; font-size: 1.1rem; }
+    table { width: 100%; border-collapse: collapse; background: #fff; font-size: .9rem; }
+    th, td { padding: .5rem; border: 1px solid #E2E8F0; text-align: left; vertical-align: top; }
+    th { background: #0E5A8A; color: #fff; }
+    tr.ok td:last-child { color: #166534; font-weight: 700; }
+    tr.falla td:last-child { color: #991B1B; font-weight: 700; }
+    iframe { width: 100%; height: 420px; margin-top: 1.5rem; border: 2px solid #E2E8F0; border-radius: 10px; }
+  </style>
+  <script src="pruebas.js" defer></script>
+</head>
+<body>
+  <h1>Pruebas de aceptación de CogniVida</h1>
+  <p>Ejecuta las 30 pruebas de aceptación de las HU core sobre la landing real (cargada abajo). Cada prueba realiza la acción del criterio de aceptación y compara el resultado obtenido con el esperado. Se reinician el avance del día y el tamaño de letra guardados para partir de un estado limpio.</p>
+  <p><button type="button" id="btn-ejecutar">Ejecutar las 30 pruebas</button></p>
+  <p id="resumen" role="status">Aún no se ejecutan las pruebas.</p>
+  <table id="resultados">
+    <thead><tr><th>ID prueba</th><th>HU</th><th>Criterio / escenario</th><th>Acción de prueba</th><th>Resultado esperado</th><th>Resultado obtenido</th><th>Estado</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <iframe id="landing" title="Landing page de CogniVida en prueba"></iframe>
+</body>
+</html>
