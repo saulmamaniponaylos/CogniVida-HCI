@@ -16,6 +16,8 @@
   const panel = document.querySelector('#cuidador');
   if (!panel) return;
 
+  // Ícono de línea del sprite de index.html
+  const ico = n => '<svg class="ico" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
   // Fecha local en formato AAAA-MM-DD (toISOString usaría UTC y en Perú cambiaría el día de noche)
   const isoLocal = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const DIAS = ['Lun.', 'Mar.', 'Mié.', 'Jue.', 'Vie.', 'Sáb.', 'Dom.'];
@@ -25,7 +27,11 @@
   // Estado compartido del panel (alimenta el calendario consolidado, HU-032)
   const estado = {
     turnos: ['Diego', 'Diego', 'Carmen', 'Carmen', 'Rosa', '', ''],
-    recordatorios: [{ actividad: 'Medicación (Donepezilo)', hora: '08:00', dias: [0, 1, 2, 3, 4, 5, 6] }],
+    recordatorios: [
+      { actividad: 'Medicación (Donepezilo)', hora: '08:00', dias: [0, 1, 2, 3, 4, 5, 6] },
+      { actividad: 'Hidratación y caminata ligera', hora: '10:00', dias: [0, 2, 4] },
+      { actividad: 'Almuerzo saludable', hora: '13:30', dias: [0, 1, 2, 3, 4] },
+    ],
     citas: [],
   };
 
@@ -35,11 +41,23 @@
     el.classList.toggle('error', !!error);
   }
 
+  // Ventanas: abrir, cerrar y avisar el resultado en la tarjeta
+  document.querySelectorAll('#cuidador [data-abrir]').forEach(b => b.addEventListener('click', () => document.querySelector(b.dataset.abrir).showModal()));
+  document.querySelectorAll('#cuidador dialog').forEach(d => d.addEventListener('click', e => { if (e.target.closest('[data-cerrar]')) d.close(); }));
+  function exito(form, idAviso, texto) {
+    const d = form.closest('dialog');
+    if (d && d.open) d.close();
+    document.querySelector(idAviso).textContent = texto;
+  }
+
   // ---------- HU-018: progreso simplificado ----------
   const progresoHoy = document.querySelector('#progreso-hoy-cuidador');
   function pintarResumen(resumen) {
     if (!resumen || !progresoHoy) return;
     progresoHoy.textContent = 'Hoy Elena completó ' + resumen.hechas + ' de ' + resumen.total + ' actividades.';
+    document.querySelector('#pct-hoy-cuidador').textContent = Math.round(resumen.hechas / resumen.total * 100) + '% hoy';
+    document.querySelector('#barras-cuidador').innerHTML = (window.cognividaSemana || []).map(d =>
+      '<div class="dia-barra' + (d.hoy ? ' hoy' : '') + '"><div class="barra-pista"><div class="barra-valor" style="height:' + Math.max(d.pct, 4) + '%"></div></div><p class="barra-etq">' + d.nombre + '</p></div>').join('');
   }
   pintarResumen(window.cognividaResumenDia);
   document.addEventListener('cognivida:actividades', e => pintarResumen(e.detail));
@@ -69,25 +87,39 @@
 
   // ---------- HU-023: solicitudes de apoyo recibidas ----------
   const listaSolicitudes = document.querySelector('#lista-solicitudes');
+  const numAvisos = document.querySelector('#num-avisos');
+  function contarAvisos() {
+    const n = listaSolicitudes.querySelectorAll('[data-atender]').length;
+    numAvisos.textContent = n;
+    numAvisos.hidden = !n;
+  }
   function agregarSolicitud(detalle) {
     const vacio = listaSolicitudes.querySelector('.vacio');
     if (vacio) vacio.remove();
     const li = document.createElement('li');
     li.className = 'solicitud';
-    li.innerHTML = '<p><strong>Elena necesita ayuda</strong> con «' + detalle.actividad + '» · ' + horaActual() + '</p>' +
-      '<p class="estado-solicitud estado-pendiente">Pendiente</p>' +
-      '<button type="button" class="boton" data-atender>Atender solicitud</button>';
+    li.innerHTML = '<div class="solicitud-cab"><span class="ficha-ico">' + ico('mano') + '</span><div class="solicitud-txt">' +
+      '<p class="solicitud-rotulo">SOLICITUD DE APOYO <span>' + (detalle.hace || horaActual()) + '</span></p>' +
+      '<p class="solicitud-titulo">Elena solicita asistencia</p>' +
+      '<p>Tiene dudas con el ejercicio «' + detalle.actividad + '».</p>' +
+      '<p class="estado-solicitud estado-pendiente">Pendiente de atención</p></div></div>' +
+      '<div class="solicitud-acc"><button type="button" class="boton" data-atender>' + ico('check') + ' Atender solicitud</button>' +
+      '<a class="boton neutro" href="tel:+51987654321">' + ico('telefono') + ' Llamar a tablet</a></div>';
     listaSolicitudes.prepend(li);
+    contarAvisos();
   }
+  agregarSolicitud({ actividad: 'Memoria visual', hace: 'Hace 3 min' });   // ejemplo del mockup
   document.addEventListener('cognivida:apoyo', e => agregarSolicitud(e.detail));
   listaSolicitudes.addEventListener('click', function (e) {
     const b = e.target.closest('[data-atender]');
     if (!b) return;
     const li = b.closest('li');
     const est = li.querySelector('.estado-solicitud');
-    est.textContent = '✔ Atendida por Diego a las ' + horaActual();
+    est.textContent = 'Atendida por Diego a las ' + horaActual();
     est.classList.replace('estado-pendiente', 'estado-administrado');
-    b.remove();
+    li.classList.add('atendida');
+    li.querySelector('.solicitud-acc').remove();
+    contarAvisos();
   });
 
   // ---------- HU-021: contactos SOS ----------
@@ -96,11 +128,16 @@
   const msgSos = document.querySelector('#msg-sos');
   function agregarContacto(nombre, relacion, telefono) {
     const li = document.createElement('li');
-    li.innerHTML = '<span><strong>' + nombre + '</strong> · ' + relacion + ' · ' + telefono + '</span>' +
-      '<a class="boton boton-sm" href="tel:+51' + telefono + '">Llamar</a>';
+    const emergencia = telefono.length < 9;
+    if (emergencia) li.className = 'emergencia';
+    li.innerHTML = '<span class="orden">' + (listaSos.children.length + 1) + '</span><span class="crece"><strong>' + nombre + '</strong><small>' +
+      (emergencia ? '' : telefono.replace(/(\d{3})(?=\d)/g, '$1 ') + ' · ') + relacion + '</small></span>' +
+      '<a class="boton secundario boton-sm" href="tel:' + (emergencia ? '' : '+51') + telefono + '">' + ico('telefono') + ' Llamar</a>';
     listaSos.appendChild(li);
   }
-  agregarContacto('Diego', 'Hijo', '987654321');
+  agregarContacto('Diego Martínez (tú)', 'Llamada directa', '987654321');
+  agregarContacto('Dr. Ricardo Galleno', 'Médico asignado', '912345678');
+  agregarContacto('SAMU 106 / Central RIS', 'Emergencias', '106');
   formSos.addEventListener('submit', function (e) {
     e.preventDefault();
     const nombre = formSos.querySelector('#sos-nombre').value.trim();
@@ -111,7 +148,8 @@
     if (!/^9\d{8}$/.test(telefono)) return avisar(msgSos, 'El celular debe tener 9 dígitos y empezar con 9.', true);
     agregarContacto(nombre, relacion, telefono);
     formSos.reset();
-    avisar(msgSos, '✔ Contacto agregado. Aparecerá en el botón SOS de la tablet de Elena.');
+    avisar(msgSos, '');
+    exito(formSos, '#ok-sos', 'Contacto agregado. Aparecerá en el botón SOS de la tablet de Elena.');
   });
 
   // ---------- HU-022: recordatorios de rutina ----------
@@ -122,8 +160,8 @@
     listaRec.innerHTML = '';
     estado.recordatorios.slice().sort((a, b) => a.hora.localeCompare(b.hora)).forEach(r => {
       const li = document.createElement('li');
-      li.textContent = r.hora + ' · ' + r.actividad + ' · ' +
-        (r.dias.length === 7 ? 'todos los días' : r.dias.map(d => DIAS[d]).join(' '));
+      li.innerHTML = '<span class="ficha-ico azul">' + ico(/Medica/.test(r.actividad) ? 'pastilla' : /memoria/i.test(r.actividad) ? 'cerebro' : /Llamar/.test(r.actividad) ? 'telefono' : /Almuerzo/.test(r.actividad) ? 'cubiertos' : 'caminar') + '</span>' +
+        '<span class="crece"><small>' + r.hora + ' hrs</small><strong>' + r.actividad + '</strong><small>' + (r.dias.length === 7 ? 'Todos los días' : r.dias.map(d => DIAS[d]).join(' ')) + '</small></span>';
       listaRec.appendChild(li);
     });
   }
@@ -138,7 +176,8 @@
     formRec.reset();
     pintarRecordatorios();
     pintarCalendario();
-    avisar(msgRec, '✔ Recordatorio programado. La tablet de Elena lo mostrará a las ' + hora + '.');
+    avisar(msgRec, '');
+    exito(formRec, '#ok-recordatorio', 'Rutina guardada. La tablet de Elena la mostrará a las ' + hora + '.');
   });
 
   // ---------- HU-028: turnos de cuidado ----------
@@ -161,7 +200,7 @@
     if (libres.length) {
       avisar(msgTurnos, 'Turnos guardados. Atención: faltan responsables para ' + libres.join(', ') + '.', true);
     } else {
-      avisar(msgTurnos, '✔ Turnos guardados. Toda la semana tiene un responsable.');
+      avisar(msgTurnos, 'Turnos guardados. Toda la semana tiene un responsable.');
     }
   });
 
@@ -181,8 +220,8 @@
     estado.citas.slice().sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora)).forEach(c => {
       const li = document.createElement('li');
       const fecha = new Date(c.fecha + 'T00:00').toLocaleDateString('es-PE', { weekday: 'short', day: 'numeric', month: 'short' });
-      li.innerHTML = '<span><strong>' + c.especialidad + '</strong> · ' + fecha + ' · ' + c.hora + ' · ' + c.modalidad + '</span>' +
-        (c.modalidad === 'Teleconsulta' ? '<a class="boton boton-sm" href="#cuidador" data-tele>Unirse a la teleconsulta</a>' : '');
+      li.innerHTML = '<span class="ficha-ico azul">' + ico(c.modalidad === 'Teleconsulta' ? 'video' : 'estetoscopio') + '</span><span class="crece"><small>' + fecha + ' · ' + c.hora + ' hrs</small><strong>' + c.especialidad + '</strong><small>' + c.modalidad + '</small>' +
+        (c.modalidad === 'Teleconsulta' ? '<a class="boton boton-sm" href="#cuidador" data-tele>' + ico('video') + ' Unirse a la teleconsulta</a>' : '') + '</span>';
       listaCitas.appendChild(li);
     });
   }
@@ -198,12 +237,13 @@
     formCita.reset();
     pintarCitas();
     pintarCalendario();
-    avisar(msgCita, '✔ Cita registrada. Se enviará un aviso 24 horas antes.');
+    avisar(msgCita, '');
+    exito(formCita, '#ok-cita', 'Cita registrada. Se enviará un aviso 24 horas antes.');
   });
   listaCitas.addEventListener('click', function (e) {
     if (e.target.closest('[data-tele]')) {
       e.preventDefault();
-      avisar(msgCita, 'Simulación: aquí se abriría la sala de teleconsulta geriátrica.');
+      exito(formCita, '#ok-cita', 'Simulación: aquí se abriría la sala de teleconsulta geriátrica.');
     }
   });
 
@@ -220,10 +260,12 @@
     const vacio = listaAnimo.querySelector('.vacio');
     if (vacio) vacio.remove();
     const li = document.createElement('li');
-    li.innerHTML = '<strong>' + horaActual() + ' · ' + animo.value + '</strong> — ' + nota.replace(/</g, '&lt;');
+    const limpia = nota.replace(/</g, '&lt;');
+    li.innerHTML = '<span class="punto"></span><span class="crece"><strong>' + horaActual() + ' · ' + animo.value + '</strong>' + limpia + '</span>';
+    document.dispatchEvent(new CustomEvent('cognivida:animo', { detail: { hora: horaActual(), animo: animo.value, texto: limpia } }));
     listaAnimo.prepend(li);
     formAnimo.reset();
-    avisar(msgAnimo, '✔ Observación guardada. El profesional de salud la verá en el contexto familiar.');
+    avisar(msgAnimo, 'Observación guardada. El médico la verá en la bitácora del cuidador.');
   });
 
   // ---------- HU-032: calendario consolidado ----------
@@ -238,15 +280,26 @@
       const iso = isoLocal(fecha);
       const col = document.createElement('div');
       col.className = 'cal-dia' + (iso === hoyISO ? ' hoy' : '');
-      let html = '<p class="cal-titulo">' + d + ' ' + fecha.getDate() + '</p>' +
-        '<p class="cal-turno' + (estado.turnos[i] ? '' : ' libre') + '">' + (estado.turnos[i] ? 'Turno: ' + estado.turnos[i] : 'Sin responsable') + '</p>';
-      estado.recordatorios.filter(r => r.dias.includes(i)).forEach(r => { html += '<p class="cal-item">⏰ ' + r.hora + ' ' + r.actividad + '</p>'; });
-      estado.citas.filter(c => c.fecha === iso).forEach(c => { html += '<p class="cal-item cal-cita">🩺 ' + c.hora + ' ' + c.especialidad + '</p>'; });
+      const t = estado.turnos[i];
+      let html = '<p class="cal-titulo">' + d.toUpperCase() + '</p><p class="cal-num">' + String(fecha.getDate()).padStart(2, '0') + '</p>' +
+        '<span class="avatar t-' + (t ? t.toLowerCase() : 'libre') + '" aria-hidden="true">' + (t ? t[0] : '?') + '</span>' +
+        '<p class="cal-turno' + (t ? '' : ' libre') + '">' + (t || 'Sin responsable') + '</p>';
+      estado.recordatorios.filter(r => r.dias.includes(i)).sort((a, b) => a.hora.localeCompare(b.hora)).forEach(r => { html += '<p class="cal-item">' + r.hora + ' ' + r.actividad + '</p>'; });
+      estado.citas.filter(c => c.fecha === iso).forEach(c => { html += '<p class="cal-item cal-cita">' + c.hora + ' ' + c.especialidad + '</p>'; });
+      if (iso === hoyISO) document.querySelector('#turno-hoy-nombre').textContent = t || 'sin responsable';
       col.innerHTML = html;
       calendario.appendChild(col);
     });
   }
 
+  (function rango() {
+    const l = new Date();
+    l.setDate(l.getDate() - ((l.getDay() + 6) % 7));
+    const f = new Date(l);
+    f.setDate(l.getDate() + 6);
+    const largo = d => d.toLocaleDateString('es-PE', { day: 'numeric', month: 'long' });
+    document.querySelector('#cal-rango').textContent = 'Semana del ' + largo(l) + ' al ' + largo(f) + ' de ' + f.getFullYear();
+  })();
   pintarRecordatorios();
   pintarCitas();
   pintarCalendario();

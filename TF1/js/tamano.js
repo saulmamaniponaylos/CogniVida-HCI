@@ -56,7 +56,7 @@ if (botonGuardar) {
       localStorage.setItem(CLAVE_TAMANO, tamano);
     } catch (error) { /* sin almacenamiento: se aplica solo en esta visita */ }
 
-    mensaje.textContent = '✔ Cambios guardados: tamaño «' + NOMBRES[tamano] + '» aplicado a toda la página.';
+    mensaje.textContent = 'Cambios guardados: tamaño «' + NOMBRES[tamano] + '» aplicado a toda la página.';
   });
 
   // «Restablecer»: volver a Normal y borrar la preferencia (escenario adicional)

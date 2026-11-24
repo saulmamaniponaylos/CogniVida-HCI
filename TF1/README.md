@@ -17,16 +17,10 @@ TF1/
 ├── index.html            Landing con los tres módulos y las 30 HU core
 ├── recursos.html         Video y guía de uso (usa ../videos/presentacion.mp4 de la raíz)
 ├── confirmacion.html     Confirmación de la solicitud (HU-008)
-├── css/estilos.css       Paleta AAA, componentes y media queries (900, 600, 400 y 360 px)
+├── css/estilos.css       Paleta, componentes de los mockups y media queries (1000, 900, 760, 600 px y menos)
 ├── js/                   Un archivo por módulo, JavaScript puro con defer
 ├── imagenes/, iconos/    Recursos gráficos y favicon
-├── pruebas/              Pruebas de aceptación automatizadas (abrir y pulsar «Ejecutar»)
-└── docs/
-    ├── Informe_Final_CogniVida_TF1.docx / .pdf
-    ├── Presentacion_Final_CogniVida_TF1.pptx / .pdf
-    ├── upc-pre-202620-1ASI0784-15280-CogniVida-Participacion-TB2.docx
-    ├── capturas/         Capturas de escritorio y celular usadas en el informe
-    └── validacion/       Protocolo, Excel SUS por segmento, importador de Forms y QR
+└── pruebas/              Pruebas de aceptación automatizadas (abrir y pulsar «Ejecutar»)
 ```
 
 `TF1` no contiene videos ni otros archivos multimedia pesados.
@@ -44,18 +38,3 @@ porque el Final Project Handbook excluye las preferencias visuales.
 
 Las acciones son simulaciones con datos de ejemplo: no hay servidor. Solo el avance del día y el tamaño de letra
 se guardan en `localStorage` del navegador.
-
-## Validación con usuarios
-
-Pendiente de ejecución: 30 participantes (10 por segmento). Usar `docs/validacion/Protocolo_Validacion_Usuarios_TF1.docx`
-y, al terminar, importar las respuestas de Forms:
-
-```
-cd TF1/docs/validacion
-python importar_forms.py "Respuestas_Forms.xlsx"
-```
-
-## Entrega en el Aula Virtual
-
-Renombrar según la sección VII del Handbook: `upc-pre-202620-1ASI0784-15280-CogniVida-Informe-TB2` (.docx y .pdf)
-y `upc-pre-202620-1ASI0784-15280-CogniVida-Presentacion-TB2` (.pptx y .pdf).

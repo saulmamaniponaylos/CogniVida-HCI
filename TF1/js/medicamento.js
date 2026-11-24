@@ -47,7 +47,7 @@ botonDialogoConfirmar.addEventListener('click', function () {
   const hora = horaToma.textContent;
 
   // Estado «Administrado» en verde
-  estado.textContent = '✔ Administrado a las ' + hora;
+  estado.textContent = 'Administrado a las ' + hora;
   estado.classList.remove('estado-pendiente');
   estado.classList.add('estado-administrado');
   tarjeta.classList.add('confirmada');

@@ -10,38 +10,38 @@
 // Simulación con datos de ejemplo: el avance del día se guarda en localStorage.
 // ==========================================================
 (function () {
-  // PASO 1. Datos de ejemplo (rutina de Elena)
+  // Ícono de línea del sprite de index.html
+  const ico = n => '<svg class="ico" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
+  // PASO 1. Datos de ejemplo (rutina de Elena; mismas actividades de los mockups AM-03 y AM-04)
   const ACTIVIDADES = [
-    { id: 'memoria', hora: '09:00', nombre: 'Memoria visual', tipo: 'Ejercicio cognitivo',
-      objetivo: 'Entrenar la memoria encontrando parejas de tarjetas, sin límite de tiempo.',
-      pasos: ['Observa las 4 tarjetas con calma.', 'Cuando estés listo, tócalas para darles la vuelta.', 'Encuentra las parejas iguales.'],
+    { id: 'memoria', hora: '09:00', nombre: 'Ejercicio de memoria', tipo: 'Ejercicio cognitivo', icono: 'cerebro',
+      objetivo: 'Entrenar la memoria encontrando figuras iguales, sin límite de tiempo.',
+      pasos: ['Observa la figura de ejemplo.', 'Busca una figura igual entre las opciones.', 'Toca la figura que elegiste.'],
       enlace: '#orientador' },
-    { id: 'caminata', hora: '10:30', nombre: 'Caminata corta', tipo: 'Actividad física',
+    { id: 'lectura', hora: '11:00', nombre: 'Lectura breve', tipo: 'Actividad cotidiana', icono: 'libro',
+      objetivo: 'Leer unos minutos para ejercitar el lenguaje y la concentración.',
+      pasos: ['Elige una lectura que te guste.', 'Lee en voz alta durante 10 minutos.', 'Marca la actividad como completada.'],
+      enlace: null },
+    { id: 'caminata', hora: '12:00', nombre: 'Caminata corta', tipo: 'Actividad física', icono: 'caminar',
       objetivo: 'Mover el cuerpo 15 minutos para mejorar la circulación y el ánimo.',
-      pasos: ['Ponte zapatos cómodos.', 'Camina 15 minutos dentro de casa o en el parque.', 'Al volver, marca la actividad como hecha.'],
+      pasos: ['Ponte zapatos cómodos.', 'Camina 15 minutos dentro de casa o en el parque.', 'Al volver, marca la actividad como completada.'],
       enlace: null },
-    { id: 'almuerzo', hora: '13:00', nombre: 'Almuerzo saludable', tipo: 'Nutrición',
-      objetivo: 'Comer a la hora y con verduras, como recomienda el modelo LatAm-FINGERS.',
-      pasos: ['Sirve tu plato con verduras.', 'Toma un vaso de agua.', 'Marca la actividad al terminar.'],
-      enlace: null },
-    { id: 'orientacion', hora: '16:00', nombre: 'Ejercicio de orientación', tipo: 'Ejercicio cognitivo',
-      objetivo: 'Recordar el día, el lugar y tu rutina con preguntas sencillas.',
+    { id: 'atencion', hora: '15:00', nombre: 'Ejercicio de atención', tipo: 'Ejercicio cognitivo', icono: 'ojo',
+      objetivo: 'Entrenar la atención y la orientación con preguntas sencillas.',
       pasos: ['Lee o escucha cada pregunta.', 'Elige la respuesta que creas correcta.', 'Presiona «Terminar» para ver tu resultado.'],
       enlace: '#ejercicio' },
-    { id: 'llamada', hora: '18:00', nombre: 'Llamar a un familiar', tipo: 'Actividad social',
-      objetivo: 'Conversar unos minutos con alguien cercano.',
-      pasos: ['Elige a quién llamar.', 'Conversa sobre tu día.', 'Marca la actividad como hecha.'],
-      enlace: null },
   ];
+  // Hora en formato de 12 horas, como en los mockups
+  const hora12 = h => { const [a, b] = h.split(':').map(Number); return ((a + 11) % 12 + 1) + ':' + String(b).padStart(2, '0') + (a < 12 ? ' a. m.' : ' p. m.'); };
   // Rutina por día de la semana (0 = domingo). El domingo no tiene actividades.
   const RUTINA = {
     0: [],
-    1: ['memoria', 'caminata', 'almuerzo', 'orientacion', 'llamada'],
-    2: ['memoria', 'almuerzo', 'llamada'],
-    3: ['memoria', 'caminata', 'almuerzo', 'orientacion', 'llamada'],
-    4: ['orientacion', 'almuerzo', 'llamada'],
-    5: ['memoria', 'caminata', 'almuerzo', 'orientacion', 'llamada'],
-    6: ['caminata', 'almuerzo'],
+    1: ['memoria', 'lectura', 'atencion'],
+    2: ['memoria', 'lectura', 'atencion'],
+    3: ['memoria', 'lectura', 'caminata'],
+    4: ['memoria', 'lectura', 'atencion'],
+    5: ['memoria', 'lectura', 'caminata'],
+    6: ['lectura', 'caminata'],
   };
   const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   const DIAS_CORTOS = ['Dom.', 'Lun.', 'Mar.', 'Mié.', 'Jue.', 'Vie.', 'Sáb.'];
@@ -93,20 +93,19 @@
         const li = document.createElement('li');
         li.className = 'actividad' + (hecha ? ' hecha' : '');
         li.innerHTML =
-          '<div class="actividad-info">' +
-          '<p class="actividad-hora">' + act.hora + '</p>' +
+          '<div class="actividad-info"><span class="ficha-ico azul">' + ico(act.icono) + '</span><div>' +
           '<p class="actividad-nombre">' + act.nombre + '</p>' +
-          '<p class="actividad-estado">' + (hecha ? '✔ Hecha' : 'Pendiente') + '</p>' +
-          '</div>' +
+          '<p class="actividad-hora" data-hora="' + act.hora + '">Hora: ' + hora12(act.hora) + '</p></div></div>' +
+          '<p class="pildora actividad-estado ' + (hecha ? 'verde' : 'ambar') + '">' + ico(hecha ? 'check' : 'reloj') + ' ' + (hecha ? 'Completada' : 'Pendiente') + '</p>' +
           '<div class="actividad-acciones">' +
-          '<button type="button" class="boton secundario" data-ver="' + act.id + '">Ver actividad</button>' +
-          '<button type="button" class="boton" data-hecha="' + act.id + '" aria-pressed="' + hecha + '">' +
-          (hecha ? 'Deshacer' : 'Marcar como hecha') + '</button>' +
+          '<button type="button" class="boton" data-ver="' + act.id + '">Ver actividad</button>' +
+          '<button type="button" class="boton neutro" data-hecha="' + act.id + '" aria-pressed="' + hecha + '">' +
+          (hecha ? 'Deshacer' : 'Marcar como completada') + '</button>' +
           '</div>';
         lista.appendChild(li);
       });
     const total = idsHoy.length;
-    avance.textContent = 'Llevas ' + hechas.length + ' de ' + total + ' actividades hechas hoy.';
+    avance.textContent = 'Llevas ' + hechas.length + ' de ' + total + ' actividades completadas hoy.';
     pintarProgreso();
     // Aviso para el panel del cuidador (HU-018 / HU-026). Se guarda también en
     // window para que cuidador.js lo lea aunque se cargue después.
@@ -134,23 +133,23 @@
   });
 
   // PASO 4. HU-004: objetivo y pasos antes de comenzar
-  function mostrarDetalle(act) {
-    detalleTitulo.textContent = act.nombre + ' · ' + act.hora;
-    detalleTexto.textContent = act.tipo + '. ' + act.objetivo;
+  function mostrarDetalle(act, sinFoco) {
+    detalleTitulo.textContent = act.nombre;
+    detalleTexto.textContent = act.tipo + ' · ' + hora12(act.hora) + '. ' + act.objetivo;
     detallePasos.innerHTML = '';
-    act.pasos.forEach(p => {
+    act.pasos.forEach((p, i) => {
       const li = document.createElement('li');
-      li.textContent = p;
+      li.innerHTML = '<span class="num-paso" aria-hidden="true">' + (i + 1) + '</span><span>' + p + '</span>';
       detallePasos.appendChild(li);
     });
     if (act.enlace) {
       detalleComenzar.hidden = false;
       detalleComenzar.setAttribute('href', act.enlace);
-      detalleComenzar.textContent = 'Comenzar ' + act.nombre.toLowerCase();
+      detalleComenzar.textContent = 'Comenzar';
     } else {
       detalleComenzar.hidden = true;
     }
-    detalle.focus();
+    if (!sinFoco) detalle.focus();
   }
 
   // PASO 5. HU-007: rutina de los próximos 7 días con selector de días
@@ -163,8 +162,9 @@
       b.type = 'button';
       b.className = 'chip-dia';
       b.dataset.dia = d.getDay();
+      b.dataset.titulo = DIAS[d.getDay()].charAt(0).toUpperCase() + DIAS[d.getDay()].slice(1) + ' ' + d.getDate() + ' de ' + d.toLocaleDateString('es-PE', { month: 'long' }).toLowerCase();
       b.dataset.fecha = d.getDate() + ' ' + MESES_CORTOS[d.getMonth()];
-      b.textContent = (i === 0 ? 'Hoy' : DIAS_CORTOS[d.getDay()]) + ' ' + d.getDate() + ' ' + MESES_CORTOS[d.getMonth()];
+      b.textContent = (i === 0 ? 'Hoy' : DIAS_CORTOS[d.getDay()]) + ', ' + d.getDate() + ' ' + MESES_CORTOS[d.getMonth()];
       b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
       chips.appendChild(b);
     }
@@ -174,16 +174,20 @@
     chips.querySelectorAll('.chip-dia').forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
     const ids = RUTINA[chip.dataset.dia];
     rutinaDia.innerHTML = '';
+    document.querySelector('#rutina-titulo').textContent = chip.dataset.titulo;
     if (!ids.length) {
       const li = document.createElement('li');
       li.className = 'vacio';
-      li.textContent = 'No tienes actividades programadas para el ' + DIAS[chip.dataset.dia] + ' ' + chip.dataset.fecha + '.';
+      li.textContent = 'No tienes actividades programadas para el ' + DIAS[chip.dataset.dia] + ' ' + chip.dataset.fecha.replace(/\.$/, '') + '.';
       rutinaDia.appendChild(li);
       return;
     }
     ids.map(actividadPorId).sort((a, b) => a.hora.localeCompare(b.hora)).forEach(act => {
       const li = document.createElement('li');
-      li.textContent = act.hora + ' · ' + act.nombre;
+      li.className = 'actividad';
+      li.innerHTML = '<div class="actividad-info"><span class="ficha-ico azul">' + ico(act.icono) + '</span><div>' +
+        '<p class="actividad-nombre">' + act.nombre + '</p><p class="actividad-hora">' + hora12(act.hora) + '</p></div></div>' +
+        '<div class="actividad-acciones"><button type="button" class="boton" data-ver="' + act.id + '">Ver actividad</button></div>';
       rutinaDia.appendChild(li);
     });
   }
@@ -192,33 +196,46 @@
     if (chip) pintarRutina(chip);
   });
 
+  rutinaDia.addEventListener('click', function (evento) {
+    const ver = evento.target.closest('[data-ver]');
+    if (ver) mostrarDetalle(actividadPorId(ver.dataset.ver));
+  });
+
   // PASO 6. HU-011: progreso semanal (días anteriores con datos de ejemplo)
-  const EJEMPLO_SEMANA = [0.6, 1, 0.8, 0.4, 1, 0.5, 0];  // proporción hecha, lunes a domingo
+  const EJEMPLO_SEMANA = [1, 0.67, 1, 0.67, 1, 0.5, 0];  // proporción hecha, lunes a domingo
   function pintarProgreso() {
     barras.innerHTML = '';
-    const indiceHoy = (hoy.getDay() + 6) % 7;               // lunes = 0
+    const LETRAS = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
     let sumaHechas = 0, sumaTotal = 0;
-    ['Lun.', 'Mar.', 'Mié.', 'Jue.', 'Vie.', 'Sáb.', 'Dom.'].forEach((nombre, i) => {
-      const diaSemana = (i + 1) % 7;
-      const total = RUTINA[diaSemana].length || 0;
-      let hechasDia = 0;
-      if (i < indiceHoy) hechasDia = Math.round(total * EJEMPLO_SEMANA[i]);
-      if (i === indiceHoy) hechasDia = hechas.length;
-      const totalDia = i === indiceHoy ? idsHoy.length : total;
-      if (i <= indiceHoy) { sumaHechas += hechasDia; sumaTotal += totalDia; }
+    const dias = [];
+    for (let i = 6; i >= 0; i--) {                          // de hace 6 días a hoy
+      const f = new Date(hoy);
+      f.setDate(hoy.getDate() - i);
+      const dia = f.getDay();
+      const totalDia = i === 0 ? idsHoy.length : RUTINA[dia].length;
+      const hechasDia = i === 0 ? hechas.length : Math.round(totalDia * EJEMPLO_SEMANA[(dia + 6) % 7]);
+      sumaHechas += hechasDia;
+      sumaTotal += totalDia;
       const pct = totalDia ? Math.round((hechasDia / totalDia) * 100) : 0;
+      dias.push({ nombre: i === 0 ? 'Hoy' : LETRAS[dia], pct: pct, hoy: i === 0 });
       const col = document.createElement('div');
-      col.className = 'dia-barra' + (i === indiceHoy ? ' hoy' : '') + (i > indiceHoy ? ' futura' : '');
-      col.innerHTML = '<div class="barra-pista"><div class="barra-valor" style="height:' + pct + '%"></div></div>' +
-        '<p class="barra-etq">' + nombre + '</p><p class="barra-num">' + (i > indiceHoy ? '—' : hechasDia + '/' + totalDia) + '</p>';
+      col.className = 'dia-barra' + (i === 0 ? ' hoy' : '');
+      col.innerHTML = '<div class="barra-pista"><div class="barra-valor' + (pct ? '' : ' cero') + '" style="height:' + pct + '%"></div></div><p class="barra-etq">' + (i === 0 ? 'Hoy' : LETRAS[dia]) + '</p>';
       barras.appendChild(col);
-    });
-    barras.setAttribute('aria-label', 'Actividades hechas por día esta semana: ' + sumaHechas + ' de ' + sumaTotal + ' hasta hoy.');
+    }
+    let porHacer = 0;                                       // resto de la semana, hasta el domingo
+    for (let d = hoy.getDay() + 1; hoy.getDay() && d <= 6; d++) porHacer += RUTINA[d].length;
+    document.querySelector('#cifra-hechas').textContent = sumaHechas;
+    document.querySelector('#cifra-hoy').textContent = idsHoy.length - hechas.length;
+    document.querySelector('#cifra-semana').textContent = porHacer;
+    window.cognividaSemana = dias;      // lo usa el gráfico del panel del cuidador (HU-018)
+    barras.setAttribute('aria-label', 'Actividades completadas en los últimos 7 días: ' + sumaHechas + ' de ' + sumaTotal + '.');
     const pctSemana = sumaTotal ? Math.round((sumaHechas / sumaTotal) * 100) : 0;
-    mensajeProgreso.textContent = 'Esta semana completaste ' + sumaHechas + ' de ' + sumaTotal +
-      ' actividades (' + pctSemana + '%). ' + (pctSemana >= 70 ? '¡Excelente constancia!' : '¡Cada actividad cuenta, sigue así!');
+    mensajeProgreso.textContent = (pctSemana >= 60 ? '¡Vas muy bien esta semana!' : '¡Cada actividad cuenta, sigue así!') +
+      ' Completaste ' + sumaHechas + ' de ' + sumaTotal + '.';
   }
 
   pintarChips();
   pintarActividades();
+  mostrarDetalle(actividadPorId(idsHoy[0]), true);   // se muestra la primera actividad del día
 })();
