@@ -28,6 +28,8 @@
   <script src="js/adulto.js" defer></script>
   <script src="js/cuidador.js" defer></script>
   <script src="js/profesional.js" defer></script>
+  <!-- S14: asistente de navegación (Saul Mamani) -->
+  <script src="js/asistente.js" defer></script>
 </head>
 
 <body>
@@ -1046,6 +1048,75 @@
 
     </div>
   </footer>
+
+  <!-- S14 - Asistente de navegación (Saul Mamani). Código base de Gemini -->
+  <div id="asis-contenedor" class="asis-contenedor">
+    <!-- Barra de recuperación tras navegar -->
+    <div id="asis-barra-volver" class="asis-barra-volver caja-blanca" role="status" hidden>
+      <p id="asis-texto-volver" class="asis-texto-volver">Te moviste a otra sección.</p>
+      <button type="button" id="asis-btn-volver-flotante" class="boton secundario">Volver a donde estaba</button>
+      <button type="button" id="asis-btn-quedarme" class="boton neutro">Quedarme aquí</button>
+    </div>
+
+    <!-- Panel del asistente -->
+    <section id="asis-panel" class="tarjeta asis-panel" role="dialog" aria-modal="false" aria-labelledby="asis-titulo" hidden>
+      <header class="asis-encabezado">
+        <div>
+          <h2 id="asis-titulo" class="asis-titulo">Asistente de navegación</h2>
+          <span class="pildora azul">Solo ubica secciones</span>
+        </div>
+        <button type="button" id="asis-btn-cerrar" class="boton neutro asis-btn-cerrar" aria-label="Cerrar asistente">Cerrar</button>
+      </header>
+
+      <!-- Transparencia -->
+      <div class="nota-azul asis-transparencia">
+        <p><strong>Cómo funciona:</strong> respondo por palabras clave para llevarte a una sección de esta página. Puedo equivocarme. No soy una persona, no guardo lo que escribes y no doy consejos médicos.</p>
+      </div>
+
+      <div id="asis-aviso-soporte" class="nota-ambar" role="status" hidden></div>
+
+      <!-- Sugerencias rápidas -->
+      <div class="asis-sugerencias" role="group" aria-label="Opciones frecuentes">
+        <p class="asis-etiqueta">Toca una opción frecuente:</p>
+        <div class="asis-lista-sugerencias">
+          <button type="button" class="boton secundario asis-sugerencia" data-consulta="ver mis actividades">Ver mis actividades</button>
+          <button type="button" class="boton secundario asis-sugerencia" data-consulta="registrar una pastilla">Registrar una pastilla</button>
+          <button type="button" class="boton secundario asis-sugerencia" data-consulta="agrandar la letra">Agrandar la letra</button>
+          <button type="button" class="boton secundario asis-sugerencia" data-consulta="ver a un paciente">Ver a un paciente</button>
+          <button type="button" class="boton secundario asis-sugerencia" data-consulta="pedir ayuda">Pedir ayuda</button>
+        </div>
+      </div>
+
+      <form id="asis-formulario" class="asis-formulario" novalidate>
+        <label for="asis-entrada" class="asis-etiqueta">O escribe lo que buscas:</label>
+        <div class="asis-fila-entrada">
+          <input type="text" id="asis-entrada" class="asis-entrada" placeholder="Ejemplo: rutina, pastillas" autocomplete="off">
+          <button type="submit" id="asis-btn-buscar" class="boton">Buscar</button>
+        </div>
+      </form>
+
+      <div id="asis-respuesta" class="asis-respuesta" role="status" aria-live="polite">
+        <p>Elige una opción de arriba o escribe qué necesitas encontrar.</p>
+      </div>
+
+      <!-- Confirmación (control) -->
+      <div id="asis-confirmacion" class="asis-confirmacion" hidden>
+        <p id="asis-pregunta-confirmacion" class="asis-pregunta"></p>
+        <div class="asis-acciones-confirmacion">
+          <button type="button" id="asis-btn-si" class="boton">Sí, llévame</button>
+          <button type="button" id="asis-btn-no" class="boton neutro">No, gracias</button>
+        </div>
+      </div>
+
+      <!-- Recuperación dentro del panel -->
+      <div id="asis-recuperacion" class="asis-recuperacion" hidden>
+        <button type="button" id="asis-btn-volver-panel" class="boton secundario">Volver a donde estaba</button>
+      </div>
+    </section>
+
+    <!-- Botón fijo principal -->
+    <button type="button" id="asis-btn-abrir" class="boton asis-btn-abrir" aria-expanded="false" aria-controls="asis-panel">¿En qué te ayudo?</button>
+  </div>
 
 </body>
 </html>

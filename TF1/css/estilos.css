@@ -1263,3 +1263,56 @@ html[data-tamano="grande"]  { font-size: 131.25%; }  /* 21 px */
   .selector-tamano label { min-height: 96px; padding: .6rem .3rem; }
 }
 @media print { .cabecera { position: static; } }
+
+/* ==========================================================
+   S14 - Asistente de navegación - Saul Mamani (base de Gemini, adaptada)
+   ========================================================== */
+.asis-contenedor {
+  position: fixed; right: 20px; bottom: 20px; z-index: 90;   /* CAMBIO: debajo del encabezado (100) */
+  display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+  color: var(--azul-oscuro); pointer-events: none;           /* CAMBIO: el espacio vacío no bloquea la página */
+}
+.asis-contenedor > * { pointer-events: auto; }
+.asis-btn-abrir { min-height: 52px; padding: 12px 22px; border-radius: 999px; box-shadow: 0 6px 18px rgba(30, 41, 59, .28); }
+.asis-panel {
+  width: 420px; max-width: calc(100vw - 32px); max-height: calc(100vh - 240px); overflow-y: auto;
+  padding: 18px; border: 2px solid var(--azul-principal); box-shadow: 0 12px 28px rgba(30, 41, 59, .25);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.asis-panel > * { flex: none; }
+.asis-encabezado { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.asis-titulo { margin: 0 0 6px; font-size: 1.2rem; }
+.asis-btn-cerrar { min-height: 48px; min-width: 84px; padding: .4rem .9rem; }
+.asis-transparencia { margin: 0; font-weight: 400; }
+.asis-transparencia p, .asis-respuesta p { margin: 0; font-size: .92rem; line-height: 1.45; }
+.asis-etiqueta { display: block; margin: 0 0 8px; font-weight: 700; font-size: .92rem; }
+.asis-lista-sugerencias, .asis-acciones-confirmacion, .asis-opciones-rescate { display: flex; flex-wrap: wrap; gap: 8px; }
+.asis-opciones-rescate { margin-top: 8px; }
+.asis-panel .boton { min-height: 48px; padding: 8px 14px; font-size: .92rem; }
+.asis-fila-entrada { display: flex; gap: 8px; }
+.asis-entrada {
+  flex: 1; min-width: 0; min-height: 48px; padding: 10px 12px; font: inherit;
+  color: var(--azul-oscuro); background: var(--blanco); border: 2px solid var(--borde-fuerte); border-radius: 10px;
+}
+.asis-respuesta { padding: 12px; border: 1px solid #CBD5E1; border-radius: 10px; background: #F8FAFC; }
+.asis-respuesta.asis-exito { border-color: var(--verde-texto); color: var(--verde-texto); background: #F0FDF4; }
+.asis-respuesta.asis-aviso { border-color: #78350F; color: #78350F; background: #FEF3C7; }
+.asis-confirmacion { padding: 12px; border: 1px solid var(--azul-principal); border-radius: 10px; background: var(--fondo-azul); }
+.asis-pregunta { margin: 0 0 10px; font-weight: 700; }
+.asis-barra-volver { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 2px solid var(--verde-texto); box-shadow: 0 6px 16px rgba(30, 41, 59, .18); }
+.asis-barra-volver .boton { min-height: 48px; padding: .4rem 1rem; }
+.asis-texto-volver { margin: 0; font-size: .92rem; font-weight: 700; color: var(--verde-texto); }
+.asis-barra-volver > :last-child { margin: 0; }
+.asis-contenedor button:focus-visible, .asis-contenedor input:focus-visible { outline: 3px solid var(--azul-principal); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .asis-contenedor { right: 12px; left: 12px; bottom: 12px; align-items: stretch; }
+  .asis-btn-abrir { align-self: flex-end; }
+  .asis-panel { width: 100%; max-width: 100%; max-height: calc(100vh - 170px); padding: 14px; }
+  /* CAMBIO: en celular la barra es compacta y reemplaza al botón mientras está visible */
+  .asis-barra-volver { padding: 8px; gap: 8px; }
+  .asis-barra-volver .asis-texto-volver { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .asis-barra-volver .boton { flex: 1; padding: .3rem .5rem; font-size: .88rem; }
+  .asis-barra-volver:not([hidden]) ~ .asis-btn-abrir { display: none; }
+  .pie { padding-bottom: 6rem; }                              /* CAMBIO: el botón no tapa el pie */
+}
+@media print { .asis-contenedor { display: none; } }
