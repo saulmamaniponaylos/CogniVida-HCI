@@ -1,149 +1,129 @@
 <!DOCTYPE html>
+
 <html lang="es">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-  <title>CogniVida - ODS 3 Salud y Bienestar</title>
-  <meta name="description" content="CogniVida: estimulación cognitiva y monitoreo en el hogar para adultos mayores con Deterioro Cognitivo Leve, sus cuidadores y profesionales de la salud.">
-  <!-- PASO 1: conectar la hoja de estilos y el favicon -->
-  <link rel="stylesheet" href="css/estilos.css">
-  <link rel="icon" type="image/svg+xml" href="iconos/favicon.svg">
-  <!-- S11: menú ACME. defer espera a que el HTML esté listo antes de ejecutar el JS -->
-  <script src="js/menu.js" defer></script>
-  <!-- S11 - HU-005 (Saúl Mamani): recordatorio de actividad -->
-  <script src="js/recordatorio.js" defer></script>
-  <!-- S11 - HU-012 (Loy Abendaño): escuchar instrucciones -->
-  <script src="js/voz.js" defer></script>
-  <!-- S11 - HU-014 (Paulo Arana): retroalimentación del ejercicio -->
-  <script src="js/resultado.js" defer></script>
-  <!-- S11 - HU-016 (Luis Cruz): tamaño de los elementos -->
-  <script src="js/tamano.js" defer></script>
-  <!-- S11 - HU-027 (Erick Ticlla): confirmar toma de medicamento -->
-  <script src="js/medicamento.js" defer></script>
-  <!-- S11 - HU-008 (Fabrizio Aguirre): solicitar apoyo -->
-  <script src="js/apoyo.js" defer></script>
-  <!-- TF1: módulos que completan las 30 HU core -->
-  <script src="js/adulto.js" defer></script>
-  <script src="js/cuidador.js" defer></script>
-  <script src="js/profesional.js" defer></script>
-  <!-- S14: asistente de navegación (Saul Mamani) -->
-  <script src="js/asistente.js" defer></script>
-</head>
-
-<body>
-
-  <!-- ÍCONOS DE LÍNEA (estilo de los mockups). Se usan con <svg class="ico"><use href="#i-nombre"/></svg> -->
-  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
-    <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
-    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-    <symbol id="i-campana" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/></symbol>
-    <symbol id="i-ajustes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></symbol>
-    <symbol id="i-barras" viewBox="0 0 24 24"><path d="M6 20v-6M12 20V5M18 20v-9"/></symbol>
-    <symbol id="i-derecha" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-    <symbol id="i-check-circulo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16 9.8"/></symbol>
-    <symbol id="i-cerebro" viewBox="0 0 24 24"><path d="M12 5a3 3 0 0 0-5.8-1 3.5 3.5 0 0 0-2 5.6 3.6 3.6 0 0 0 .8 5.6A3.5 3.5 0 0 0 9 20a3 3 0 0 0 3-2.5zM12 5a3 3 0 0 1 5.8-1 3.5 3.5 0 0 1 2 5.6 3.6 3.6 0 0 1-.8 5.6A3.5 3.5 0 0 1 15 20a3 3 0 0 1-3-2.5z"/></symbol>
-    <symbol id="i-libro" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></symbol>
-    <symbol id="i-ojo" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
-    <symbol id="i-caminar" viewBox="0 0 24 24"><circle cx="13" cy="4" r="1.8"/><path d="M9 21l2.5-6L10 12l1-4.5 3.5 2 3 1.5M11 7.5L7.5 9.5 7 13M11.5 15l3.5 2.5V21"/></symbol>
-    <symbol id="i-cubiertos" viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 1-3.5 4-3.5 7 0 2 1.5 3 3.5 3"/></symbol>
-    <symbol id="i-volumen" viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4zM16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></symbol>
-    <symbol id="i-medalla" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
-    <symbol id="i-brujula" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
-    <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
-    <symbol id="i-usuario" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></symbol>
-    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4L2.5 20h19zM12 10v4.5M12 17.3v.2"/></symbol>
-    <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 20h16"/></symbol>
-    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-    <symbol id="i-telefono" viewBox="0 0 24 24"><path d="M5 4h4l1.5 5-2.5 1.5a11 11 0 0 0 5.5 5.5L15 13.5l5 1.5v4a1.5 1.5 0 0 1-1.5 1.5C10.5 20 4 13.5 3.5 5.5A1.5 1.5 0 0 1 5 4z"/></symbol>
-    <symbol id="i-sirena" viewBox="0 0 24 24"><path d="M7 18v-5a5 5 0 0 1 10 0v5M4 21h16v-3H4zM12 2v2.5M4 5.5l1.7 1.7M20 5.5l-1.7 1.7"/></symbol>
-    <symbol id="i-pastilla" viewBox="0 0 24 24"><path d="M10.5 20.5a4.950 4.950 0 0 1-7-7l10-10a4.950 4.950 0 0 1 7 7zM8.5 8.5l7 7"/></symbol>
-    <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
-    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.5l6-3v9l-6-3z"/></symbol>
-    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="i-mano" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 16.8v.2"/></symbol>
-    <symbol id="i-estetoscopio" viewBox="0 0 24 24"><path d="M6 3H4v6a5 5 0 0 0 10 0V3h-2M9 14v2a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="11.5" r="2.2"/></symbol>
-    <symbol id="i-cara-bien" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.8 2.3 2.5 4 2.5s3-.7 4-2.5M9 9.5v.2M15 9.5v.2"/></symbol>
-    <symbol id="i-cara-normal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 15h7M9 9.5v.2M15 9.5v.2"/></symbol>
-    <symbol id="i-cara-inquieta" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 15.5l2-1.5 2 1.5 2-1.5 2 1.5M9 9.5v.2M15 9.5v.2"/></symbol>
-    <symbol id="i-cara-triste" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 16.5c1-1.8 2.3-2.5 4-2.5s3 .7 4 2.5M9 9.5v.2M15 9.5v.2"/></symbol>
-  </svg>
-
-  <!-- ENCABEZADO FIJO (Estructura e integración: Saúl Mamani - Team Leader) -->
-  <header class="cabecera">
-    <div class="contenedor barra">
-
-      <!-- Marca: regresa al inicio. menu.js también cierra la navegación móvil -->
-      <a class="marca" href="#inicio" aria-label="CogniVida, ir al inicio">
-        <img src="imagenes/logo-mini.png" alt="" width="56" height="56">
-        <span>
-          <strong>CogniVida</strong>
-          <small>Estimulación cognitiva y monitoreo en el hogar</small>
-        </span>
-      </a>
-
-      <!-- MENÚ ACME ADAPTADO (S11). El botón controla la navegación con id="navegacion".
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CogniVida - ODS 3 Salud y Bienestar</title>
+<meta content="CogniVida: estimulación cognitiva y monitoreo en el hogar para adultos mayores con Deterioro Cognitivo Leve, sus cuidadores y profesionales de la salud." name="description"/>
+<!-- PASO 1: conectar la hoja de estilos y el favicon -->
+<link href="css/estilos.css" rel="stylesheet"/>
+<link href="iconos/favicon.svg" rel="icon" type="image/svg+xml"/>
+<!-- S11: menú ACME. defer espera a que el HTML esté listo antes de ejecutar el JS -->
+<script defer="" src="js/menu.js"></script>
+<!-- S11 - HU-005 (Saúl Mamani): recordatorio de actividad -->
+<script defer="" src="js/recordatorio.js"></script>
+<!-- S11 - HU-012 (Loy Abendaño): escuchar instrucciones -->
+<script defer="" src="js/voz.js"></script>
+<!-- S11 - HU-014 (Paulo Arana): retroalimentación del ejercicio -->
+<script defer="" src="js/resultado.js"></script>
+<!-- S11 - HU-016 (Luis Cruz): tamaño de los elementos -->
+<script defer="" src="js/tamano.js"></script>
+<!-- S11 - HU-027 (Erick Ticlla): confirmar toma de medicamento -->
+<script defer="" src="js/medicamento.js"></script>
+<!-- S11 - HU-008 (Fabrizio Aguirre): solicitar apoyo -->
+<script defer="" src="js/apoyo.js"></script>
+<!-- TF1: módulos que completan las 30 HU core -->
+<script defer="" src="js/adulto.js"></script>
+<script defer="" src="js/cuidador.js"></script>
+<script defer="" src="js/profesional.js"></script>
+<!-- S14: asistente de navegación (Saul Mamani) -->
+<script defer="" src="js/asistente.js"></script>
+<link href="css/portal.css" rel="stylesheet"/><script defer="" src="js/portal.js"></script></head>
+<body class="portal-v2">
+<!-- ÍCONOS DE LÍNEA (estilo de los mockups). Se usan con <svg class="ico"><use href="#i-nombre"/></svg> -->
+<svg aria-hidden="true" class="sprite" focusable="false" height="0" width="0">
+<symbol id="i-calendario" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></symbol>
+<symbol id="i-reloj" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></symbol>
+<symbol id="i-campana" viewbox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"></path></symbol>
+<symbol id="i-ajustes" viewbox="0 0 24 24"><circle cx="12" cy="12" r="3.2"></circle><circle cx="12" cy="12" r="7"></circle><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"></path></symbol>
+<symbol id="i-barras" viewbox="0 0 24 24"><path d="M6 20v-6M12 20V5M18 20v-9"></path></symbol>
+<symbol id="i-derecha" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></symbol>
+<symbol id="i-check" viewbox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></symbol>
+<symbol id="i-check-circulo" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.3l2.8 2.8L16 9.8"></path></symbol>
+<symbol id="i-cerebro" viewbox="0 0 24 24"><path d="M12 5a3 3 0 0 0-5.8-1 3.5 3.5 0 0 0-2 5.6 3.6 3.6 0 0 0 .8 5.6A3.5 3.5 0 0 0 9 20a3 3 0 0 0 3-2.5zM12 5a3 3 0 0 1 5.8-1 3.5 3.5 0 0 1 2 5.6 3.6 3.6 0 0 1-.8 5.6A3.5 3.5 0 0 1 15 20a3 3 0 0 1-3-2.5z"></path></symbol>
+<symbol id="i-libro" viewbox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"></path></symbol>
+<symbol id="i-ojo" viewbox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle></symbol>
+<symbol id="i-caminar" viewbox="0 0 24 24"><circle cx="13" cy="4" r="1.8"></circle><path d="M9 21l2.5-6L10 12l1-4.5 3.5 2 3 1.5M11 7.5L7.5 9.5 7 13M11.5 15l3.5 2.5V21"></path></symbol>
+<symbol id="i-cubiertos" viewbox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 1-3.5 4-3.5 7 0 2 1.5 3 3.5 3"></path></symbol>
+<symbol id="i-volumen" viewbox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4zM16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"></path></symbol>
+<symbol id="i-medalla" viewbox="0 0 24 24"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14L7 22l5-3 5 3-1.5-8"></path></symbol>
+<symbol id="i-brujula" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M15.5 8.5l-2 5-5 2 2-5z"></path></symbol>
+<symbol id="i-buscar" viewbox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l5 5"></path></symbol>
+<symbol id="i-usuario" viewbox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"></path></symbol>
+<symbol id="i-alerta" viewbox="0 0 24 24"><path d="M12 4L2.5 20h19zM12 10v4.5M12 17.3v.2"></path></symbol>
+<symbol id="i-descargar" viewbox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 20h16"></path></symbol>
+<symbol id="i-cerrar" viewbox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></symbol>
+<symbol id="i-telefono" viewbox="0 0 24 24"><path d="M5 4h4l1.5 5-2.5 1.5a11 11 0 0 0 5.5 5.5L15 13.5l5 1.5v4a1.5 1.5 0 0 1-1.5 1.5C10.5 20 4 13.5 3.5 5.5A1.5 1.5 0 0 1 5 4z"></path></symbol>
+<symbol id="i-sirena" viewbox="0 0 24 24"><path d="M7 18v-5a5 5 0 0 1 10 0v5M4 21h16v-3H4zM12 2v2.5M4 5.5l1.7 1.7M20 5.5l-1.7 1.7"></path></symbol>
+<symbol id="i-pastilla" viewbox="0 0 24 24"><path d="M10.5 20.5a4.950 4.950 0 0 1-7-7l10-10a4.950 4.950 0 0 1 7 7zM8.5 8.5l7 7"></path></symbol>
+<symbol id="i-tablet" viewbox="0 0 24 24"><rect height="19" rx="2" width="14" x="5" y="2.5"></rect><path d="M11 18.5h2"></path></symbol>
+<symbol id="i-video" viewbox="0 0 24 24"><rect height="12" rx="2" width="13" x="2.5" y="6"></rect><path d="M15.5 10.5l6-3v9l-6-3z"></path></symbol>
+<symbol id="i-mas" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+<symbol id="i-mano" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 16.8v.2"></path></symbol>
+<symbol id="i-estetoscopio" viewbox="0 0 24 24"><path d="M6 3H4v6a5 5 0 0 0 10 0V3h-2M9 14v2a5 5 0 0 0 10 0v-2"></path><circle cx="19" cy="11.5" r="2.2"></circle></symbol>
+<symbol id="i-cara-bien" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M8 14c1 1.8 2.3 2.5 4 2.5s3-.7 4-2.5M9 9.5v.2M15 9.5v.2"></path></symbol>
+<symbol id="i-cara-normal" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 15h7M9 9.5v.2M15 9.5v.2"></path></symbol>
+<symbol id="i-cara-inquieta" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M8 15.5l2-1.5 2 1.5 2-1.5 2 1.5M9 9.5v.2M15 9.5v.2"></path></symbol>
+<symbol id="i-cara-triste" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M8 16.5c1-1.8 2.3-2.5 4-2.5s3 .7 4 2.5M9 9.5v.2M15 9.5v.2"></path></symbol>
+</svg>
+<!-- ENCABEZADO FIJO (Estructura e integración: Saúl Mamani - Team Leader) -->
+<header class="cabecera">
+<div class="contenedor barra">
+<!-- Marca: regresa al inicio. menu.js también cierra la navegación móvil -->
+<a aria-label="CogniVida, ir al inicio" class="marca" href="#inicio">
+<img alt="" height="56" src="imagenes/logo-mini.png" width="56"/>
+<span>
+<strong>CogniVida</strong>
+<small>Estimulación cognitiva y monitoreo en el hogar</small>
+</span>
+</a>
+<!-- MENÚ ACME ADAPTADO (S11). El botón controla la navegación con id="navegacion".
            Un button ya funciona con clic, toque, Enter y barra espaciadora. -->
-      <button id="boton-menu" class="hamburguesa" type="button"
-              aria-controls="navegacion" aria-expanded="false" aria-label="Abrir menú">
-        <span class="lineas" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span id="texto-menu">Menú</span>
-      </button>
-
-      <nav id="navegacion" class="navegacion" aria-label="Navegación principal">
-        <!-- Lista horizontal en escritorio y vertical en celular -->
-        <ul class="menu">
-          <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#nosotros">Quiénes somos</a></li>
-          <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#mi-dia">Adulto mayor</a></li>
-          <li><a href="#cuidador">Cuidador</a></li>
-          <li><a href="#profesional">Profesional</a></li>
-          <li><a href="recursos.html">Video y guía</a></li>
-          <li>
-            <!-- details y summary abren el submenú vertical sin programar otro botón -->
-            <details id="probar" class="desplegable">
-              <summary>Probar</summary>
-              <ul class="submenu">
-                <li><a href="#actividades-hoy">Mis actividades de hoy</a></li>
-                <li><a href="#orientador">Elegir un ejercicio</a></li>
-                <li><a href="#ejercicio">Hacer el ejercicio</a></li>
-                <li><a href="#tamano">Ajustar el tamaño</a></li>
-                <li><a href="#medicamentos">Confirmar medicamento</a></li>
-                <li><a href="#contacto">Pedir apoyo</a></li>
-              </ul>
-            </details>
-          </li>
-        </ul>
-      </nav>
-
-    </div>
-  </header>
-
-  <!-- CONTENIDO PRINCIPAL -->
-  <main>
-
-    <!-- PRESENTACIÓN: imagen y texto en dos columnas -->
-    <section id="inicio" tabindex="-1" class="hero" aria-labelledby="titulo-inicio">
-
-      <!-- S11 - HU-005: banner de recordatorio (oculto al inicio, lo muestra recordatorio.js).
+<button aria-controls="navegacion" aria-expanded="false" aria-label="Abrir menú" class="hamburguesa" id="boton-menu" type="button">
+<span aria-hidden="true" class="lineas"><span></span><span></span><span></span></span>
+<span id="texto-menu">Menú</span>
+</button>
+<nav aria-label="Navegación principal" class="navegacion" id="navegacion">
+<!-- Lista horizontal en escritorio y vertical en celular -->
+<ul class="menu"><li><a href="#inicio">Inicio</a></li><li><a href="#nosotros">Quiénes somos</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#perfiles">Para quién es</a></li><li><a href="recursos.html">Video y guía</a></li><li><details class="desplegable" hidden="" id="probar"><summary>Probar</summary><ul class="submenu"></ul></details><a class="boton" href="#acceso">Iniciar sesión</a></li></ul>
+</nav>
+</div>
+</header><p class="aviso-portal" hidden="" id="aviso-portal" role="status"></p><div class="portal-bar" hidden="" id="barra-portal"><div class="contenedor portal-bar-inner"><div><span class="portal-kicker">COGNIVIDA · DEMOSTRACIÓN</span><strong id="portal-role"></strong></div><nav aria-label="Navegación del módulo" id="portal-nav"></nav><button class="boton secundario" id="salir-demo" type="button">Cerrar sesión</button></div></div>
+<!-- CONTENIDO PRINCIPAL -->
+<main><section class="seccion acceso-page" data-role="acceso" hidden="" id="acceso" tabindex="-1"><div class="contenedor"><a class="volver-publico" href="#inicio">← Volver al sitio</a><div class="acceso-head"><img alt="" height="72" src="imagenes/logo-mini.png" width="72"/><p class="portal-kicker">DEMO INTERACTIVA</p><h1>Bienvenido a CogniVida</h1><p>Selecciona el perfil con el que deseas ingresar. No necesitas una cuenta real.</p></div><div class="rol-grid" id="selector-perfiles"><button class="rol-card selector-rol" data-elegir="adulto" type="button"><span class="rol-icon"><svg aria-hidden="true" class="ico"><use href="#i-cerebro"></use></svg></span><strong>Adulto mayor</strong><span>Realiza actividades, ejercita tu memoria y consulta tu rutina a tu ritmo.</span><span class="rol-link">Continuar →</span></button><button class="rol-card selector-rol" data-elegir="cuidador" type="button"><span class="rol-icon"><svg aria-hidden="true" class="ico"><use href="#i-usuario"></use></svg></span><strong>Cuidador familiar</strong><span>Organiza medicamentos, turnos y alertas de tu familiar.</span><span class="rol-link">Continuar →</span></button><button class="rol-card selector-rol" data-elegir="profesional" type="button"><span class="rol-icon"><svg aria-hidden="true" class="ico"><use href="#i-estetoscopio"></use></svg></span><strong>Profesional de la salud</strong><span>Consulta pacientes, evolución cognitiva y reportes de seguimiento.</span><span class="rol-link">Continuar →</span></button></div><div class="login-card" hidden="" id="login-panel">
+<!-- Panel de marca del mockup WW-PS-01 (solo profesional) -->
+<aside class="login-marca" aria-hidden="true"><p class="login-marca-logo"><span class="logo-c blanco">C</span> CogniVida</p><p class="login-marca-lema">Plataforma de Estimulación y Detección Cognitiva</p><span class="login-marca-linea"></span><p>Portal exclusivo para profesionales de la salud. Seguimiento longitudinal, alertas clínicas y reportes de evolución en un solo lugar.</p></aside>
+<div class="login-lado">
+<button class="enlace cambiar-perfil" id="cambiar-perfil" type="button">← Cambiar perfil</button>
+<p class="logo-app login-logo"><span class="logo-c" aria-hidden="true">C</span> CogniVida</p>
+<h2 id="login-titulo">Ingresa a tu espacio</h2>
+<p id="login-desc" class="sub-app">Escribe tu correo y contraseña para continuar.</p>
+<form id="login-demo" novalidate>
+<label for="usuario-demo" id="login-etiqueta">Correo electrónico (obligatorio)</label>
+<input autocomplete="username" id="usuario-demo" type="email" required/>
+<label for="clave-demo" id="clave-etiqueta">Contraseña (obligatoria)</label>
+<div class="clave-row"><input autocomplete="current-password" id="clave-demo" required type="password" value="1234"/><button aria-pressed="false" class="boton neutro" id="ver-clave" type="button">Mostrar</button></div>
+<div class="login-extra"><label class="recordar" id="recordar-fila"><input id="recordar-demo" type="checkbox"/> Recordar sesión</label><button class="enlace" id="olvido-clave" type="button">¿Olvidaste tu contraseña?</button></div>
+<p hidden="" id="login-error" role="alert"></p>
+<p class="mensaje-estado" id="olvido-msg" role="status"></p>
+<button class="boton ancho login-enviar" type="submit"><svg aria-hidden="true" class="ico"><use href="#i-check"></use></svg> <span id="login-boton">Ingresar</span></button>
+</form>
+<p class="nota-azul login-ayuda" id="login-ayuda"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg> <span id="login-ayuda-txt">¿Necesitas ayuda? Pídele a tu cuidador que te acompañe.</span></p>
+<p class="nota-azul login-ssl" id="login-ssl"><svg aria-hidden="true" class="ico"><use href="#i-alerta"></use></svg> <span><strong>Datos protegidos</strong><br>Ley de Protección de Datos de Salud. En esta demostración no se envía ningún dato.</span></p>
+<p class="demo-ayuda">Demostración: los datos de prueba ya están escritos (contraseña <strong>1234</strong>). No ingreses datos ni contraseñas reales.</p>
+</div>
+</div><p class="demo-note">Prototipo académico · datos ficticios · sin autenticación real</p></div></section>
+<!-- PRESENTACIÓN: imagen y texto en dos columnas -->
+<section aria-labelledby="titulo-inicio" class="hero" data-role="publico" id="inicio" tabindex="-1">
+<!-- S11 - HU-005: banner de recordatorio (oculto al inicio, lo muestra recordatorio.js).
            role="alert" hace que el lector de pantalla lo anuncie cuando aparece. -->
-      <div id="banner-actividad" class="banner-recordatorio" role="alert">
-        <div class="contenedor banner-contenido">
-          <div class="banner-txt"><span class="ficha-ico ambar-fuerte"><svg class="ico" aria-hidden="true"><use href="#i-campana"/></svg></span><p><strong>Es hora de tu actividad</strong><br>Memoria visual · Hoy, 10:00 a. m.</p></div>
-          <div class="banner-acciones">
-            <a href="#orientador" id="btn-ver-actividad" class="boton">Ver actividad</a>
-            <button type="button" id="btn-cerrar-banner" class="boton secundario">Cerrar</button>
-          </div>
-        </div>
-      </div>
-      <div class="contenedor dos-columnas">
-        <div>
-          <p class="etiqueta">ODS 3 · Salud y Bienestar</p>
-          <h1 id="titulo-inicio">Bienvenidos a CogniVida</h1>
-          <p>
+
+<div class="contenedor dos-columnas">
+<div>
+<p class="etiqueta">ODS 3 · Salud y Bienestar</p>
+<h1 id="titulo-inicio">Una mente activa. Un cuidado más cercano.</h1>
+<p>
             Somos una plataforma web SaaS alineada con el
             ODS 3: Salud y Bienestar. Acompañamos a adultos
             mayores con Deterioro Cognitivo Leve (DCL), a sus
@@ -151,972 +131,793 @@
             salud mediante ejercicios de estimulación cerebral,
             alertas tempranas y reportes de evolución.
           </p>
-          <p class="acciones">
-            <a class="boton" href="#orientador">Probar un ejercicio</a>
-            <a class="boton secundario" href="recursos.html">Ver video y guía</a>
-          </p>
-        </div>
-        <img class="foto" src="imagenes/servicios.jpg"
-             alt="Adulto mayor realizando ejercicios cognitivos en una tablet">
-      </div>
-    </section>
-
-    <!-- QUIÉNES SOMOS (Saúl Mamani) -->
-    <section id="nosotros" tabindex="-1" class="seccion">
-      <div class="contenedor">
-
-        <h2>Quiénes somos</h2>
-
-        <p>
+<p class="acciones"><a class="boton" href="#acceso">Probar CogniVida</a><a class="boton secundario" href="recursos.html">Ver video y guía</a></p>
+</div>
+<img alt="Adulto mayor realizando ejercicios cognitivos en una tablet" class="foto" src="imagenes/servicios.jpg"/>
+</div>
+</section>
+<!-- QUIÉNES SOMOS (Saúl Mamani) -->
+<section class="seccion" data-role="publico" id="nosotros" tabindex="-1">
+<div class="contenedor">
+<h2>Quiénes somos</h2>
+<p>
           Somos un startup peruano que diseña soluciones digitales
           accesibles para reducir el impacto del Deterioro Cognitivo
           Leve y la sobrecarga de los cuidadores familiares.
         </p>
-
-        <div class="tarjetas dos">
-          <article class="tarjeta">
-            <h3>Nuestra misión</h3>
-            <p>
+<div class="tarjetas dos">
+<article class="tarjeta">
+<h3>Nuestra misión</h3>
+<p>
               Brindar soluciones tecnológicas innovadoras y accesibles de
               estimulación cognitiva y monitoreo en el hogar, promoviendo la
               autonomía del adulto mayor con Deterioro Cognitivo Leve y
               reduciendo la sobrecarga de cuidado en sus familias.
             </p>
-          </article>
-          <article class="tarjeta">
-            <h3>Nuestra visión</h3>
-            <p>
+</article>
+<article class="tarjeta">
+<h3>Nuestra visión</h3>
+<p>
               Ser el startup referente en el Perú y Latinoamérica en el
               desarrollo de soluciones digitales de salud y bienestar para
               la tercera edad.
             </p>
-          </article>
-        </div>
-
-        <img class="foto-equipo" src="imagenes/nosotros.png"
-             alt="Integrantes del equipo CogniVida: Saul Mamani, Luis Cruz, Loy Berry, Erick Ticlla, Lenin Aguirre y Paulo Arana">
-
-      </div>
-    </section>
-
-    <!-- SERVICIOS: tarjetas en tres columnas -->
-    <section id="servicios" tabindex="-1" class="seccion fondo">
-      <div class="contenedor">
-
-        <h2>Servicios</h2>
-
-        <p>
+</article>
+</div>
+<img alt="Integrantes del equipo CogniVida: Saul Mamani, Luis Cruz, Loy Berry, Erick Ticlla, Lenin Aguirre y Paulo Arana" class="foto-equipo" src="imagenes/nosotros.png"/>
+</div>
+</section>
+<!-- SERVICIOS: tarjetas en tres columnas -->
+<section class="seccion fondo" data-role="publico" id="servicios" tabindex="-1">
+<div class="contenedor">
+<h2>Servicios</h2>
+<p>
           Ofrecemos un módulo diferente para cada usuario, con
           interfaces de alta accesibilidad y baja carga cognitiva.
         </p>
-
-        <ul class="tarjetas">
-          <li class="tarjeta"><h3>Micro-ejercicios</h3><p>Ejercicios de memoria, atención y orientación para el adulto mayor.</p><span class="chip">Adulto mayor</span></li>
-          <li class="tarjeta"><h3>Rutina diaria</h3><p>Rutina diaria con recordatorios y lectura en voz alta.</p><span class="chip">Adulto mayor</span></li>
-          <li class="tarjeta"><h3>Panel del cuidador</h3><p>Panel móvil del cuidador con alertas de omisión y botón de ayuda.</p><span class="chip">Cuidador familiar</span></li>
-          <li class="tarjeta"><h3>Bitácora de medicamentos</h3><p>Bitácora de medicamentos compartida entre familiares.</p><span class="chip">Cuidador familiar</span></li>
-          <li class="tarjeta"><h3>Dashboard clínico</h3><p>Dashboard clínico con gráficos longitudinales y reportes PDF.</p><span class="chip">Profesional de la salud</span></li>
-        </ul>
-
-      </div>
-    </section>
-
-    <!-- TF1 - MÓDULO ADULTO MAYOR: HU-002, HU-003, HU-004, HU-006, HU-007, HU-011 (js/adulto.js) -->
-    <section id="mi-dia" tabindex="-1" class="seccion modulo">
-      <div class="contenedor">
-
-        <p class="etiqueta-modulo">Módulo · Adulto mayor</p>
-        <h2>Mi día en CogniVida</h2>
-        <p class="hu">HU-002 · HU-003 · HU-004 · HU-006 · HU-007 · HU-011</p>
-
-        <div class="pantallas">
-
-          <div class="columna">
-          <!-- HU-002: inicio con accesos grandes (mockup AM-02) -->
-          <div class="pantalla">
-            <p class="logo-app"><span class="logo-c" aria-hidden="true">C</span> CogniVida</p>
-            <h3 class="titulo-app">Hola, Elena</h3>
-            <p class="sub-app">Hoy es <span id="fecha-hoy"></span>. ¿Qué quieres hacer?</p>
-            <nav class="accesos" aria-label="Accesos del adulto mayor">
-              <a class="acceso" href="#actividades-hoy"><span class="ficha-ico azul"><svg class="ico" aria-hidden="true"><use href="#i-calendario"/></svg></span><span class="acceso-txt">Mis actividades</span><svg class="ico flecha" aria-hidden="true"><use href="#i-derecha"/></svg></a>
-              <a class="acceso" href="#rutina-semana"><span class="ficha-ico azul"><svg class="ico" aria-hidden="true"><use href="#i-reloj"/></svg></span><span class="acceso-txt">Mi rutina</span><svg class="ico flecha" aria-hidden="true"><use href="#i-derecha"/></svg></a>
-              <a class="acceso" href="#contacto"><span class="ficha-ico ambar"><svg class="ico" aria-hidden="true"><use href="#i-campana"/></svg></span><span class="acceso-txt">Solicitar apoyo</span><svg class="ico flecha" aria-hidden="true"><use href="#i-derecha"/></svg></a>
-              <a class="acceso" href="#tamano"><span class="ficha-ico azul"><svg class="ico" aria-hidden="true"><use href="#i-ajustes"/></svg></span><span class="acceso-txt">Configuración</span><svg class="ico flecha" aria-hidden="true"><use href="#i-derecha"/></svg></a>
-              <a class="acceso" href="#progreso-am"><span class="ficha-ico verde"><svg class="ico" aria-hidden="true"><use href="#i-barras"/></svg></span><span class="acceso-txt">Progreso</span><svg class="ico flecha" aria-hidden="true"><use href="#i-derecha"/></svg></a>
-            </nav>
-          </div>
-
-          <!-- HU-007: rutina de los próximos días (mockup AM-04) -->
-          <div id="rutina-semana" tabindex="-1" class="pantalla">
-            <h3 class="titulo-app">Mi rutina</h3>
-            <p class="sub-app">Selecciona un día para ver tus actividades</p>
-            <div id="chips-dias" class="chips-dias" role="group" aria-label="Elegir un día"></div>
-            <p id="rutina-titulo" class="rutina-titulo"></p>
-            <ul id="rutina-dia" class="lista-actividades" aria-live="polite"></ul>
-          </div>
-          </div>
-          <div class="columna">
-          <!-- HU-003 y HU-006: actividades del día y registro (mockup AM-03) -->
-          <div id="actividades-hoy" tabindex="-1" class="pantalla">
-            <h3 class="titulo-app">Mis actividades</h3>
-            <p id="avance-hoy" class="sub-app" role="status"></p>
-            <ul id="lista-actividades" class="lista-actividades"></ul>
-            <a class="boton secundario ancho" href="#orientador"><svg class="ico" aria-hidden="true"><use href="#i-cerebro"/></svg> Ejercicios disponibles</a>
-          </div>
-
-          <!-- Acceso a HU-008 (mockup AM-14); el envío se prueba en #contacto -->
-          <div class="pantalla">
-            <h3 class="titulo-app">Solicitar apoyo</h3>
-            <p class="sub-app fuerte">¿Quieres pedir ayuda a Diego?</p>
-            <div class="caja-blanca">
-              <div class="persona"><span class="avatar grande" aria-hidden="true">D</span><p><strong>Diego</strong><br><span class="txt-sec">Tu cuidador</span></p></div>
-              <p>Le enviaremos una solicitud de apoyo con la actividad que estás haciendo.</p>
-              <p class="nota-ambar"><svg class="ico" aria-hidden="true"><use href="#i-cerebro"/></svg> <span>Actividad: Memoria visual</span></p>
-            </div>
-            <a class="boton ancho" href="#contacto"><svg class="ico" aria-hidden="true"><use href="#i-campana"/></svg> Pedir apoyo</a>
-            <a class="boton secundario ancho" href="#inicio">Volver al inicio</a>
-          </div>
-          </div>
-          <div class="columna">
-          <!-- HU-004: instrucciones antes de comenzar (mockup AM-05) -->
-          <div id="detalle-actividad" tabindex="-1" class="pantalla detalle" aria-live="polite">
-            <h3 id="detalle-titulo" class="titulo-app">Elige una actividad</h3>
-            <p class="rotulo"><svg class="ico" aria-hidden="true"><use href="#i-cerebro"/></svg> Instrucciones</p>
-            <p id="detalle-texto" class="sub-app">Presiona «Ver actividad» para conocer su objetivo y sus pasos antes de empezar.</p>
-            <ol id="detalle-pasos" class="pasos"></ol>
-            <a id="detalle-comenzar" class="boton ancho" href="#orientador" hidden>Comenzar</a>
-            <a class="boton neutro ancho" href="#contacto"><svg class="ico" aria-hidden="true"><use href="#i-campana"/></svg> Solicitar apoyo</a>
-          </div>
-
-          <!-- HU-011: progreso semanal (mockup AM-12) -->
-          <div id="progreso-am" tabindex="-1" class="pantalla">
-            <h3 class="titulo-app">Mi progreso</h3>
-            <p class="sub-app">Resumen semanal</p>
-            <ul class="cifras">
-              <li><span class="ficha-ico verde"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="cifra-txt">Actividades completadas</span><strong id="cifra-hechas" class="c-verde">0</strong></li>
-              <li><span class="ficha-ico azul"><svg class="ico" aria-hidden="true"><use href="#i-reloj"/></svg></span><span class="cifra-txt">Pendientes de hoy</span><strong id="cifra-hoy" class="c-azul">0</strong></li>
-              <li><span class="ficha-ico ambar"><svg class="ico" aria-hidden="true"><use href="#i-campana"/></svg></span><span class="cifra-txt">Por hacer esta semana</span><strong id="cifra-semana" class="c-ambar">0</strong></li>
-            </ul>
-            <div class="caja-blanca">
-              <p class="caja-titulo">Últimos 7 días</p>
-              <div id="barras-progreso" class="barras" role="img"></div>
-            </div>
-            <p class="aviso-logro"><span class="ficha-ico ambar-fuerte"><svg class="ico" aria-hidden="true"><use href="#i-medalla"/></svg></span><span id="mensaje-progreso"></span></p>
-          </div>
-          </div>
-
-        </div>
-
-        <p class="limite">Simulación con una rutina de ejemplo. Lo que marques como completado se guarda solo en este navegador.</p>
-
-      </div>
-    </section>
-
-    <!-- HU-013 Seleccionar una actividad cognitiva (Paulo Arana)
+<ul class="tarjetas">
+<li class="tarjeta"><h3>Micro-ejercicios</h3><p>Ejercicios de memoria, atención y orientación para el adulto mayor.</p><span class="chip">Adulto mayor</span></li>
+<li class="tarjeta"><h3>Rutina diaria</h3><p>Rutina diaria con recordatorios y lectura en voz alta.</p><span class="chip">Adulto mayor</span></li>
+<li class="tarjeta"><h3>Panel del cuidador</h3><p>Panel móvil del cuidador con alertas de omisión y botón de ayuda.</p><span class="chip">Cuidador familiar</span></li>
+<li class="tarjeta"><h3>Bitácora de medicamentos</h3><p>Bitácora de medicamentos compartida entre familiares.</p><span class="chip">Cuidador familiar</span></li>
+<li class="tarjeta"><h3>Dashboard clínico</h3><p>Dashboard clínico con gráficos longitudinales y reportes PDF.</p><span class="chip">Profesional de la salud</span></li>
+</ul>
+</div>
+</section><section class="seccion" data-role="publico" id="perfiles" tabindex="-1"><div class="contenedor"><p class="portal-kicker">UNA PLATAFORMA, TRES EXPERIENCIAS</p><h2>Un espacio pensado para ti</h2><p>Elige cómo quieres conocer CogniVida.</p><div class="rol-grid"><article class="rol-card"><span class="rol-icon"><svg aria-hidden="true" class="ico"><use href="#i-cerebro"></use></svg></span><h3>Adulto mayor</h3><p>Realiza actividades, ejercita tu memoria y consulta tu rutina a tu ritmo.</p><a class="boton secundario" data-perfil="adulto" href="#acceso">Explorar mi espacio personal</a></article><article class="rol-card"><span class="rol-icon"><svg aria-hidden="true" class="ico"><use href="#i-usuario"></use></svg></span><h3>Cuidador familiar</h3><p>Organiza medicamentos, turnos y alertas de tu familiar.</p><a class="boton secundario" data-perfil="cuidador" href="#acceso">Explorar panel del cuidador</a></article><article class="rol-card"><span class="rol-icon"><svg aria-hidden="true" class="ico"><use href="#i-estetoscopio"></use></svg></span><h3>Profesional de la salud</h3><p>Consulta pacientes, evolución cognitiva y reportes de seguimiento.</p><a class="boton secundario" data-perfil="profesional" href="#acceso">Explorar panel clínico</a></article></div></div></section>
+<!-- TF1 - MÓDULO ADULTO MAYOR: HU-002, HU-003, HU-004, HU-006, HU-007, HU-011 (js/adulto.js) -->
+<section class="seccion modulo" data-role="adulto" hidden="" id="mi-dia" tabindex="-1"><div class="banner-recordatorio" id="banner-actividad" role="alert">
+<div class="contenedor banner-contenido">
+<div class="banner-txt"><span class="ficha-ico ambar-fuerte"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg></span><p><strong>Es hora de tu actividad</strong><br/>Memoria visual · Hoy, 10:00 a. m.</p></div>
+<div class="banner-acciones">
+<a class="boton" href="#orientador" id="btn-ver-actividad">Ver actividad</a>
+<button class="boton secundario" id="btn-cerrar-banner" type="button">Cerrar</button>
+</div>
+</div>
+</div>
+<div class="contenedor">
+<p class="etiqueta-modulo trazabilidad">Módulo · Adulto mayor</p>
+<h2>Mi día en CogniVida</h2>
+<p class="hu trazabilidad">HU-002 · HU-003 · HU-004 · HU-006 · HU-007 · HU-011</p>
+<div class="pantallas">
+<div class="columna">
+<!-- HU-002: inicio con accesos grandes (mockup AM-02) -->
+<div class="pantalla" data-pantalla="" id="adulto-inicio" tabindex="-1">
+<p class="logo-app"><span aria-hidden="true" class="logo-c">C</span> CogniVida</p>
+<h3 class="titulo-app">Hola, Elena</h3>
+<p class="sub-app">Hoy es <span id="fecha-hoy"></span>. ¿Qué quieres hacer?</p>
+<nav aria-label="Accesos del adulto mayor" class="accesos">
+<a class="acceso" href="#actividades-hoy"><span class="ficha-ico azul"><svg aria-hidden="true" class="ico"><use href="#i-calendario"></use></svg></span><span class="acceso-txt">Mis actividades</span><svg aria-hidden="true" class="ico flecha"><use href="#i-derecha"></use></svg></a>
+<a class="acceso" href="#rutina-semana"><span class="ficha-ico azul"><svg aria-hidden="true" class="ico"><use href="#i-reloj"></use></svg></span><span class="acceso-txt">Mi rutina</span><svg aria-hidden="true" class="ico flecha"><use href="#i-derecha"></use></svg></a>
+<a class="acceso" href="#contacto"><span class="ficha-ico ambar"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg></span><span class="acceso-txt">Solicitar apoyo</span><svg aria-hidden="true" class="ico flecha"><use href="#i-derecha"></use></svg></a>
+<a class="acceso" href="#tamano"><span class="ficha-ico azul"><svg aria-hidden="true" class="ico"><use href="#i-ajustes"></use></svg></span><span class="acceso-txt">Configuración</span><svg aria-hidden="true" class="ico flecha"><use href="#i-derecha"></use></svg></a>
+<a class="acceso" href="#progreso-am"><span class="ficha-ico verde"><svg aria-hidden="true" class="ico"><use href="#i-barras"></use></svg></span><span class="acceso-txt">Progreso</span><svg aria-hidden="true" class="ico flecha"><use href="#i-derecha"></use></svg></a>
+</nav>
+</div>
+<!-- HU-007: rutina de los próximos días (mockup AM-04) -->
+<div class="pantalla" data-pantalla="" id="rutina-semana" tabindex="-1">
+<h3 class="titulo-app">Mi rutina</h3>
+<p class="sub-app">Selecciona un día para ver tus actividades</p>
+<div aria-label="Elegir un día" class="chips-dias" id="chips-dias" role="group"></div>
+<p class="rutina-titulo" id="rutina-titulo"></p>
+<ul aria-live="polite" class="lista-actividades" id="rutina-dia"></ul>
+</div>
+</div>
+<div class="columna">
+<!-- HU-003 y HU-006: actividades del día y registro (mockup AM-03) -->
+<div class="pantalla" data-pantalla="" id="actividades-hoy" tabindex="-1">
+<h3 class="titulo-app">Mis actividades</h3>
+<p class="sub-app" id="avance-hoy" role="status"></p>
+<ul class="lista-actividades" id="lista-actividades"></ul>
+<a class="boton secundario ancho" href="#orientador"><svg aria-hidden="true" class="ico"><use href="#i-cerebro"></use></svg> Ejercicios disponibles</a>
+</div>
+<!-- Acceso a HU-008 (mockup AM-14); el envío se prueba en #contacto -->
+<div class="pantalla" data-pantalla="" id="adulto-apoyo-previo" tabindex="-1">
+<h3 class="titulo-app">Solicitar apoyo</h3>
+<p class="sub-app fuerte">¿Quieres pedir ayuda a Diego?</p>
+<div class="caja-blanca">
+<div class="persona"><span aria-hidden="true" class="avatar grande">D</span><p><strong>Diego</strong><br/><span class="txt-sec">Tu cuidador</span></p></div>
+<p>Le enviaremos una solicitud de apoyo con la actividad que estás haciendo.</p>
+<p class="nota-ambar"><svg aria-hidden="true" class="ico"><use href="#i-cerebro"></use></svg> <span>Actividad: Memoria visual</span></p>
+</div>
+<a class="boton ancho" href="#contacto"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg> Pedir apoyo</a>
+<a class="boton secundario ancho" href="#inicio">Volver al inicio</a>
+</div>
+</div>
+<div class="columna">
+<!-- HU-004: instrucciones antes de comenzar (mockup AM-05) -->
+<div aria-live="polite" class="pantalla detalle" data-pantalla="" id="detalle-actividad" tabindex="-1">
+<h3 class="titulo-app" id="detalle-titulo">Elige una actividad</h3>
+<p class="rotulo"><svg aria-hidden="true" class="ico"><use href="#i-cerebro"></use></svg> Instrucciones</p>
+<p class="sub-app" id="detalle-texto">Presiona «Ver actividad» para conocer su objetivo y sus pasos antes de empezar.</p>
+<ol class="pasos" id="detalle-pasos"></ol>
+<a class="boton ancho" hidden="" href="#orientador" id="detalle-comenzar">Comenzar</a>
+<a class="boton neutro ancho" href="#contacto"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg> Solicitar apoyo</a>
+</div>
+<!-- HU-011: progreso semanal (mockup AM-12) -->
+<div class="pantalla" data-pantalla="" id="progreso-am" tabindex="-1">
+<h3 class="titulo-app">Mi progreso</h3>
+<p class="sub-app">Resumen semanal</p>
+<ul class="cifras">
+<li><span class="ficha-ico verde"><svg aria-hidden="true" class="ico"><use href="#i-check"></use></svg></span><span class="cifra-txt">Actividades completadas</span><strong class="c-verde" id="cifra-hechas">0</strong></li>
+<li><span class="ficha-ico azul"><svg aria-hidden="true" class="ico"><use href="#i-reloj"></use></svg></span><span class="cifra-txt">Pendientes de hoy</span><strong class="c-azul" id="cifra-hoy">0</strong></li>
+<li><span class="ficha-ico ambar"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg></span><span class="cifra-txt">Por hacer esta semana</span><strong class="c-ambar" id="cifra-semana">0</strong></li>
+</ul>
+<div class="caja-blanca">
+<p class="caja-titulo">Últimos 7 días</p>
+<div class="barras" id="barras-progreso" role="img"></div>
+</div>
+<p class="aviso-logro"><span class="ficha-ico ambar-fuerte"><svg aria-hidden="true" class="ico"><use href="#i-medalla"></use></svg></span><span id="mensaje-progreso"></span></p>
+</div>
+</div>
+</div>
+<p class="limite">Simulación con una rutina de ejemplo. Lo que marques como completado se guarda solo en este navegador.</p>
+</div>
+</section>
+<!-- HU-013 Seleccionar una actividad cognitiva (Paulo Arana)
          Los radios y .resultados deben tener el MISMO padre (fieldset) -->
-    <section id="orientador" tabindex="-1" class="seccion">
-      <div class="contenedor">
-
-        <h2>Prueba: elige un ejercicio</h2>
-        <p class="hu">HU-013 · Seleccionar una actividad cognitiva</p>
-        <p>Toca una opción para ver en qué consiste el ejercicio y su nivel sugerido.</p>
-
-        <fieldset class="orientador">
-          <legend>¿Qué quieres entrenar hoy?</legend>
-
-          <input type="radio" id="memoria" name="ejercicio">
-          <label for="memoria"><span class="ficha-ico azul"><svg class="ico" aria-hidden="true"><use href="#i-cerebro"/></svg></span><span class="op-txt"><strong>Memoria visual</strong><small>Recuerda las imágenes</small></span><span class="pildora verde">Nivel FÁCIL</span></label>
-
-          <input type="radio" id="atencion" name="ejercicio">
-          <label for="atencion"><span class="ficha-ico azul"><svg class="ico" aria-hidden="true"><use href="#i-ojo"/></svg></span><span class="op-txt"><strong>Atención</strong><small>Encuentra la diferencia</small></span><span class="pildora ambar">Nivel MEDIO</span></label>
-
-          <input type="radio" id="orientacion" name="ejercicio">
-          <label for="orientacion"><span class="ficha-ico azul"><svg class="ico" aria-hidden="true"><use href="#i-brujula"/></svg></span><span class="op-txt"><strong>Orientación</strong><small>Día, fecha y rutina</small></span><span class="pildora verde">Nivel FÁCIL</span></label>
-
-          <div class="resultados">
-            <p class="pista">Aún no eliges un ejercicio.</p>
-            <div class="respuesta memoria">
-              <h3>Memoria visual <span class="chip facil">Fácil</span></h3>
-              <p>Observa 4 tarjetas durante el tiempo que necesites y luego encuentra las parejas. Sin cronómetro ni penalidades.</p>
-              <a class="boton" href="#tamano">Ajustar la letra antes de empezar</a>
-            </div>
-            <div class="respuesta atencion">
-              <h3>Atención <span class="chip medio">Medio</span></h3>
-              <p>Toca solo las figuras azules que aparecen entre otras de distinto color. Las instrucciones se pueden escuchar en voz alta.</p>
-              <a class="boton" href="#tamano">Ajustar la letra antes de empezar</a>
-            </div>
-            <div class="respuesta orientacion">
-              <h3>Orientación <span class="chip facil">Fácil</span></h3>
-              <p>Responde preguntas sencillas sobre el día, la fecha y tu rutina, con apoyo de imágenes y lectura en voz alta.</p>
-              <a class="boton" href="#tamano">Ajustar la letra antes de empezar</a>
-            </div>
-          </div>
-        </fieldset>
-
-        <!-- S11 - HU-012 Escuchar instrucciones de la actividad (Loy Abendaño)
+<section class="seccion" data-role="adulto" hidden="" id="orientador" tabindex="-1">
+<div class="contenedor">
+<h2>Mis ejercicios</h2>
+<p class="hu trazabilidad">HU-013 · Seleccionar una actividad cognitiva</p>
+<p>Toca una opción para ver en qué consiste el ejercicio y su nivel sugerido.</p>
+<fieldset class="orientador">
+<legend>¿Qué quieres entrenar hoy?</legend>
+<input id="memoria" name="ejercicio" type="radio"/>
+<label for="memoria"><span class="ficha-ico azul"><svg aria-hidden="true" class="ico"><use href="#i-cerebro"></use></svg></span><span class="op-txt"><strong>Memoria visual</strong><small>Recuerda las imágenes</small></span><span class="pildora verde">Nivel FÁCIL</span></label>
+<input id="atencion" name="ejercicio" type="radio"/>
+<label for="atencion"><span class="ficha-ico azul"><svg aria-hidden="true" class="ico"><use href="#i-ojo"></use></svg></span><span class="op-txt"><strong>Atención</strong><small>Encuentra la diferencia</small></span><span class="pildora ambar">Nivel MEDIO</span></label>
+<input id="orientacion" name="ejercicio" type="radio"/>
+<label for="orientacion"><span class="ficha-ico azul"><svg aria-hidden="true" class="ico"><use href="#i-brujula"></use></svg></span><span class="op-txt"><strong>Orientación</strong><small>Día, fecha y rutina</small></span><span class="pildora verde">Nivel FÁCIL</span></label>
+<div class="resultados">
+<p class="pista">Aún no eliges un ejercicio.</p>
+<div class="respuesta memoria">
+<h3>Memoria visual <span class="chip facil">Fácil</span></h3>
+<p>Observa 4 tarjetas durante el tiempo que necesites y luego encuentra las parejas. Sin cronómetro ni penalidades.</p>
+<a class="boton" href="#tamano">Ajustar la letra antes de empezar</a>
+</div>
+<div class="respuesta atencion">
+<h3>Atención <span class="chip medio">Medio</span></h3>
+<p>Toca solo las figuras azules que aparecen entre otras de distinto color. Las instrucciones se pueden escuchar en voz alta.</p>
+<a class="boton" href="#tamano">Ajustar la letra antes de empezar</a>
+</div>
+<div class="respuesta orientacion">
+<h3>Orientación <span class="chip facil">Fácil</span></h3>
+<p>Responde preguntas sencillas sobre el día, la fecha y tu rutina, con apoyo de imágenes y lectura en voz alta.</p>
+<a class="boton" href="#tamano">Ajustar la letra antes de empezar</a>
+</div>
+</div>
+</fieldset>
+<!-- S11 - HU-012 Escuchar instrucciones de la actividad (Loy Abendaño)
              Lee en voz alta las instrucciones del ejercicio elegido arriba. -->
-        <div id="pantalla-am10" class="audio-instrucciones">
-          <button type="button" id="btn-escuchar" class="boton boton-audio">
-            <svg class="ico" aria-hidden="true"><use href="#i-volumen"/></svg>
-            <span id="texto-btn-audio">Escuchar instrucciones</span>
-          </button>
-          <button type="button" id="btn-siguiente" class="boton secundario">Comenzar ejercicio</button>
-          <p id="aviso-voz" class="aviso" hidden>Tu navegador no puede leer las instrucciones en voz alta. Puedes leerlas en el recuadro de arriba.</p>
-        </div>
-
-        <p class="limite">Simulación: el nivel mostrado es un ejemplo fijo; no se guarda tu elección. La voz depende del navegador.</p>
-
-      </div>
-    </section>
-
-    <!-- S11 - HU-014 Recibir retroalimentación al finalizar un ejercicio (Paulo Arana) -->
-    <section id="ejercicio" tabindex="-1" class="seccion fondo">
-      <div class="contenedor">
-
-        <h2>Prueba: ejercicio de orientación</h2>
-        <p class="hu">HU-014 · Recibir retroalimentación al finalizar un ejercicio</p>
-        <p>Responde con calma: no hay límite de tiempo.</p>
-
-        <!-- Cuestionario: cada fieldset es una pregunta; data-correcta guarda la respuesta -->
-        <div id="cuestionario" class="tarjeta cuestionario">
-          <fieldset class="pregunta" id="pregunta-dia">
-            <legend>1. ¿Qué día de la semana es hoy?</legend>
-            <!-- resultado.js crea estas opciones con el día real del dispositivo -->
-            <div class="opciones" id="opciones-dia"></div>
-          </fieldset>
-
-          <fieldset class="pregunta" data-correcta="peru">
-            <legend>2. ¿En qué país vives?</legend>
-            <div class="opciones">
-              <input type="radio" id="p2-peru" name="p2" value="peru"><label for="p2-peru">Perú</label>
-              <input type="radio" id="p2-chile" name="p2" value="chile"><label for="p2-chile">Chile</label>
-              <input type="radio" id="p2-mexico" name="p2" value="mexico"><label for="p2-mexico">México</label>
-            </div>
-          </fieldset>
-
-          <fieldset class="pregunta" data-correcta="desayuno">
-            <legend>3. ¿Qué comida se toma en la mañana?</legend>
-            <div class="opciones">
-              <input type="radio" id="p3-cena" name="p3" value="cena"><label for="p3-cena">Cena</label>
-              <input type="radio" id="p3-desayuno" name="p3" value="desayuno"><label for="p3-desayuno">Desayuno</label>
-              <input type="radio" id="p3-almuerzo" name="p3" value="almuerzo"><label for="p3-almuerzo">Almuerzo</label>
-            </div>
-          </fieldset>
-
-          <p id="aviso-ejercicio" class="aviso" role="alert" hidden></p>
-          <button type="button" id="btn-terminar" class="boton">Terminar</button>
-        </div>
-
-        <!-- Panel de resultado (AM-07): oculto hasta presionar Terminar -->
-        <div id="resultado-ejercicio" class="tarjeta resultado" tabindex="-1" hidden>
-          <p class="medalla" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-medalla"/></svg></p>
-          <h3>¡Actividad completada!</h3>
-          <p class="pildora verde felicita"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> <span id="mensaje-felicitacion"></span></p>
-          <div class="caja-blanca resultado-caja">
-          <p class="txt-sec">Resultado</p>
-          <p class="puntaje"><span id="aciertos">0</span> de <span id="total-preguntas">3</span> aciertos</p>
-          <div class="barra-progreso" id="barra-progreso" role="progressbar"
-               aria-label="Aciertos" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
-            <span id="barra-relleno"></span>
-          </div>
-          </div>
-          <p class="nota-azul"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> <span id="resumen-dia"></span></p>
-          <p class="acciones">
-            <button type="button" id="btn-continuar" class="boton">Continuar</button>
-            <a id="btn-volver-inicio" class="boton secundario" href="#inicio">Volver al inicio</a>
-          </p>
-        </div>
-
-        <p class="limite">Simulación: las respuestas no se guardan; el resumen del día solo cuenta los intentos de esta visita.</p>
-
-      </div>
-    </section>
-
-    <!-- HU-016 Personalizar el tamaño de los elementos (Luis Cruz) -->
-    <section id="tamano" tabindex="-1" class="seccion fondo">
-      <div class="contenedor">
-
-        <h2>Prueba: ajusta el tamaño de la letra</h2>
-        <p class="hu">HU-016 · Personalizar el tamaño de los elementos</p>
-
-        <fieldset class="selector-tamano">
-          <legend>Tamaño del texto</legend>
-
-          <input type="radio" id="tam-pequeno" name="tamano">
-          <label for="tam-pequeno"><span class="letra letra-pequeno" aria-hidden="true">A</span><span>Pequeño</span></label>
-
-          <input type="radio" id="tam-normal" name="tamano" checked>
-          <label for="tam-normal"><span class="letra letra-normal" aria-hidden="true">A</span><span>Normal</span></label>
-
-          <input type="radio" id="tam-grande" name="tamano">
-          <label for="tam-grande"><span class="letra letra-grande" aria-hidden="true">A</span><span>Grande</span></label>
-
-          <div class="vista-previa">
-            <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><p><strong>Vista previa:</strong> Hoy tienes 2 actividades pendientes: «Memoria visual» a las 10:00 y «Caminata corta» a las 16:00.</p>
-          </div>
-        </fieldset>
-
-        <!-- S11 - HU-016: JS aplica el tamaño a toda la página y lo recuerda -->
-        <p class="acciones">
-          <button type="button" id="btn-guardar-tamano" class="boton">Guardar cambios</button>
-          <button type="button" id="btn-restablecer-tamano" class="boton secundario">Restablecer</button>
-        </p>
-        <p id="mensaje-tamano" class="mensaje-estado" role="status"></p>
-
-        <p class="limite">Simulación: la preferencia se guarda solo en este navegador (localStorage).</p>
-
-      </div>
-    </section>
-
-    <!-- TF1 - MÓDULO CUIDADOR FAMILIAR: HU-018, 021, 022, 023, 026, 028, 029, 030, 032 (js/cuidador.js) -->
-    <section id="cuidador" tabindex="-1" class="seccion fondo modulo">
-      <div class="contenedor">
-
-        <p class="etiqueta-modulo">Módulo · Cuidador familiar</p>
-        <h2>Panel del cuidador</h2>
-        <p class="hu">HU-018 · HU-021 · HU-022 · HU-023 · HU-026 · HU-027 · HU-028 · HU-029 · HU-030 · HU-032</p>
-
-        <div class="app">
-          <div class="app-cab clara">
-            <span class="avatar" aria-hidden="true">DM</span>
-            <strong class="app-marca">CogniVida</strong>
-            <span class="campana"><svg class="ico" aria-hidden="true"><use href="#i-campana"/></svg><span id="num-avisos" class="num">1</span><span class="solo-lector"> avisos sin atender</span></span>
-          </div>
-
-          <!-- Inicio (mockup «Dashboard de Inicio») -->
-          <div class="app-cuerpo">
-            <div class="saludo-cuidador">
-              <div>
-                <h3 class="titulo-app">Hola, Diego</h3>
-                <p class="sub-app">Monitoreando a: <strong>Elena Ramos</strong> (madre · 70 años)</p>
-                <p class="pildora verde"><span class="punto"></span> En línea (tablet conectada)</p>
-              </div>
-              <button type="button" id="btn-simular-omision" class="boton neutro boton-sm">Simular 30 minutos sin actividad</button>
-            </div>
-
-            <!-- HU-026: alerta de omisión de rutina -->
-            <div id="alerta-omision" class="alerta" role="alert" tabindex="-1" hidden>
-              <p id="texto-omision"></p>
-              <p class="acciones">
-                <a class="boton boton-sm" href="#actividades-hoy">Ver detalle de la rutina</a>
-                <a class="boton secundario boton-sm" href="tel:+51987654321">Llamar a Elena</a>
-                <button type="button" id="btn-cerrar-omision" class="boton neutro boton-sm">Entendido</button>
-              </p>
-            </div>
-
-            <div class="rejilla-2">
-              <div class="columna">
-                <!-- HU-023: solicitudes de apoyo (llegan desde #contacto, HU-008) -->
-                <ul id="lista-solicitudes" class="lista-solicitudes" aria-live="polite" aria-label="Solicitudes de apoyo"></ul>
-                <div class="acciones-rapidas">
-                  <a class="rapida" href="tel:+51987654321"><svg class="ico" aria-hidden="true"><use href="#i-telefono"/></svg><span><strong>Llamada directa</strong><small>Altavoz activado</small></span></a>
-                  <a class="rapida roja" href="tel:106"><svg class="ico" aria-hidden="true"><use href="#i-sirena"/></svg><span><strong>Botón SOS</strong><small>SAMU 106 / RIS Central</small></span></a>
-                </div>
-              </div>
-              <div class="columna">
-                <!-- HU-018: progreso simplificado -->
-                <div class="caja-blanca">
-                  <div class="caja-cab"><span class="ficha-ico azul"><svg class="ico" aria-hidden="true"><use href="#i-cerebro"/></svg></span><p><small>Estado anímico y FINGER</small><strong>Progreso cognitivo</strong></p><span class="pildora verde">Óptimo</span></div>
-                  <p class="fila-entre"><strong>Rutinas de esta semana</strong><span id="pct-hoy-cuidador" class="c-verde">0% hoy</span></p>
-                  <div id="barras-cuidador" class="barras barras-sm" role="img" aria-label="Rutinas completadas por día"></div>
-                  <p id="progreso-hoy-cuidador" class="sub-app centro" role="status"></p>
-                  <details class="reporte-simple"><summary>Ver reporte evolutivo simple</summary>
-                    <ul class="semaforo">
-                      <li><span class="pildora verde">Mejorando</span> <span>Memoria: 7 de 10 aciertos en promedio esta semana.</span></li>
-                      <li><span class="pildora azul">Estable</span> <span>Orientación: igual que la semana pasada.</span></li>
-                      <li><span class="pildora ambar">Observar</span> <span>Atención: bajó 2 puntos; conviene acompañarla.</span></li>
-                    </ul>
-                  </details>
-                </div>
-                <div class="caja-blanca">
-                  <p class="fila-entre"><span class="con-ico"><svg class="ico" aria-hidden="true"><use href="#i-tablet"/></svg><strong>Tiempo en tablet</strong></span><span class="c-verde">Dentro del límite</span></p>
-                  <div class="medidor"><span style="width:67%"></span></div>
-                  <p class="fila-entre txt-sec"><span>30 min acumulados</span><span>Máx. 45 min</span></p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Calendario y rutinas (mockup «Calendario y Rutinas»): HU-032 -->
-            <div class="bloque-cab">
-              <div><h3 class="titulo-app">Calendario y rutinas</h3><p class="sub-app">Planificación compartida y estímulos diarios</p></div>
-              <button type="button" class="boton" data-abrir="#dlg-rutina"><svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg> Nueva rutina</button>
-            </div>
-            <div class="caja-blanca">
-              <p id="cal-rango" class="cal-rango"></p>
-              <div id="calendario-semana" class="calendario" aria-live="polite"></div>
-              <p class="leyenda-fam"><span><i class="punto p-diego"></i> Diego</span><span><i class="punto p-carmen"></i> Carmen</span><span><i class="punto p-rosa"></i> Rosa</span><span><i class="punto p-libre"></i> Sin responsable</span></p>
-              <p class="turno-hoy"><span class="punto"></span><span><strong>Turno de hoy: <span id="turno-hoy-nombre"></span></strong> · 08:00 a 20:00 hrs</span></p>
-            </div>
-
-            <div class="rejilla-3">
-              <!-- HU-022: rutinas y recordatorios -->
-              <div class="caja-blanca">
-                <p class="caja-titulo">Rutinas programadas</p>
-                <ul id="lista-recordatorios" class="linea-tiempo"></ul>
-                <p id="ok-recordatorio" class="mensaje-estado" role="status"></p>
-              </div>
-              <!-- HU-028: turnos de cuidado -->
-              <div class="caja-blanca">
-                <p class="caja-titulo">Turnos de cuidado</p>
-                <div id="tabla-turnos" class="turnos"></div>
-                <button type="button" id="btn-guardar-turnos" class="boton ancho">Guardar turnos</button>
-                <p id="msg-turnos" class="mensaje-estado" role="status"></p>
-              </div>
-              <!-- HU-029: citas médicas -->
-              <div class="caja-blanca">
-                <p class="caja-titulo">Citas y teleconsulta</p>
-                <ul id="lista-citas" class="linea-tiempo"></ul>
-                <button type="button" class="boton secundario ancho" data-abrir="#dlg-cita"><svg class="ico" aria-hidden="true"><use href="#i-calendario"/></svg> Registrar cita</button>
-                <p id="ok-cita" class="mensaje-estado" role="status"></p>
-              </div>
-            </div>
-
-            <div class="rejilla-2">
-              <!-- HU-021: botones SOS (mockup «Perfil y Tablet») -->
-              <div class="caja-blanca">
-                <div class="caja-cab"><span class="ficha-ico roja"><svg class="ico" aria-hidden="true"><use href="#i-sirena"/></svg></span><p><strong>Botones SOS en la tablet</strong><small>Accesos directos de un solo toque para Elena</small></p></div>
-                <ul id="lista-sos" class="lista-sos"></ul>
-                <button type="button" class="boton secundario ancho" data-abrir="#dlg-sos"><svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg> Agregar contacto SOS</button>
-                <p id="ok-sos" class="mensaje-estado" role="status"></p>
-              </div>
-              <!-- HU-030: estado de ánimo -->
-              <div class="caja-blanca">
-                <div class="caja-cab"><span class="ficha-ico azul"><svg class="ico" aria-hidden="true"><use href="#i-cara-bien"/></svg></span><p><strong>¿Cómo estuvo Elena hoy?</strong><small>Lo verá su médico en la bitácora</small></p></div>
-                <form id="form-animo" class="form-panel" novalidate>
-                  <fieldset class="animos"><legend>Estado de ánimo</legend>
-                    <input type="radio" id="an-1" name="animo" value="Tranquila"><label for="an-1"><svg class="ico" aria-hidden="true"><use href="#i-cara-bien"/></svg> Tranquila</label>
-                    <input type="radio" id="an-2" name="animo" value="Neutral"><label for="an-2"><svg class="ico" aria-hidden="true"><use href="#i-cara-normal"/></svg> Neutral</label>
-                    <input type="radio" id="an-3" name="animo" value="Irritable"><label for="an-3"><svg class="ico" aria-hidden="true"><use href="#i-cara-inquieta"/></svg> Irritable</label>
-                    <input type="radio" id="an-4" name="animo" value="Triste"><label for="an-4"><svg class="ico" aria-hidden="true"><use href="#i-cara-triste"/></svg> Triste</label>
-                  </fieldset>
-                  <p><label for="animo-nota">Observación</label><textarea id="animo-nota" rows="3" placeholder="Ej.: caminó veinte minutos y conversó con la vecina."></textarea></p>
-                  <button type="submit" class="boton ancho">Guardar observación</button>
-                  <p id="msg-animo" class="mensaje-estado" role="status"></p>
-                </form>
-                <ul id="lista-animo" class="linea-tiempo"><li class="vacio">Aún no hay observaciones hoy.</li></ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Ventanas (mockups «Nueva Rutina de Cuidado» y «Agregar Contacto SOS») -->
-        <dialog id="dlg-rutina" class="ventana" aria-labelledby="t-rutina">
-          <form id="form-recordatorio" class="form-panel" novalidate>
-            <div class="ventana-cab"><div><h3 id="t-rutina">Nueva rutina de cuidado</h3><p class="txt-sec">Para Elena Ramos</p></div><button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg></button></div>
-            <div class="ventana-cuerpo">
-              <p><label for="rec-actividad">Nombre de la actividad</label>
-                <select id="rec-actividad"><option value="">Elige una actividad</option><option>Caminata corta</option><option>Hidratación</option><option>Ejercicio de memoria</option><option>Llamar a un familiar</option></select></p>
-              <p><label for="rec-hora">Horario</label><input id="rec-hora" type="time"></p>
-              <fieldset class="dias-semana"><legend>Días</legend>
-                <input type="checkbox" id="rd-0" name="rec-dia" value="0"><label for="rd-0" aria-label="Lunes">L</label>
-                <input type="checkbox" id="rd-1" name="rec-dia" value="1"><label for="rd-1" aria-label="Martes">M</label>
-                <input type="checkbox" id="rd-2" name="rec-dia" value="2"><label for="rd-2" aria-label="Miércoles">X</label>
-                <input type="checkbox" id="rd-3" name="rec-dia" value="3"><label for="rd-3" aria-label="Jueves">J</label>
-                <input type="checkbox" id="rd-4" name="rec-dia" value="4"><label for="rd-4" aria-label="Viernes">V</label>
-                <input type="checkbox" id="rd-5" name="rec-dia" value="5"><label for="rd-5" aria-label="Sábado">S</label>
-                <input type="checkbox" id="rd-6" name="rec-dia" value="6"><label for="rd-6" aria-label="Domingo">D</label>
-              </fieldset>
-              <p id="msg-recordatorio" class="mensaje-estado" role="status"></p>
-            </div>
-            <div class="ventana-pie"><button type="button" class="boton neutro" data-cerrar>Cancelar</button><button type="submit" class="boton">Guardar rutina</button></div>
-          </form>
-        </dialog>
-
-        <dialog id="dlg-cita" class="ventana" aria-labelledby="t-cita">
-          <form id="form-cita" class="form-panel" novalidate>
-            <div class="ventana-cab"><div><h3 id="t-cita">Registrar cita médica</h3><p class="txt-sec">Se avisará a toda la familia</p></div><button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg></button></div>
-            <div class="ventana-cuerpo">
-              <p><label for="cita-fecha">Fecha</label><input id="cita-fecha" type="date"></p>
-              <p><label for="cita-hora">Hora</label><input id="cita-hora" type="time"></p>
-              <p><label for="cita-especialidad">Especialidad</label>
-                <select id="cita-especialidad"><option value="">Elige una especialidad</option><option>Geriatría</option><option>Neurología</option><option>Psicología</option></select></p>
-              <fieldset class="opciones-fila"><legend>Modalidad</legend>
-                <label><input type="radio" name="cita-modalidad" value="Presencial"> Presencial</label>
-                <label><input type="radio" name="cita-modalidad" value="Teleconsulta"> Teleconsulta</label>
-              </fieldset>
-              <p id="msg-cita" class="mensaje-estado" role="status"></p>
-            </div>
-            <div class="ventana-pie"><button type="button" class="boton neutro" data-cerrar>Cancelar</button><button type="submit" class="boton">Registrar cita</button></div>
-          </form>
-        </dialog>
-
-        <dialog id="dlg-sos" class="ventana" aria-labelledby="t-sos">
-          <form id="form-sos" class="form-panel" novalidate>
-            <div class="ventana-cab"><div><h3 id="t-sos">Agregar contacto SOS</h3><p class="txt-sec">Aparecerá en la tablet de Elena como botón de un toque</p></div><button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg></button></div>
-            <div class="ventana-cuerpo">
-              <p><label for="sos-nombre">Nombre o apodo cariñoso</label><input id="sos-nombre" type="text" autocomplete="off"></p>
-              <p><label for="sos-relacion">Relación o rol asignado</label>
-                <select id="sos-relacion"><option value="">Elige una opción</option><option>Hijo/a</option><option>Hermano/a</option><option>Vecino/a</option><option>Médico/a</option></select></p>
-              <p><label for="sos-telefono">Teléfono de marcado rápido (9 dígitos)</label><input id="sos-telefono" type="tel" inputmode="numeric" maxlength="9"></p>
-              <p id="msg-sos" class="mensaje-estado" role="status"></p>
-            </div>
-            <div class="ventana-pie"><button type="button" class="boton neutro" data-cerrar>Cancelar</button><button type="submit" class="boton">Guardar y vincular</button></div>
-          </form>
-        </dialog>
-
-        <p class="limite">Simulación: contactos, turnos, citas y observaciones existen solo durante esta visita; no se envían ni se guardan.</p>
-
-      </div>
-    </section>
-
-    <!-- HU-027 Registro de la bitácora de medicamentos (Erick Ticlla) -->
-    <section id="medicamentos" tabindex="-1" class="seccion">
-      <div class="contenedor">
-
-        <h2>Prueba: confirma una toma de medicamento</h2>
-        <p class="hu">HU-027 · Registro y programación de la bitácora de medicamentos</p>
-
-        <!-- S11 - HU-027: el checkbox de S10 se reemplaza por un botón y un dialog -->
-        <div class="bitacora">
-          <div class="tarjeta medicamento" id="tarjeta-medicamento">
-            <p class="fila-entre med-cab"><span class="con-ico"><svg class="ico" aria-hidden="true"><use href="#i-pastilla"/></svg><strong>Próxima toma médica</strong></span><span class="pildora azul">Dosis 1 de 2</span></p>
-            <div class="med-caja"><div><h3>Donepezilo 5 mg</h3><p class="txt-sec">1 tableta con el desayuno</p></div><p class="med-hora">08:00 a. m.</p></div>
-            <p id="estado-medicamento" class="estado estado-pendiente">Pendiente de confirmar</p>
-            <button type="button" id="btn-confirmar-toma" class="boton verde ancho">Confirmar toma administrada</button>
-            <p class="centro"><a href="#bitacora-hoy">Bitácora de medicamentos y dosis pasadas</a></p>
-            <p id="mensaje-sincronizacion" class="mensaje-estado" role="status"></p>
-          </div>
-
-          <h3 id="bitacora-hoy" tabindex="-1">Bitácora de hoy</h3>
-          <ul id="historial-tomas" class="historial">
-            <li class="vacio">Aún no hay tomas registradas.</li>
-          </ul>
-        </div>
-
-        <!-- Ventana de confirmación (overlay M4). dialog también se cierra con Escape -->
-        <dialog id="dialogo-toma" class="dialogo" aria-labelledby="titulo-dialogo">
-          <h3 id="titulo-dialogo">Confirmar medicación administrada</h3>
-          <dl class="detalle-toma">
-            <dt>Medicamento</dt><dd>Donepezilo</dd>
-            <dt>Dosis</dt><dd>5 mg · 1 tableta</dd>
-            <dt>Hora actual</dt><dd id="hora-toma">--:--</dd>
-          </dl>
-          <p class="acciones">
-            <button type="button" id="btn-dialogo-confirmar" class="boton verde">Registrar toma administrada</button>
-            <button type="button" id="btn-dialogo-cancelar" class="boton secundario">Cancelar</button>
-          </p>
-        </dialog>
-
-        <p class="limite">Simulación: el medicamento es ficticio y la confirmación no se guarda ni se envía.</p>
-
-      </div>
-    </section>
-
-    <!-- TF1 - MÓDULO PROFESIONAL DE LA SALUD: HU-033, 034, 035, 036, 038, 039, 042, 045, 046 (js/profesional.js) -->
-    <section id="profesional" tabindex="-1" class="seccion modulo">
-      <div class="contenedor">
-
-        <p class="etiqueta-modulo">Módulo · Profesional de la salud</p>
-        <h2>Panel clínico</h2>
-        <p class="hu">HU-033 · HU-034 · HU-035 · HU-036 · HU-038 · HU-039 · HU-042 · HU-045 · HU-046</p>
-
-        <div class="app clinica">
-          <div class="app-cab">
-            <span class="logo-c blanco" aria-hidden="true">C</span><strong class="app-marca">CogniVida</strong>
-            <span id="fecha-clinica" class="app-fecha"></span>
-            <span class="campana redonda"><svg class="ico" aria-hidden="true"><use href="#i-campana"/></svg></span>
-            <span class="avatar ambar" aria-hidden="true">RG</span>
-            <span class="app-medico"><strong>Dr. Ricardo Galleno</strong><small>Neurología · CMP 48213</small></span>
-          </div>
-
-          <!-- VISTA 1: pacientes asignados (mockup WW-PS-02). HU-033 y HU-042 -->
-          <div id="vista-pacientes" class="app-cuerpo" tabindex="-1">
-            <div class="busqueda">
-              <div class="campo-ico"><svg class="ico" aria-hidden="true"><use href="#i-buscar"/></svg><label class="solo-lector" for="buscar-paciente">Buscar por DNI o nombre de paciente</label><input id="buscar-paciente" type="search" autocomplete="off" placeholder="Buscar por DNI o nombre de paciente…"></div>
-              <label class="solo-lector" for="filtro-adherencia">Adherencia</label>
-              <select id="filtro-adherencia"><option value="todas">Estado: Todos</option><option value="Alto">Alto (riesgo bajo)</option><option value="Medio">Medio (en observación)</option><option value="Bajo">Bajo (riesgo alto)</option></select>
-            </div>
-            <div class="kpis">
-              <div class="kpi"><span class="ficha-ico azul"><svg class="ico" aria-hidden="true"><use href="#i-usuario"/></svg></span><p><small>Pacientes activos</small><strong>24</strong><span class="c-azul">+2 nuevos esta semana</span></p></div>
-              <div class="kpi"><span class="ficha-ico verde"><svg class="ico" aria-hidden="true"><use href="#i-check-circulo"/></svg></span><p><small>Rutinas completadas hoy</small><strong>85%</strong><span class="c-verde">6% más que ayer</span></p></div>
-              <div class="kpi"><span class="ficha-ico ambar"><svg class="ico" aria-hidden="true"><use href="#i-alerta"/></svg></span><p><small>Alertas clínicas</small><strong id="kpi-alertas">3</strong><span class="c-ambar">Requieren revisión</span></p></div>
-            </div>
-            <div class="caja-blanca sin-relleno">
-              <p class="fila-entre tabla-cab"><strong>Pacientes asignados</strong><span id="conteo-pacientes" class="txt-sec" role="status"></span></p>
-              <table class="tabla-pacientes">
-                <thead><tr><th scope="col">Foto</th><th scope="col">Nombre del paciente</th><th scope="col">DNI</th><th scope="col">Edad</th><th scope="col">Diagnóstico</th><th scope="col">Adherencia</th><th scope="col">Última sesión</th><th scope="col">Acción</th></tr></thead>
-                <tbody id="lista-pacientes"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- VISTAS 2 y 3: ficha del paciente. HU-034 a HU-046 -->
-          <div id="ficha-clinica" class="app-cuerpo" tabindex="-1" hidden>
-
-            <!-- VISTA 2: historial y evolución (mockup WW-PS-03) -->
-            <div id="vista-historial">
-              <p class="migas"><button type="button" class="enlace" data-volver>Pacientes</button> <span>/</span> <strong id="miga-paciente"></strong></p>
-              <div class="barra-acciones">
-                <fieldset class="periodos"><legend class="solo-lector">Periodo</legend>
-                  <input type="radio" id="per-7" name="periodo" value="7"><label for="per-7">Últimos 7 días</label>
-                  <input type="radio" id="per-30" name="periodo" value="30" checked><label for="per-30">Últimos 30 días</label>
-                  <input type="radio" id="per-90" name="periodo" value="90"><label for="per-90">3 meses</label>
-                </fieldset>
-                <div class="acciones">
-                  <button type="button" data-contexto class="boton secundario">Contexto familiar</button>
-                  <button type="button" id="btn-exportar" class="boton"><svg class="ico" aria-hidden="true"><use href="#i-descargar"/></svg> Exportar reporte PDF</button>
-                </div>
-              </div>
-              <p id="aviso-alerta" class="nota-ambar" hidden><svg class="ico" aria-hidden="true"><use href="#i-alerta"/></svg> <span>Este paciente tiene una alerta clínica por revisar.</span> <button type="button" class="enlace" data-contexto>Ver alerta</button></p>
-              <div class="historial-rejilla">
-                <div class="caja-blanca">
-                  <div class="grafico-cab"><div><p class="caja-titulo">Evolución del puntaje cognitivo</p><p id="grafico-rango" class="txt-sec"></p></div>
-                    <p class="leyenda"><span><i class="punto p-azul"></i> Memoria de trabajo</span><span><i class="punto p-verde"></i> Atención</span></p></div>
-                  <div id="grafico-evolucion" class="grafico"></div>
-                  <p id="grafico-vacio" class="aviso" hidden>No se registran sesiones de estimulación en el rango seleccionado.</p>
-                  <div id="metricas" class="metricas"></div>
-                  <div class="notas-rapidas"><p class="caja-titulo">Notas rápidas de evolución</p><ul id="notas-rapidas"></ul></div>
-                  <details class="datos-tabla"><summary>Ver los datos en tabla</summary><table id="tabla-evolucion" class="tabla-datos"></table></details>
-                </div>
-                <div class="columna">
-                  <div class="caja-blanca">
-                    <div class="persona"><span id="ficha-avatar" class="avatar grande celeste" aria-hidden="true"></span><div><strong id="ficha-nombre" class="nombre-ficha"></strong><p id="ficha-datos" class="txt-sec"></p><span class="pildora azul">DCL incipiente</span></div></div>
-                    <p class="contacto-fam"><small>Contacto familiar</small><strong id="ficha-contacto"></strong><span id="ficha-telefono" class="txt-sec"></span></p>
-                  </div>
-                  <div class="rejilla-2 compacta">
-                    <div class="caja-blanca centro"><p class="txt-sec">Adherencia general</p><div id="dona"></div></div>
-                    <div class="caja-blanca centro"><p class="txt-sec">Estado anímico promedio</p><div id="cara-animo"></div><strong id="animo-prom"></strong></div>
-                  </div>
-                  <div class="caja-blanca"><p class="caja-titulo">Registro de actividad en casa</p><ul id="registro-casa" class="linea-tiempo"></ul></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- VISTA 3: alertas y contexto del hogar (mockup WW-PS-04) -->
-            <div id="vista-contexto" tabindex="-1" hidden>
-              <p class="migas"><button type="button" class="enlace" data-volver>Pacientes</button> <span>/</span> <button type="button" class="enlace" data-historial id="miga-historial"></button> <span>/</span> <strong>Alertas y contexto</strong></p>
-              <h3 id="contexto-titulo" class="titulo-app"></h3>
-              <div class="contexto-rejilla">
-                <div class="columna">
-                  <!-- HU-038 y HU-045 -->
-                  <div id="alerta-clinica" class="alerta-clinica" hidden>
-                    <span class="ficha-ico ambar-fuerte"><svg class="ico" aria-hidden="true"><use href="#i-alerta"/></svg></span>
-                    <div><p class="alerta-rotulo">Alerta clínica</p><p id="alerta-texto" class="alerta-titulo"></p><p id="estado-alerta" class="estado"></p>
-                      <button type="button" id="btn-revisado" class="boton ambar">Marcar alerta como revisada</button></div>
-                  </div>
-                  <p id="sin-alerta" class="nota-verde" hidden><svg class="ico" aria-hidden="true"><use href="#i-check-circulo"/></svg> <span>Sin alertas clínicas para este paciente.</span></p>
-                  <div class="caja-blanca">
-                    <div class="grafico-cab"><div><p class="caja-titulo">Desglose cuantitativo por tipo de ejercicio</p><p class="txt-sec">Esperado vs. real · últimas 3 sesiones</p></div>
-                      <p class="leyenda"><span><i class="punto p-gris"></i> Esperado</span><span><i class="punto p-azul"></i> Real</span><span><i class="punto p-ambar"></i> Fuera de rango</span></p></div>
-                    <div id="desglose" class="rejilla-2"></div>
-                  </div>
-                </div>
-                <div class="columna">
-                  <div class="caja-blanca"><p class="caja-titulo">Bitácora del cuidador familiar (<span id="bitacora-cuidador"></span>)</p><ul id="bitacora-familiar" class="linea-tiempo"></ul></div>
-                  <!-- HU-046 -->
-                  <div class="caja-blanca">
-                    <p class="caja-titulo">Notas clínicas del médico</p>
-                    <form id="form-nota" class="form-panel" novalidate>
-                      <label class="solo-lector" for="nota-medica">Nueva nota clínica</label>
-                      <textarea id="nota-medica" rows="3" placeholder="Escriba observaciones, ajustes de tratamiento o plan de seguimiento…"></textarea>
-                      <button type="submit" class="boton">Guardar en historia clínica</button>
-                      <p id="msg-nota" class="mensaje-estado" role="status"></p>
-                    </form>
-                    <ul id="lista-notas" class="linea-tiempo"></ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- HU-039: ventana de exportación (mockup WW-PS-05) -->
-        <dialog id="dlg-exportar" class="ventana ancha" aria-labelledby="t-exportar">
-          <div class="ventana-cab"><h3 id="t-exportar">Exportar reporte clínico de evolución</h3><button type="button" class="cerrar" data-cerrar aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg></button></div>
-          <div class="ventana-cuerpo exportar">
-            <div class="mini-hoja" aria-hidden="true"><div class="mini-cab"><strong>CogniVida</strong><span>Reporte de evolución</span></div><p id="mini-paciente"></p><svg viewBox="0 0 160 70"><rect x="0" y="0" width="160" height="70" rx="3" fill="#F1F5F9"/><path d="M8 56 L50 44 L90 30 L152 14" fill="none" stroke="#2563EA" stroke-width="2"/><path d="M8 46 L50 40 L90 42 L152 32" fill="none" stroke="#16A34A" stroke-width="2"/></svg><span class="linea"></span><span class="linea"></span><span class="linea"></span><span class="linea ambar"></span></div>
-            <div class="exportar-ops">
-              <fieldset class="checks"><legend>Contenido del reporte</legend>
-                <label><input type="checkbox" id="exp-graficos" checked> Incluir gráficos longitudinales</label>
-                <label><input type="checkbox" id="exp-bitacora" checked> Incluir bitácora del cuidador</label>
-                <label><input type="checkbox" id="exp-alertas" checked> Incluir registro de alertas</label>
-                <label><input type="checkbox" id="exp-notas"> Incluir notas de diagnóstico</label>
-              </fieldset>
-              <fieldset class="checks"><legend>Formato</legend>
-                <label class="formato"><input type="radio" name="exp-formato" checked> <span><strong>PDF estandarizado</strong><small>Recomendado para historia clínica</small></span></label>
-              </fieldset>
-              <p id="msg-exportar" class="mensaje-estado" role="status"></p>
-            </div>
-          </div>
-          <div class="ventana-pie"><button type="button" class="boton neutro" data-cerrar>Cancelar</button><button type="button" id="btn-descargar" class="boton"><svg class="ico" aria-hidden="true"><use href="#i-descargar"/></svg> Descargar reporte PDF</button></div>
-        </dialog>
-
-        <p class="limite">Simulación con datos ficticios: no corresponde a pacientes reales.</p>
-
-      </div>
-    </section>
-
-    <!-- PROYECTOS (Paulo Arana) -->
-    <section id="proyectos" tabindex="-1" class="seccion fondo">
-      <div class="contenedor dos-columnas">
-
-        <img class="foto" src="imagenes/proyectos.png"
-             alt="Profesional de la salud revisando el progreso de un paciente">
-
-        <div>
-          <h2>Proyectos</h2>
-
-          <p>
+<div class="audio-instrucciones" id="pantalla-am10">
+<button class="boton boton-audio" id="btn-escuchar" type="button">
+<svg aria-hidden="true" class="ico"><use href="#i-volumen"></use></svg>
+<span id="texto-btn-audio">Escuchar instrucciones</span>
+</button>
+<button class="boton secundario" id="btn-siguiente" type="button">Comenzar ejercicio</button>
+<p class="aviso" hidden="" id="aviso-voz">Tu navegador no puede leer las instrucciones en voz alta. Puedes leerlas en el recuadro de arriba.</p>
+</div>
+<p class="limite">Simulación: el nivel mostrado es un ejemplo fijo; no se guarda tu elección. La voz depende del navegador.</p>
+</div>
+</section>
+<!-- S11 - HU-014 Recibir retroalimentación al finalizar un ejercicio (Paulo Arana) -->
+<section class="seccion fondo" data-role="adulto" hidden="" id="ejercicio" tabindex="-1">
+<div class="contenedor">
+<h2>Ejercicio de orientación</h2>
+<p class="hu trazabilidad">HU-014 · Recibir retroalimentación al finalizar un ejercicio</p>
+<p>Responde con calma: no hay límite de tiempo.</p>
+<!-- Cuestionario: cada fieldset es una pregunta; data-correcta guarda la respuesta -->
+<div class="tarjeta cuestionario" id="cuestionario">
+<fieldset class="pregunta" id="pregunta-dia">
+<legend>1. ¿Qué día de la semana es hoy?</legend>
+<!-- resultado.js crea estas opciones con el día real del dispositivo -->
+<div class="opciones" id="opciones-dia"></div>
+</fieldset>
+<fieldset class="pregunta" data-correcta="peru">
+<legend>2. ¿En qué país vives?</legend>
+<div class="opciones">
+<input id="p2-peru" name="p2" type="radio" value="peru"/><label for="p2-peru">Perú</label>
+<input id="p2-chile" name="p2" type="radio" value="chile"/><label for="p2-chile">Chile</label>
+<input id="p2-mexico" name="p2" type="radio" value="mexico"/><label for="p2-mexico">México</label>
+</div>
+</fieldset>
+<fieldset class="pregunta" data-correcta="desayuno">
+<legend>3. ¿Qué comida se toma en la mañana?</legend>
+<div class="opciones">
+<input id="p3-cena" name="p3" type="radio" value="cena"/><label for="p3-cena">Cena</label>
+<input id="p3-desayuno" name="p3" type="radio" value="desayuno"/><label for="p3-desayuno">Desayuno</label>
+<input id="p3-almuerzo" name="p3" type="radio" value="almuerzo"/><label for="p3-almuerzo">Almuerzo</label>
+</div>
+</fieldset>
+<p class="aviso" hidden="" id="aviso-ejercicio" role="alert"></p>
+<button class="boton" id="btn-terminar" type="button">Terminar</button>
+</div>
+<!-- Panel de resultado (AM-07): oculto hasta presionar Terminar -->
+<div class="tarjeta resultado" hidden="" id="resultado-ejercicio" tabindex="-1">
+<p aria-hidden="true" class="medalla"><svg aria-hidden="true" class="ico"><use href="#i-medalla"></use></svg></p>
+<h3>¡Actividad completada!</h3>
+<p class="pildora verde felicita"><svg aria-hidden="true" class="ico"><use href="#i-check"></use></svg> <span id="mensaje-felicitacion"></span></p>
+<div class="caja-blanca resultado-caja">
+<p class="txt-sec">Resultado</p>
+<p class="puntaje"><span id="aciertos">0</span> de <span id="total-preguntas">3</span> aciertos</p>
+<div aria-label="Aciertos" aria-valuemax="3" aria-valuemin="0" aria-valuenow="0" class="barra-progreso" id="barra-progreso" role="progressbar">
+<span id="barra-relleno"></span>
+</div>
+</div>
+<p class="nota-azul"><svg aria-hidden="true" class="ico"><use href="#i-check"></use></svg> <span id="resumen-dia"></span></p>
+<p class="acciones">
+<button class="boton" id="btn-continuar" type="button">Continuar</button>
+<a class="boton secundario" href="#inicio" id="btn-volver-inicio">Volver al inicio</a>
+</p>
+</div>
+<p class="limite">Simulación: las respuestas no se guardan; el resumen del día solo cuenta los intentos de esta visita.</p>
+</div>
+</section>
+<!-- HU-016 Personalizar el tamaño de los elementos (Luis Cruz) -->
+<section class="seccion fondo" data-role="adulto" hidden="" id="tamano" tabindex="-1">
+<div class="contenedor">
+<h2>Prueba: ajusta el tamaño de la letra</h2>
+<p class="hu trazabilidad">HU-016 · Personalizar el tamaño de los elementos</p>
+<fieldset class="selector-tamano">
+<legend>Tamaño del texto</legend>
+<input id="tam-pequeno" name="tamano" type="radio"/>
+<label for="tam-pequeno"><span aria-hidden="true" class="letra letra-pequeno">A</span><span>Pequeño</span></label>
+<input checked="" id="tam-normal" name="tamano" type="radio"/>
+<label for="tam-normal"><span aria-hidden="true" class="letra letra-normal">A</span><span>Normal</span></label>
+<input id="tam-grande" name="tamano" type="radio"/>
+<label for="tam-grande"><span aria-hidden="true" class="letra letra-grande">A</span><span>Grande</span></label>
+<div class="vista-previa">
+<svg aria-hidden="true" class="ico"><use href="#i-check"></use></svg><p><strong>Vista previa:</strong> Hoy tienes 2 actividades pendientes: «Memoria visual» a las 10:00 y «Caminata corta» a las 16:00.</p>
+</div>
+</fieldset>
+<!-- S11 - HU-016: JS aplica el tamaño a toda la página y lo recuerda -->
+<p class="acciones">
+<button class="boton" id="btn-guardar-tamano" type="button">Guardar cambios</button>
+<button class="boton secundario" id="btn-restablecer-tamano" type="button">Restablecer</button>
+</p>
+<p class="mensaje-estado" id="mensaje-tamano" role="status"></p>
+<p class="limite">Simulación: la preferencia se guarda solo en este navegador (localStorage).</p>
+</div>
+</section>
+<!-- TF1 - MÓDULO CUIDADOR FAMILIAR: HU-018, 021, 022, 023, 026, 028, 029, 030, 032 (js/cuidador.js) -->
+<section class="seccion fondo modulo" data-role="cuidador" hidden="" id="cuidador" tabindex="-1">
+<div class="contenedor">
+<p class="etiqueta-modulo trazabilidad">Módulo · Cuidador familiar</p>
+<h2>Panel del cuidador</h2>
+<p class="hu trazabilidad">HU-018 · HU-021 · HU-022 · HU-023 · HU-026 · HU-027 · HU-028 · HU-029 · HU-030 · HU-032</p>
+<div class="app">
+<div class="app-cab clara">
+<span aria-hidden="true" class="avatar">DM</span>
+<strong class="app-marca">CogniVida</strong>
+<span class="campana"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg><span class="num" id="num-avisos">1</span><span class="solo-lector"> avisos sin atender</span></span>
+</div>
+<!-- Inicio (mockup «Dashboard de Inicio») -->
+<div class="app-cuerpo">
+<div class="saludo-cuidador">
+<div>
+<h3 class="titulo-app">Hola, Diego</h3>
+<p class="sub-app">Monitoreando a: <strong>Elena Ramos</strong> (madre · 70 años)</p>
+<p class="pildora verde"><span class="punto"></span> En línea (tablet conectada)</p>
+</div>
+<button class="boton neutro boton-sm" id="btn-simular-omision" type="button">Simular 30 minutos sin actividad</button>
+</div>
+<!-- HU-026: alerta de omisión de rutina -->
+<div class="alerta" hidden="" id="alerta-omision" role="alert" tabindex="-1">
+<p id="texto-omision"></p>
+<p class="acciones">
+<a class="boton boton-sm" href="#cuidador-rutinas">Ver detalle de la rutina</a>
+<a class="boton secundario boton-sm" href="tel:+51987654321">Llamar a Elena</a>
+<button class="boton neutro boton-sm" id="btn-cerrar-omision" type="button">Entendido</button>
+</p>
+</div>
+<div class="rejilla-2">
+<div class="columna">
+<!-- HU-023: solicitudes de apoyo (llegan desde #contacto, HU-008) -->
+<ul aria-label="Solicitudes de apoyo" aria-live="polite" class="lista-solicitudes" id="lista-solicitudes"></ul>
+<div class="acciones-rapidas">
+<a class="rapida" href="tel:+51987654321"><svg aria-hidden="true" class="ico"><use href="#i-telefono"></use></svg><span><strong>Llamada directa</strong><small>Altavoz activado</small></span></a>
+<a class="rapida roja" href="tel:106"><svg aria-hidden="true" class="ico"><use href="#i-sirena"></use></svg><span><strong>Botón SOS</strong><small>SAMU 106 / RIS Central</small></span></a>
+</div>
+</div>
+<div class="columna">
+<!-- HU-018: progreso simplificado -->
+<div class="caja-blanca">
+<div class="caja-cab"><span class="ficha-ico azul"><svg aria-hidden="true" class="ico"><use href="#i-cerebro"></use></svg></span><p><small>Estado anímico y FINGER</small><strong>Progreso cognitivo</strong></p><span class="pildora verde">Óptimo</span></div>
+<p class="fila-entre"><strong>Rutinas de esta semana</strong><span class="c-verde" id="pct-hoy-cuidador">0% hoy</span></p>
+<div aria-label="Rutinas completadas por día" class="barras barras-sm" id="barras-cuidador" role="img"></div>
+<p class="sub-app centro" id="progreso-hoy-cuidador" role="status"></p>
+<details class="reporte-simple"><summary>Ver reporte evolutivo simple</summary>
+<ul class="semaforo">
+<li><span class="pildora verde">Mejorando</span> <span>Memoria: 7 de 10 aciertos en promedio esta semana.</span></li>
+<li><span class="pildora azul">Estable</span> <span>Orientación: igual que la semana pasada.</span></li>
+<li><span class="pildora ambar">Observar</span> <span>Atención: bajó 2 puntos; conviene acompañarla.</span></li>
+</ul>
+</details>
+</div>
+<div class="caja-blanca">
+<p class="fila-entre"><span class="con-ico"><svg aria-hidden="true" class="ico"><use href="#i-tablet"></use></svg><strong>Tiempo en tablet</strong></span><span class="c-verde">Dentro del límite</span></p>
+<div class="medidor"><span style="width:67%"></span></div>
+<p class="fila-entre txt-sec"><span>30 min acumulados</span><span>Máx. 45 min</span></p>
+</div>
+</div>
+</div>
+<!-- Calendario y rutinas (mockup «Calendario y Rutinas»): HU-032 -->
+<div class="bloque-cab" id="cuidador-rutinas">
+<div><h3 class="titulo-app">Calendario y rutinas</h3><p class="sub-app">Planificación compartida y estímulos diarios</p></div>
+<button class="boton" data-abrir="#dlg-rutina" type="button"><svg aria-hidden="true" class="ico"><use href="#i-mas"></use></svg> Nueva rutina</button>
+</div>
+<div class="caja-blanca">
+<p class="cal-rango" id="cal-rango"></p>
+<div aria-live="polite" class="calendario" id="calendario-semana"></div>
+<p class="leyenda-fam"><span><i class="punto p-diego"></i> Diego</span><span><i class="punto p-carmen"></i> Carmen</span><span><i class="punto p-rosa"></i> Rosa</span><span><i class="punto p-libre"></i> Sin responsable</span></p>
+<p class="turno-hoy"><span class="punto"></span><span><strong>Turno de hoy: <span id="turno-hoy-nombre"></span></strong> · 08:00 a 20:00 hrs</span></p>
+</div>
+<div class="rejilla-3">
+<!-- HU-022: rutinas y recordatorios -->
+<div class="caja-blanca">
+<p class="caja-titulo">Rutinas programadas</p>
+<ul class="linea-tiempo" id="lista-recordatorios"></ul>
+<p class="mensaje-estado" id="ok-recordatorio" role="status"></p>
+</div>
+<!-- HU-028: turnos de cuidado -->
+<div class="caja-blanca">
+<p class="caja-titulo">Turnos de cuidado</p>
+<div class="turnos" id="tabla-turnos"></div>
+<button class="boton ancho" id="btn-guardar-turnos" type="button">Guardar turnos</button>
+<p class="mensaje-estado" id="msg-turnos" role="status"></p>
+</div>
+<!-- HU-029: citas médicas -->
+<div class="caja-blanca">
+<p class="caja-titulo">Citas y teleconsulta</p>
+<ul class="linea-tiempo" id="lista-citas"></ul>
+<button class="boton secundario ancho" data-abrir="#dlg-cita" type="button"><svg aria-hidden="true" class="ico"><use href="#i-calendario"></use></svg> Registrar cita</button>
+<p class="mensaje-estado" id="ok-cita" role="status"></p>
+</div>
+</div>
+<div class="rejilla-2" id="cuidador-familia">
+<!-- HU-021: botones SOS (mockup «Perfil y Tablet») -->
+<div class="caja-blanca">
+<div class="caja-cab"><span class="ficha-ico roja"><svg aria-hidden="true" class="ico"><use href="#i-sirena"></use></svg></span><p><strong>Botones SOS en la tablet</strong><small>Accesos directos de un solo toque para Elena</small></p></div>
+<ul class="lista-sos" id="lista-sos"></ul>
+<button class="boton secundario ancho" data-abrir="#dlg-sos" type="button"><svg aria-hidden="true" class="ico"><use href="#i-mas"></use></svg> Agregar contacto SOS</button>
+<p class="mensaje-estado" id="ok-sos" role="status"></p>
+</div>
+<!-- HU-030: estado de ánimo -->
+<div class="caja-blanca">
+<div class="caja-cab"><span class="ficha-ico azul"><svg aria-hidden="true" class="ico"><use href="#i-cara-bien"></use></svg></span><p><strong>¿Cómo estuvo Elena hoy?</strong><small>Lo verá su médico en la bitácora</small></p></div>
+<form class="form-panel" id="form-animo" novalidate="">
+<fieldset class="animos"><legend>Estado de ánimo</legend>
+<input id="an-1" name="animo" type="radio" value="Tranquila"/><label for="an-1"><svg aria-hidden="true" class="ico"><use href="#i-cara-bien"></use></svg> Tranquila</label>
+<input id="an-2" name="animo" type="radio" value="Neutral"/><label for="an-2"><svg aria-hidden="true" class="ico"><use href="#i-cara-normal"></use></svg> Neutral</label>
+<input id="an-3" name="animo" type="radio" value="Irritable"/><label for="an-3"><svg aria-hidden="true" class="ico"><use href="#i-cara-inquieta"></use></svg> Irritable</label>
+<input id="an-4" name="animo" type="radio" value="Triste"/><label for="an-4"><svg aria-hidden="true" class="ico"><use href="#i-cara-triste"></use></svg> Triste</label>
+</fieldset>
+<p><label for="animo-nota">Observación</label><textarea id="animo-nota" placeholder="Ej.: caminó veinte minutos y conversó con la vecina." rows="3"></textarea></p>
+<button class="boton ancho" type="submit">Guardar observación</button>
+<p class="mensaje-estado" id="msg-animo" role="status"></p>
+</form>
+<ul class="linea-tiempo" id="lista-animo"><li class="vacio">Aún no hay observaciones hoy.</li></ul>
+</div>
+</div>
+</div>
+</div>
+<!-- Ventanas (mockups «Nueva Rutina de Cuidado» y «Agregar Contacto SOS») -->
+<dialog aria-labelledby="t-rutina" class="ventana" id="dlg-rutina">
+<form class="form-panel" id="form-recordatorio" novalidate="">
+<div class="ventana-cab"><div><h3 id="t-rutina">Nueva rutina de cuidado</h3><p class="txt-sec">Para Elena Ramos</p></div><button aria-label="Cerrar" class="cerrar" data-cerrar="" type="button"><svg aria-hidden="true" class="ico"><use href="#i-cerrar"></use></svg></button></div>
+<div class="ventana-cuerpo">
+<p><label for="rec-actividad">Nombre de la actividad</label>
+<select id="rec-actividad"><option value="">Elige una actividad</option><option>Caminata corta</option><option>Hidratación</option><option>Ejercicio de memoria</option><option>Llamar a un familiar</option></select></p>
+<p><label for="rec-hora">Horario</label><input id="rec-hora" type="time"/></p>
+<fieldset class="dias-semana"><legend>Días</legend>
+<input id="rd-0" name="rec-dia" type="checkbox" value="0"/><label aria-label="Lunes" for="rd-0">L</label>
+<input id="rd-1" name="rec-dia" type="checkbox" value="1"/><label aria-label="Martes" for="rd-1">M</label>
+<input id="rd-2" name="rec-dia" type="checkbox" value="2"/><label aria-label="Miércoles" for="rd-2">X</label>
+<input id="rd-3" name="rec-dia" type="checkbox" value="3"/><label aria-label="Jueves" for="rd-3">J</label>
+<input id="rd-4" name="rec-dia" type="checkbox" value="4"/><label aria-label="Viernes" for="rd-4">V</label>
+<input id="rd-5" name="rec-dia" type="checkbox" value="5"/><label aria-label="Sábado" for="rd-5">S</label>
+<input id="rd-6" name="rec-dia" type="checkbox" value="6"/><label aria-label="Domingo" for="rd-6">D</label>
+</fieldset>
+<p class="mensaje-estado" id="msg-recordatorio" role="status"></p>
+</div>
+<div class="ventana-pie"><button class="boton neutro" data-cerrar="" type="button">Cancelar</button><button class="boton" type="submit">Guardar rutina</button></div>
+</form>
+</dialog>
+<dialog aria-labelledby="t-cita" class="ventana" id="dlg-cita">
+<form class="form-panel" id="form-cita" novalidate="">
+<div class="ventana-cab"><div><h3 id="t-cita">Registrar cita médica</h3><p class="txt-sec">Se avisará a toda la familia</p></div><button aria-label="Cerrar" class="cerrar" data-cerrar="" type="button"><svg aria-hidden="true" class="ico"><use href="#i-cerrar"></use></svg></button></div>
+<div class="ventana-cuerpo">
+<p><label for="cita-fecha">Fecha</label><input id="cita-fecha" type="date"/></p>
+<p><label for="cita-hora">Hora</label><input id="cita-hora" type="time"/></p>
+<p><label for="cita-especialidad">Especialidad</label>
+<select id="cita-especialidad"><option value="">Elige una especialidad</option><option>Geriatría</option><option>Neurología</option><option>Psicología</option></select></p>
+<fieldset class="opciones-fila"><legend>Modalidad</legend>
+<label><input name="cita-modalidad" type="radio" value="Presencial"/> Presencial</label>
+<label><input name="cita-modalidad" type="radio" value="Teleconsulta"/> Teleconsulta</label>
+</fieldset>
+<p class="mensaje-estado" id="msg-cita" role="status"></p>
+</div>
+<div class="ventana-pie"><button class="boton neutro" data-cerrar="" type="button">Cancelar</button><button class="boton" type="submit">Registrar cita</button></div>
+</form>
+</dialog>
+<dialog aria-labelledby="t-sos" class="ventana" id="dlg-sos">
+<form class="form-panel" id="form-sos" novalidate="">
+<div class="ventana-cab"><div><h3 id="t-sos">Agregar contacto SOS</h3><p class="txt-sec">Aparecerá en la tablet de Elena como botón de un toque</p></div><button aria-label="Cerrar" class="cerrar" data-cerrar="" type="button"><svg aria-hidden="true" class="ico"><use href="#i-cerrar"></use></svg></button></div>
+<div class="ventana-cuerpo">
+<p><label for="sos-nombre">Nombre o apodo cariñoso</label><input autocomplete="off" id="sos-nombre" type="text"/></p>
+<p><label for="sos-relacion">Relación o rol asignado</label>
+<select id="sos-relacion"><option value="">Elige una opción</option><option>Hijo/a</option><option>Hermano/a</option><option>Vecino/a</option><option>Médico/a</option></select></p>
+<p><label for="sos-telefono">Teléfono de marcado rápido (9 dígitos)</label><input id="sos-telefono" inputmode="numeric" maxlength="9" type="tel"/></p>
+<p class="mensaje-estado" id="msg-sos" role="status"></p>
+</div>
+<div class="ventana-pie"><button class="boton neutro" data-cerrar="" type="button">Cancelar</button><button class="boton" type="submit">Guardar y vincular</button></div>
+</form>
+</dialog>
+<p class="limite">Simulación: contactos, turnos, citas y observaciones existen solo durante esta visita; no se envían ni se guardan.</p>
+</div>
+</section>
+<!-- HU-027 Registro de la bitácora de medicamentos (Erick Ticlla) -->
+<section class="seccion" data-role="cuidador" hidden="" id="medicamentos" tabindex="-1">
+<div class="contenedor">
+<h2>Medicamentos</h2>
+<p class="hu trazabilidad">HU-027 · Registro y programación de la bitácora de medicamentos</p>
+<!-- S11 - HU-027: el checkbox de S10 se reemplaza por un botón y un dialog -->
+<div class="bitacora">
+<div class="tarjeta medicamento" id="tarjeta-medicamento">
+<p class="fila-entre med-cab"><span class="con-ico"><svg aria-hidden="true" class="ico"><use href="#i-pastilla"></use></svg><strong>Próxima toma médica</strong></span><span class="pildora azul">Dosis 1 de 2</span></p>
+<div class="med-caja"><div><h3>Donepezilo 5 mg</h3><p class="txt-sec">1 tableta con el desayuno</p></div><p class="med-hora">08:00 a. m.</p></div>
+<p class="estado estado-pendiente" id="estado-medicamento">Pendiente de confirmar</p>
+<button class="boton verde ancho" id="btn-confirmar-toma" type="button">Confirmar toma administrada</button>
+<p class="centro"><a href="#bitacora-hoy">Bitácora de medicamentos y dosis pasadas</a></p>
+<p class="mensaje-estado" id="mensaje-sincronizacion" role="status"></p>
+</div>
+<h3 id="bitacora-hoy" tabindex="-1">Bitácora de hoy</h3>
+<ul class="historial" id="historial-tomas">
+<li class="vacio">Aún no hay tomas registradas.</li>
+</ul>
+</div>
+<!-- Ventana de confirmación (overlay M4). dialog también se cierra con Escape -->
+<dialog aria-labelledby="titulo-dialogo" class="dialogo" id="dialogo-toma">
+<h3 id="titulo-dialogo">Confirmar medicación administrada</h3>
+<dl class="detalle-toma">
+<dt>Medicamento</dt><dd>Donepezilo</dd>
+<dt>Dosis</dt><dd>5 mg · 1 tableta</dd>
+<dt>Hora actual</dt><dd id="hora-toma">--:--</dd>
+</dl>
+<p class="acciones">
+<button class="boton verde" id="btn-dialogo-confirmar" type="button">Registrar toma administrada</button>
+<button class="boton secundario" id="btn-dialogo-cancelar" type="button">Cancelar</button>
+</p>
+</dialog>
+<p class="limite">Simulación: el medicamento es ficticio y la confirmación no se guarda ni se envía.</p>
+</div>
+</section>
+<!-- TF1 - MÓDULO PROFESIONAL DE LA SALUD: HU-033, 034, 035, 036, 038, 039, 042, 045, 046 (js/profesional.js) -->
+<section class="seccion modulo" data-role="profesional" hidden="" id="profesional" tabindex="-1">
+<div class="contenedor">
+<p class="etiqueta-modulo trazabilidad">Módulo · Profesional de la salud</p>
+<h2>Panel clínico</h2>
+<p class="hu trazabilidad">HU-033 · HU-034 · HU-035 · HU-036 · HU-038 · HU-039 · HU-042 · HU-045 · HU-046</p>
+<div class="app clinica">
+<div class="app-cab">
+<span aria-hidden="true" class="logo-c blanco">C</span><strong class="app-marca">CogniVida</strong>
+<span class="app-fecha" id="fecha-clinica"></span>
+<span class="campana redonda"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg></span>
+<span aria-hidden="true" class="avatar ambar">RG</span>
+<span class="app-medico"><strong>Dr. Ricardo Galleno</strong><small>Neurología · CMP 48213</small></span>
+</div>
+<!-- VISTA 1: pacientes asignados (mockup WW-PS-02). HU-033 y HU-042 -->
+<div class="app-cuerpo" id="vista-pacientes" tabindex="-1">
+<div class="busqueda">
+<div class="campo-ico"><svg aria-hidden="true" class="ico"><use href="#i-buscar"></use></svg><label class="solo-lector" for="buscar-paciente">Buscar por DNI o nombre de paciente</label><input autocomplete="off" id="buscar-paciente" placeholder="Buscar por DNI o nombre de paciente…" type="search"/></div>
+<label class="solo-lector" for="filtro-adherencia">Adherencia</label>
+<select id="filtro-adherencia"><option value="todas">Estado: Todos</option><option value="Alto">Alto (riesgo bajo)</option><option value="Medio">Medio (en observación)</option><option value="Bajo">Bajo (riesgo alto)</option></select>
+</div>
+<div class="kpis">
+<div class="kpi"><span class="ficha-ico azul"><svg aria-hidden="true" class="ico"><use href="#i-usuario"></use></svg></span><p><small>Pacientes activos</small><strong>24</strong><span class="c-azul">+2 nuevos esta semana</span></p></div>
+<div class="kpi"><span class="ficha-ico verde"><svg aria-hidden="true" class="ico"><use href="#i-check-circulo"></use></svg></span><p><small>Rutinas completadas hoy</small><strong>85%</strong><span class="c-verde">6% más que ayer</span></p></div>
+<div class="kpi"><span class="ficha-ico ambar"><svg aria-hidden="true" class="ico"><use href="#i-alerta"></use></svg></span><p><small>Alertas clínicas</small><strong id="kpi-alertas">3</strong><span class="c-ambar">Requieren revisión</span></p></div>
+</div>
+<div class="caja-blanca sin-relleno">
+<p class="fila-entre tabla-cab"><strong>Pacientes asignados</strong><span class="txt-sec" id="conteo-pacientes" role="status"></span></p>
+<table class="tabla-pacientes">
+<thead><tr><th scope="col">Foto</th><th scope="col">Nombre del paciente</th><th scope="col">DNI</th><th scope="col">Edad</th><th scope="col">Diagnóstico</th><th scope="col">Adherencia</th><th scope="col">Última sesión</th><th scope="col">Acción</th></tr></thead>
+<tbody id="lista-pacientes"></tbody>
+</table>
+</div>
+</div>
+<!-- VISTAS 2 y 3: ficha del paciente. HU-034 a HU-046 -->
+<div class="app-cuerpo" hidden="" id="ficha-clinica" tabindex="-1">
+<!-- VISTA 2: historial y evolución (mockup WW-PS-03) -->
+<div id="vista-historial">
+<p class="migas"><button class="enlace" data-volver="" type="button">Pacientes</button> <span>/</span> <strong id="miga-paciente"></strong></p>
+<div class="barra-acciones">
+<fieldset class="periodos"><legend class="solo-lector">Periodo</legend>
+<input id="per-7" name="periodo" type="radio" value="7"/><label for="per-7">Últimos 7 días</label>
+<input checked="" id="per-30" name="periodo" type="radio" value="30"/><label for="per-30">Últimos 30 días</label>
+<input id="per-90" name="periodo" type="radio" value="90"/><label for="per-90">3 meses</label>
+</fieldset>
+<div class="acciones">
+<button class="boton secundario" data-contexto="" type="button">Contexto familiar</button>
+<button class="boton" id="btn-exportar" type="button"><svg aria-hidden="true" class="ico"><use href="#i-descargar"></use></svg> Exportar reporte PDF</button>
+</div>
+</div>
+<p class="nota-ambar" hidden="" id="aviso-alerta"><svg aria-hidden="true" class="ico"><use href="#i-alerta"></use></svg> <span>Este paciente tiene una alerta clínica por revisar.</span> <button class="enlace" data-contexto="" type="button">Ver alerta</button></p>
+<div class="historial-rejilla">
+<div class="caja-blanca">
+<div class="grafico-cab"><div><p class="caja-titulo">Evolución del puntaje cognitivo</p><p class="txt-sec" id="grafico-rango"></p></div>
+<p class="leyenda"><span><i class="punto p-azul"></i> Memoria de trabajo</span><span><i class="punto p-verde"></i> Atención</span></p></div>
+<div class="grafico" id="grafico-evolucion"></div>
+<p class="aviso" hidden="" id="grafico-vacio">No se registran sesiones de estimulación en el rango seleccionado.</p>
+<div class="metricas" id="metricas"></div>
+<div class="notas-rapidas"><p class="caja-titulo">Notas rápidas de evolución</p><ul id="notas-rapidas"></ul></div>
+<details class="datos-tabla"><summary>Ver los datos en tabla</summary><table class="tabla-datos" id="tabla-evolucion"></table></details>
+</div>
+<div class="columna">
+<div class="caja-blanca">
+<div class="persona"><span aria-hidden="true" class="avatar grande celeste" id="ficha-avatar"></span><div><strong class="nombre-ficha" id="ficha-nombre"></strong><p class="txt-sec" id="ficha-datos"></p><span class="pildora azul">DCL incipiente</span></div></div>
+<p class="contacto-fam"><small>Contacto familiar</small><strong id="ficha-contacto"></strong><span class="txt-sec" id="ficha-telefono"></span></p>
+</div>
+<div class="rejilla-2 compacta">
+<div class="caja-blanca centro"><p class="txt-sec">Adherencia general</p><div id="dona"></div></div>
+<div class="caja-blanca centro"><p class="txt-sec">Estado anímico promedio</p><div id="cara-animo"></div><strong id="animo-prom"></strong></div>
+</div>
+<div class="caja-blanca"><p class="caja-titulo">Registro de actividad en casa</p><ul class="linea-tiempo" id="registro-casa"></ul></div>
+</div>
+</div>
+</div>
+<!-- VISTA 3: alertas y contexto del hogar (mockup WW-PS-04) -->
+<div hidden="" id="vista-contexto" tabindex="-1">
+<p class="migas"><button class="enlace" data-volver="" type="button">Pacientes</button> <span>/</span> <button class="enlace" data-historial="" id="miga-historial" type="button"></button> <span>/</span> <strong>Alertas y contexto</strong></p>
+<h3 class="titulo-app" id="contexto-titulo"></h3>
+<div class="contexto-rejilla">
+<div class="columna">
+<!-- HU-038 y HU-045 -->
+<div class="alerta-clinica" hidden="" id="alerta-clinica">
+<span class="ficha-ico ambar-fuerte"><svg aria-hidden="true" class="ico"><use href="#i-alerta"></use></svg></span>
+<div><p class="alerta-rotulo">Alerta clínica</p><p class="alerta-titulo" id="alerta-texto"></p><p class="estado" id="estado-alerta"></p>
+<button class="boton ambar" id="btn-revisado" type="button">Marcar alerta como revisada</button></div>
+</div>
+<p class="nota-verde" hidden="" id="sin-alerta"><svg aria-hidden="true" class="ico"><use href="#i-check-circulo"></use></svg> <span>Sin alertas clínicas para este paciente.</span></p>
+<div class="caja-blanca">
+<div class="grafico-cab"><div><p class="caja-titulo">Desglose cuantitativo por tipo de ejercicio</p><p class="txt-sec">Esperado vs. real · últimas 3 sesiones</p></div>
+<p class="leyenda"><span><i class="punto p-gris"></i> Esperado</span><span><i class="punto p-azul"></i> Real</span><span><i class="punto p-ambar"></i> Fuera de rango</span></p></div>
+<div class="rejilla-2" id="desglose"></div>
+</div>
+</div>
+<div class="columna">
+<div class="caja-blanca"><p class="caja-titulo">Bitácora del cuidador familiar (<span id="bitacora-cuidador"></span>)</p><ul class="linea-tiempo" id="bitacora-familiar"></ul></div>
+<!-- HU-046 -->
+<div class="caja-blanca">
+<p class="caja-titulo">Notas clínicas del médico</p>
+<form class="form-panel" id="form-nota" novalidate="">
+<label class="solo-lector" for="nota-medica">Nueva nota clínica</label>
+<textarea id="nota-medica" placeholder="Escriba observaciones, ajustes de tratamiento o plan de seguimiento…" rows="3"></textarea>
+<button class="boton" type="submit">Guardar en historia clínica</button>
+<p class="mensaje-estado" id="msg-nota" role="status"></p>
+</form>
+<ul class="linea-tiempo" id="lista-notas"></ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- HU-039: ventana de exportación (mockup WW-PS-05) -->
+<dialog aria-labelledby="t-exportar" class="ventana ancha" id="dlg-exportar">
+<div class="ventana-cab"><h3 id="t-exportar">Exportar reporte clínico de evolución</h3><button aria-label="Cerrar" class="cerrar" data-cerrar="" type="button"><svg aria-hidden="true" class="ico"><use href="#i-cerrar"></use></svg></button></div>
+<div class="ventana-cuerpo exportar">
+<div aria-hidden="true" class="mini-hoja"><div class="mini-cab"><strong>CogniVida</strong><span>Reporte de evolución</span></div><p id="mini-paciente"></p><svg viewbox="0 0 160 70"><rect fill="#F1F5F9" height="70" rx="3" width="160" x="0" y="0"></rect><path d="M8 56 L50 44 L90 30 L152 14" fill="none" stroke="#2563EA" stroke-width="2"></path><path d="M8 46 L50 40 L90 42 L152 32" fill="none" stroke="#17A34A" stroke-width="2"></path></svg><span class="linea"></span><span class="linea"></span><span class="linea"></span><span class="linea ambar"></span></div>
+<div class="exportar-ops">
+<fieldset class="checks"><legend>Contenido del reporte</legend>
+<label><input checked="" id="exp-graficos" type="checkbox"/> Incluir gráficos longitudinales</label>
+<label><input checked="" id="exp-bitacora" type="checkbox"/> Incluir bitácora del cuidador</label>
+<label><input checked="" id="exp-alertas" type="checkbox"/> Incluir registro de alertas</label>
+<label><input id="exp-notas" type="checkbox"/> Incluir notas de diagnóstico</label>
+</fieldset>
+<fieldset class="checks"><legend>Formato</legend>
+<label class="formato"><input checked="" name="exp-formato" type="radio"/> <span><strong>PDF estandarizado</strong><small>Recomendado para historia clínica</small></span></label>
+</fieldset>
+<p class="mensaje-estado" id="msg-exportar" role="status"></p>
+</div>
+</div>
+<div class="ventana-pie"><button class="boton neutro" data-cerrar="" type="button">Cancelar</button><button class="boton" id="btn-descargar" type="button"><svg aria-hidden="true" class="ico"><use href="#i-descargar"></use></svg> Descargar reporte PDF</button></div>
+</dialog>
+<p class="limite">Simulación con datos ficticios: no corresponde a pacientes reales.</p>
+</div>
+</section>
+<!-- PROYECTOS (Paulo Arana) -->
+<section class="seccion fondo" data-role="publico" id="proyectos" tabindex="-1">
+<div class="contenedor dos-columnas">
+<img alt="Profesional de la salud revisando el progreso de un paciente" class="foto" src="imagenes/proyectos.png"/>
+<div>
+<h2>Proyectos</h2>
+<p>
             Nuestros proyectos contribuyen a la meta del ODS 3 de
             garantizar una vida sana y promover el bienestar de todas
             las personas en todas las edades.
           </p>
-
-          <h3>Mente Activa en Casa</h3>
-          <p>
+<h3>Mente Activa en Casa</h3>
+<p>
             Programa de estimulación cognitiva diaria basado en el
             modelo preventivo LatAm-FINGERS, sin límites de tiempo
             punitivos para el adulto mayor.
           </p>
-
-          <h3>Cuidador Conectado</h3>
-          <p>
+<h3>Cuidador Conectado</h3>
+<p>
             Red de apoyo familiar que comparte turnos, rutinas y
             medicamentos para reducir la sobrecarga del cuidador.
           </p>
-
-          <h3>Seguimiento Clínico Digital</h3>
-          <p>
+<h3>Seguimiento Clínico Digital</h3>
+<p>
             Reportes de evolución para centros de atención primaria que
             facilitan la detección temprana de declive cognitivo.
           </p>
-        </div>
+</div>
+</div>
+</section>
+<!-- GALERÍA (Luis Cruz) -->
+<section class="seccion" data-role="publico" id="galeria" tabindex="-1">
+<div class="contenedor">
+<h2>Galería</h2>
+<p>Conoce cómo se ve CogniVida en cada dispositivo.</p>
+<div class="galeria">
+<figure>
+<img alt="Módulo del adulto mayor en tablet" src="imagenes/m1.png"/>
+<figcaption>Módulo del adulto mayor</figcaption>
+</figure>
+<figure>
+<img alt="Panel del cuidador familiar en celular" src="imagenes/m2.png"/>
+<figcaption>Panel del cuidador familiar</figcaption>
+</figure>
+<figure>
+<img alt="Dashboard clínico del profesional de la salud" src="imagenes/m3.png"/>
+<figcaption>Dashboard clínico</figcaption>
+</figure>
+</div>
+<p><a class="boton secundario" href="recursos.html">Ver el video de presentación</a></p>
+</div>
+</section>
+<!-- TESTIMONIOS (Erick Ticlla) -->
 
-      </div>
-    </section>
-
-    <!-- GALERÍA (Luis Cruz) -->
-    <section id="galeria" tabindex="-1" class="seccion">
-      <div class="contenedor">
-
-        <h2>Galería</h2>
-
-        <p>Conoce cómo se ve CogniVida en cada dispositivo.</p>
-
-        <div class="galeria">
-          <figure>
-            <img src="imagenes/m1.png" alt="Módulo del adulto mayor en tablet">
-            <figcaption>Módulo del adulto mayor</figcaption>
-          </figure>
-          <figure>
-            <img src="imagenes/m2.png" alt="Panel del cuidador familiar en celular">
-            <figcaption>Panel del cuidador familiar</figcaption>
-          </figure>
-          <figure>
-            <img src="imagenes/m3.png" alt="Dashboard clínico del profesional de la salud">
-            <figcaption>Dashboard clínico</figcaption>
-          </figure>
-        </div>
-
-        <p><a class="boton secundario" href="recursos.html">Ver el video de presentación</a></p>
-
-      </div>
-    </section>
-
-    <!-- TESTIMONIOS (Erick Ticlla) -->
-    <section id="testimonios" tabindex="-1" class="seccion fondo">
-      <div class="contenedor">
-
-        <h2>Testimonios</h2>
-
-        <p>Lo que dicen nuestros usuarios durante las entrevistas:</p>
-
-        <div class="tarjetas">
-          <blockquote class="tarjeta">
-            <p>"Ahora hago mis ejercicios sola y con letras grandes, sin que nadie me apure."</p>
-            <p>— Elena, adulta mayor, 72 años</p>
-          </blockquote>
-
-          <blockquote class="tarjeta">
-            <p>"Recibo una alerta si mi mamá no hizo su rutina y ya no dependo de notas en papel para sus medicinas."</p>
-            <p>— Carmen, cuidadora familiar</p>
-          </blockquote>
-
-          <blockquote class="tarjeta">
-            <p>"El gráfico de evolución me da datos objetivos para ajustar el tratamiento en la consulta."</p>
-            <p>— Dr. Ramírez, médico de atención primaria</p>
-          </blockquote>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- CONTÁCTANOS + HU-008 Solicitar apoyo a mi cuidador (Fabrizio Aguirre)
+<!-- CONTÁCTANOS + HU-008 Solicitar apoyo a mi cuidador (Fabrizio Aguirre)
          Los campos no llevan name: no se agregan datos a la URL -->
-    <section id="contacto" tabindex="-1" class="seccion">
-      <div class="contenedor dos-columnas">
+<section class="seccion" data-role="adulto" hidden="" id="contacto" tabindex="-1">
+<div class="contenedor dos-columnas">
+<div>
+<h2>Solicitar apoyo</h2>
+<p class="hu trazabilidad">HU-008 · Solicitar apoyo a mi cuidador</p>
 
-        <div>
-          <h2>Contáctanos</h2>
-          <p class="hu">HU-008 · Solicitar apoyo a mi cuidador</p>
-          <p>Lima, Perú</p>
-          <p>Teléfono: (01) 555-0123</p>
-          <p>Correo: contacto@cognivida.pe</p>
 
-          <!-- S11 - HU-008 Solicitar apoyo a mi cuidador (Fabrizio Aguirre) -->
-          <div id="contenedor-apoyo" class="apoyo-accesible">
-            <!-- Botón inicial -->
-            <button type="button" id="btn-solicitar-apoyo" class="btn-accesible btn-primario">Solicitar apoyo</button>
 
-            <!-- Panel de confirmación oculto por defecto -->
-            <div id="panel-apoyo" class="oculto" aria-live="polite">
-              <div class="persona"><span class="avatar grande" aria-hidden="true">D</span><p><strong>Diego</strong><br><span class="txt-sec">Tu cuidador</span></p></div>
-              <p id="mensaje-apoyo" class="texto-grande">
+<!-- S11 - HU-008 Solicitar apoyo a mi cuidador (Fabrizio Aguirre) -->
+<div class="apoyo-accesible" id="contenedor-apoyo">
+<!-- Botón inicial -->
+<button class="btn-accesible btn-primario" id="btn-solicitar-apoyo" type="button">Solicitar apoyo</button>
+<!-- Panel de confirmación oculto por defecto -->
+<div aria-live="polite" class="oculto" id="panel-apoyo">
+<div class="persona"><span aria-hidden="true" class="avatar grande">D</span><p><strong>Diego</strong><br/><span class="txt-sec">Tu cuidador</span></p></div>
+<p class="texto-grande" id="mensaje-apoyo">
                 ¿Pedir ayuda a <strong>Diego</strong> con la actividad <strong>Memoria visual</strong>?
               </p>
+<div class="grupo-botones" id="acciones-apoyo">
+<button class="btn-accesible btn-primario" id="btn-enviar-solicitud" type="button">Enviar solicitud</button>
+<button class="btn-accesible btn-secundario" id="btn-cancelar-apoyo" type="button">Cancelar</button>
+</div>
+<!-- Casilla para demostrar el CA03 sin desconectar el equipo -->
+<p class="simular">
+<input id="simular-sin-conexion" type="checkbox"/>
+<label for="simular-sin-conexion">Simular sin conexión (prueba del CA03)</label>
+</p>
+</div>
+</div>
 
-              <div id="acciones-apoyo" class="grupo-botones">
-                <button type="button" id="btn-enviar-solicitud" class="btn-accesible btn-primario">Enviar solicitud</button>
-                <button type="button" id="btn-cancelar-apoyo" class="btn-accesible btn-secundario">Cancelar</button>
-              </div>
+<p class="limite">Demostración local: no se envía una solicitud real.</p></div>
 
-              <!-- Casilla para demostrar el CA03 sin desconectar el equipo -->
-              <p class="simular">
-                <input type="checkbox" id="simular-sin-conexion">
-                <label for="simular-sin-conexion">Simular sin conexión (prueba del CA03)</label>
-              </p>
-            </div>
-          </div>
-
-          <p class="limite">Simulación: el formulario no envía ni guarda datos. Al completarlo verás una pantalla de confirmación de ejemplo.</p>
-        </div>
-
-        <form class="formulario" action="confirmacion.html" method="get">
-
-          <p>
-            <label for="nombre">Nombre completo</label>
-            <input type="text" id="nombre" required>
-          </p>
-
-          <p>
-            <label for="correo">Correo del cuidador</label>
-            <input type="email" id="correo" required>
-          </p>
-
-          <p>
-            <label for="perfil">Soy</label>
-            <select id="perfil" required>
-              <option value="">Selecciona una opción</option>
-              <option value="adulto">Adulto mayor</option>
-              <option value="cuidador">Cuidador familiar</option>
-              <option value="medico">Profesional de la salud</option>
-            </select>
-          </p>
-
-          <p>
-            <label for="mensaje">¿En qué necesitas apoyo?</label>
-            <textarea id="mensaje" rows="4" minlength="15" required></textarea>
-          </p>
-
-          <p>
-            <button class="boton" type="submit">Enviar solicitud</button>
-          </p>
-
-        </form>
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- PIE DE PÁGINA -->
-  <footer class="pie">
-    <div class="contenedor">
-
-      <h2>Contacto y redes sociales</h2>
-
-      <p>Correo: contacto@cognivida.pe</p>
-
-      <p class="pie-enlaces"><a href="#proyectos">Proyectos</a> · <a href="#galeria">Galería</a> · <a href="#testimonios">Testimonios</a> · <a href="recursos.html">Video y guía</a></p>
-
-      <p class="redes">
-        <a href="https://www.facebook.com/" aria-label="Facebook">
-          <img src="iconos/facebook.svg" alt="" width="40" height="40">
-        </a>
-        <a href="https://www.instagram.com/" aria-label="Instagram">
-          <img src="iconos/instagram.svg" alt="" width="40" height="40">
-        </a>
-        <a href="https://www.youtube.com/" aria-label="YouTube">
-          <img src="iconos/youtube.svg" alt="" width="40" height="40">
-        </a>
-      </p>
-
-      <p>
-        &copy; 2026 CogniVida.
+</div>
+</section>
+</main>
+<!-- PIE DE PÁGINA -->
+<footer class="pie">
+<div class="contenedor">
+<h2>Contacto y redes sociales</h2>
+<p>Correo: contacto@cognivida.pe</p>
+<p class="pie-enlaces"><a href="#proyectos">Proyectos</a> · <a href="#galeria">Galería</a> · <a href="#perfiles">Perfiles</a> · <a href="recursos.html">Video y guía</a></p>
+<p class="redes">
+<a aria-label="Facebook" href="https://www.facebook.com/">
+<img alt="" height="40" src="iconos/facebook.svg" width="40"/>
+</a>
+<a aria-label="Instagram" href="https://www.instagram.com/">
+<img alt="" height="40" src="iconos/instagram.svg" width="40"/>
+</a>
+<a aria-label="YouTube" href="https://www.youtube.com/">
+<img alt="" height="40" src="iconos/youtube.svg" width="40"/>
+</a>
+</p>
+<p>
+        © 2026 CogniVida.
         Todos los derechos reservados.
       </p>
-
-    </div>
-  </footer>
-
-  <!-- S14 - Asistente de navegación (Saul Mamani). Código base de Gemini -->
-  <div id="asis-contenedor" class="asis-contenedor">
-    <!-- Barra de recuperación tras navegar -->
-    <div id="asis-barra-volver" class="asis-barra-volver caja-blanca" role="status" hidden>
-      <p id="asis-texto-volver" class="asis-texto-volver">Te moviste a otra sección.</p>
-      <button type="button" id="asis-btn-volver-flotante" class="boton secundario">Volver a donde estaba</button>
-      <button type="button" id="asis-btn-quedarme" class="boton neutro">Quedarme aquí</button>
-    </div>
-
-    <!-- Panel del asistente -->
-    <section id="asis-panel" class="tarjeta asis-panel" role="dialog" aria-modal="false" aria-labelledby="asis-titulo" hidden>
-      <header class="asis-encabezado">
-        <div>
-          <h2 id="asis-titulo" class="asis-titulo">Asistente de navegación</h2>
-          <span class="pildora azul">Solo ubica secciones</span>
-        </div>
-        <button type="button" id="asis-btn-cerrar" class="boton neutro asis-btn-cerrar" aria-label="Cerrar asistente">Cerrar</button>
-      </header>
-
-      <!-- Transparencia -->
-      <div class="nota-azul asis-transparencia">
-        <p><strong>Cómo funciona:</strong> respondo por palabras clave para llevarte a una sección de esta página. Puedo equivocarme. No soy una persona, no guardo lo que escribes y no doy consejos médicos.</p>
-      </div>
-
-      <div id="asis-aviso-soporte" class="nota-ambar" role="status" hidden></div>
-
-      <!-- Sugerencias rápidas -->
-      <div class="asis-sugerencias" role="group" aria-label="Opciones frecuentes">
-        <p class="asis-etiqueta">Toca una opción frecuente:</p>
-        <div class="asis-lista-sugerencias">
-          <button type="button" class="boton secundario asis-sugerencia" data-consulta="ver mis actividades">Ver mis actividades</button>
-          <button type="button" class="boton secundario asis-sugerencia" data-consulta="registrar una pastilla">Registrar una pastilla</button>
-          <button type="button" class="boton secundario asis-sugerencia" data-consulta="agrandar la letra">Agrandar la letra</button>
-          <button type="button" class="boton secundario asis-sugerencia" data-consulta="ver a un paciente">Ver a un paciente</button>
-          <button type="button" class="boton secundario asis-sugerencia" data-consulta="pedir ayuda">Pedir ayuda</button>
-        </div>
-      </div>
-
-      <form id="asis-formulario" class="asis-formulario" novalidate>
-        <label for="asis-entrada" class="asis-etiqueta">O escribe lo que buscas:</label>
-        <div class="asis-fila-entrada">
-          <input type="text" id="asis-entrada" class="asis-entrada" placeholder="Ejemplo: rutina, pastillas" autocomplete="off">
-          <button type="submit" id="asis-btn-buscar" class="boton">Buscar</button>
-        </div>
-      </form>
-
-      <div id="asis-respuesta" class="asis-respuesta" role="status" aria-live="polite">
-        <p>Elige una opción de arriba o escribe qué necesitas encontrar.</p>
-      </div>
-
-      <!-- Confirmación (control) -->
-      <div id="asis-confirmacion" class="asis-confirmacion" hidden>
-        <p id="asis-pregunta-confirmacion" class="asis-pregunta"></p>
-        <div class="asis-acciones-confirmacion">
-          <button type="button" id="asis-btn-si" class="boton">Sí, llévame</button>
-          <button type="button" id="asis-btn-no" class="boton neutro">No, gracias</button>
-        </div>
-      </div>
-
-      <!-- Recuperación dentro del panel -->
-      <div id="asis-recuperacion" class="asis-recuperacion" hidden>
-        <button type="button" id="asis-btn-volver-panel" class="boton secundario">Volver a donde estaba</button>
-      </div>
-    </section>
-
-    <!-- Botón fijo principal -->
-    <button type="button" id="asis-btn-abrir" class="boton asis-btn-abrir" aria-expanded="false" aria-controls="asis-panel">¿En qué te ayudo?</button>
-  </div>
-
+</div>
+</footer>
+<!-- S14 - Asistente de navegación (Saul Mamani). Código base de Gemini -->
+<div class="asis-contenedor" hidden="" id="asis-contenedor">
+<!-- Barra de recuperación tras navegar -->
+<div class="asis-barra-volver caja-blanca" hidden="" id="asis-barra-volver" role="status">
+<p class="asis-texto-volver" id="asis-texto-volver">Te moviste a otra sección.</p>
+<button class="boton secundario" id="asis-btn-volver-flotante" type="button">Volver a donde estaba</button>
+<button class="boton neutro" id="asis-btn-quedarme" type="button">Quedarme aquí</button>
+</div>
+<!-- Panel del asistente -->
+<section aria-labelledby="asis-titulo" aria-modal="false" class="tarjeta asis-panel" hidden="" id="asis-panel" role="dialog">
+<header class="asis-encabezado">
+<div>
+<h2 class="asis-titulo" id="asis-titulo">Asistente de navegación</h2>
+<span class="pildora azul">Solo ubica secciones</span>
+</div>
+<button aria-label="Cerrar asistente" class="boton neutro asis-btn-cerrar" id="asis-btn-cerrar" type="button">Cerrar</button>
+</header>
+<!-- Transparencia -->
+<div class="nota-azul asis-transparencia">
+<p><strong>Cómo funciona:</strong> respondo por palabras clave para llevarte a una sección de esta página. Puedo equivocarme. No soy una persona, no guardo lo que escribes y no doy consejos médicos.</p>
+</div>
+<div class="nota-ambar" hidden="" id="asis-aviso-soporte" role="status"></div>
+<!-- Sugerencias rápidas -->
+<div aria-label="Opciones frecuentes" class="asis-sugerencias" role="group">
+<p class="asis-etiqueta">Toca una opción frecuente:</p>
+<div class="asis-lista-sugerencias">
+<button class="boton secundario asis-sugerencia" data-consulta="ver mis actividades" type="button">Ver mis actividades</button>
+<button class="boton secundario asis-sugerencia" data-consulta="registrar una pastilla" type="button">Registrar una pastilla</button>
+<button class="boton secundario asis-sugerencia" data-consulta="agrandar la letra" type="button">Agrandar la letra</button>
+<button class="boton secundario asis-sugerencia" data-consulta="ver a un paciente" type="button">Ver a un paciente</button>
+<button class="boton secundario asis-sugerencia" data-consulta="pedir ayuda" type="button">Pedir ayuda</button>
+</div>
+</div>
+<form class="asis-formulario" id="asis-formulario" novalidate="">
+<label class="asis-etiqueta" for="asis-entrada">O escribe lo que buscas:</label>
+<div class="asis-fila-entrada">
+<input autocomplete="off" class="asis-entrada" id="asis-entrada" placeholder="Ejemplo: rutina, pastillas" type="text"/>
+<button class="boton" id="asis-btn-buscar" type="submit">Buscar</button>
+</div>
+</form>
+<div aria-live="polite" class="asis-respuesta" id="asis-respuesta" role="status">
+<p>Elige una opción de arriba o escribe qué necesitas encontrar.</p>
+</div>
+<!-- Confirmación (control) -->
+<div class="asis-confirmacion" hidden="" id="asis-confirmacion">
+<p class="asis-pregunta" id="asis-pregunta-confirmacion"></p>
+<div class="asis-acciones-confirmacion">
+<button class="boton" id="asis-btn-si" type="button">Sí, llévame</button>
+<button class="boton neutro" id="asis-btn-no" type="button">No, gracias</button>
+</div>
+</div>
+<!-- Recuperación dentro del panel -->
+<div class="asis-recuperacion" hidden="" id="asis-recuperacion">
+<button class="boton secundario" id="asis-btn-volver-panel" type="button">Volver a donde estaba</button>
+</div>
+</section>
+<!-- Botón fijo principal -->
+<button aria-controls="asis-panel" aria-expanded="false" class="boton asis-btn-abrir" id="asis-btn-abrir" type="button">¿En qué te ayudo?</button>
+</div>
 </body>
 </html>

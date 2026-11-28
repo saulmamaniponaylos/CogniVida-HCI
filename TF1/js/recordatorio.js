@@ -10,7 +10,7 @@ const banner = document.querySelector('#banner-actividad');
 const btnCerrar = document.querySelector('#btn-cerrar-banner');
 const btnVer = document.querySelector('#btn-ver-actividad');
 // CAMBIO: secciones que recibirán el foco (ya tienen tabindex="-1" por el menú ACME).
-const inicio = document.querySelector('#inicio');
+const inicio = document.querySelector('#adulto-inicio') || document.querySelector('#inicio');
 const orientador = document.querySelector('#orientador');
 
 // PASO 2. Mostrar el banner con una transición suave (CA01).

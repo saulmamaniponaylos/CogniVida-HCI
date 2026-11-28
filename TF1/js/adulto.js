@@ -149,7 +149,7 @@
     } else {
       detalleComenzar.hidden = true;
     }
-    if (!sinFoco) detalle.focus();
+    if (!sinFoco) { if (window.CogniPortal) window.CogniPortal.ir('detalle-actividad'); else detalle.focus(); }
   }
 
   // PASO 5. HU-007: rutina de los próximos 7 días con selector de días

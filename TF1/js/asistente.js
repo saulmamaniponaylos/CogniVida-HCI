@@ -54,6 +54,14 @@
     { id: "contacto", nombre: "Contacto y ayuda" }
   ];
 
+  if(document.body.classList.contains('portal-v2')){var permitidas=['actividades-hoy','tamano','contacto','mi-dia','rutina-semana','progreso-am','orientador','ejercicio'];INTENCIONES=INTENCIONES.filter(i=>permitidas.includes(i.id));OPCIONES_RESCATE=OPCIONES_RESCATE.filter(i=>permitidas.includes(i.id));OPCIONES_RESCATE.push({id:'orientador',nombre:'Ejercicios'});}
+  // CAMBIO (versión final): se ocultan las sugerencias de otros perfiles
+  if (document.body.classList.contains('portal-v2')) {
+    document.querySelectorAll('.asis-sugerencia').forEach(function (b) {
+      if (!buscarPermitida(b.getAttribute('data-consulta'))) b.hidden = true;
+    });
+  }
+  function buscarPermitida(t) { return ['registrar una pastilla', 'ver a un paciente'].indexOf(t) === -1; }
   // PASO 2: Referencias al DOM y estado interno
   var btnAbrir = document.getElementById("asis-btn-abrir");
   var panel = document.getElementById("asis-panel");
@@ -80,6 +88,7 @@
 
   var intencionPendiente = null;
   var posicionAnterior = null;
+  var pantallaAnterior = null;
 
   // PASO 3: Verificación de compatibilidad del navegador (degradación elegante)
   var soportaDesplazamiento = typeof window.scrollTo === "function";
@@ -247,13 +256,21 @@
 
     // Guardar posición actual antes de mover la página
     posicionAnterior = window.pageYOffset || document.documentElement.scrollTop || 0;
+    pantallaAnterior = location.hash;                 // CAMBIO (versión final)
 
     var rect = destino.getBoundingClientRect();
     var yObjetivo = rect.top + posicionAnterior - alturaEncabezado();
     var nombreDestino = intencionPendiente.nombre;
     var idDestino = intencionPendiente.id;
 
-    var movido = desplazarA(yObjetivo);
+    // CAMBIO (versión final): en el portal cada sección es una pantalla; se cambia de vista
+    var movido;
+    if (window.CogniPortal) {
+      window.CogniPortal.ir(idDestino);
+      movido = true;
+    } else {
+      movido = desplazarA(yObjetivo);
+    }
     if (!movido) {
       // Alternativa manual si el navegador no soporta scrollTo
       window.location.hash = "#" + idDestino;
@@ -285,6 +302,9 @@
   function volverDondeEstaba() {
     if (posicionAnterior === null) {
       return;
+    }
+    if (window.CogniPortal && pantallaAnterior) {     // CAMBIO (versión final)
+      history.back();
     }
 
     desplazarA(posicionAnterior);
