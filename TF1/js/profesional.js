@@ -16,7 +16,8 @@
   const panel = document.querySelector('#profesional');
   if (!panel) return;
   const $ = s => document.querySelector(s);
-  const MEDICO = 'Dr. Ricardo Galleno';
+  // CAMBIO (versión final): usa el nombre que escribió el profesional al ingresar (dato de demostración)
+  const medico = () => ((window.CogniPortal && window.CogniPortal.nombre && window.CogniPortal.nombre('profesional')) || 'Dr. Ricardo Galleno').replace(/</g, '&lt;');
   const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   const haceDias = n => { const d = new Date(); d.setDate(d.getDate() - n); return d; };
   const corta = d => d.getDate() + ' ' + MESES[d.getMonth()];
@@ -224,7 +225,7 @@
     if (texto) {
       $('#alerta-texto').textContent = texto;
       btnRevisado.hidden = !!revision;
-      estadoAlerta.textContent = revision ? 'Verificada / revisada por ' + MEDICO + ' el ' + revision : 'Detectada el ' + new Date().toLocaleDateString('es-PE') + ' · Requiere evaluación clínica';
+      estadoAlerta.textContent = revision ? 'Verificada / revisada por ' + medico() + ' el ' + revision : 'Detectada el ' + new Date().toLocaleDateString('es-PE') + ' · Requiere evaluación clínica';
       estadoAlerta.className = 'estado ' + (revision ? 'estado-administrado' : 'estado-pendiente');
       alerta.classList.toggle('revisada', !!revision);
     }
@@ -332,7 +333,7 @@
     listaNotas.innerHTML = lst.length ? '' : '<li class="vacio">Sin anotaciones para este paciente.</li>';
     lst.forEach(n => {
       const li = document.createElement('li');
-      li.innerHTML = '<span class="punto p-azul"></span><span class="crece"><strong>' + n.fecha + ' · ' + MEDICO + '</strong>' + n.texto + '</span>';
+      li.innerHTML = '<span class="punto p-azul"></span><span class="crece"><strong>' + n.fecha + ' · ' + medico() + '</strong>' + n.texto + '</span>';
       listaNotas.appendChild(li);
     });
     msgNota.textContent = '';
@@ -380,7 +381,7 @@
     y = 752;
     txt(48, y, p.nombre + ' · ' + p.edad + ' años · DNI ' + p.dni, 14, true); y -= 18;
     parrafo('Diagnóstico: DCL incipiente. Adherencia general: ' + p.pct + '% (' + p.adherencia + '). Contacto familiar: ' + p.contacto + '.');
-    parrafo('Emitido por ' + MEDICO + ' (CMP 48213) el ' + new Date().toLocaleString('es-PE', { dateStyle: 'short', timeStyle: 'short' }) + '. Periodo: ' + dias + ' días.');
+    parrafo('Emitido por ' + medico() + ' (CMP 48213) el ' + new Date().toLocaleString('es-PE', { dateStyle: 'short', timeStyle: 'short' }) + '. Periodo: ' + dias + ' días.');
     if (op.graficos) {
       titulo('Evolución del puntaje cognitivo');
       if (!ses.length) parrafo('No se registran sesiones en el periodo.');

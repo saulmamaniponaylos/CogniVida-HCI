@@ -118,7 +118,9 @@
     if (!b) return;
     const li = b.closest('li');
     const est = li.querySelector('.estado-solicitud');
-    est.textContent = 'Atendida por Diego a las ' + horaActual();
+    // CAMBIO (versión final): firma con el nombre que escribió el cuidador al ingresar
+    const quien = (window.CogniPortal && window.CogniPortal.nombre && window.CogniPortal.nombre('cuidador', true)) || 'Diego';
+    est.textContent = 'Atendida por ' + quien + ' a las ' + horaActual();
     est.classList.replace('estado-pendiente', 'estado-administrado');
     li.classList.add('atendida');
     li.querySelector('.solicitud-acc').remove();

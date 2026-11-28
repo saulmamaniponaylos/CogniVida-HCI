@@ -100,6 +100,8 @@
 <h2 id="login-titulo">Ingresa a tu espacio</h2>
 <p id="login-desc" class="sub-app">Escribe tu correo y contraseña para continuar.</p>
 <form id="login-demo" novalidate>
+<label for="nombre-demo" id="nombre-etiqueta">¿Cómo te llamas? (opcional)</label>
+<input autocomplete="name" id="nombre-demo" maxlength="40" type="text"/>
 <label for="usuario-demo" id="login-etiqueta">Correo electrónico (obligatorio)</label>
 <input autocomplete="username" id="usuario-demo" type="email" required/>
 <label for="clave-demo" id="clave-etiqueta">Contraseña (obligatoria)</label>
@@ -192,7 +194,7 @@
 <!-- AM-02 Inicio (HU-002) con el recordatorio de HU-005 dentro de la pantalla -->
 <div class="pantalla" data-pantalla="" id="adulto-inicio" tabindex="-1">
 <p class="m-logo"><span aria-hidden="true" class="m-logo-c">C</span> CogniVida</p>
-<h2 class="m-titulo">Hola, Elena</h2>
+<h2 class="m-titulo">Hola, <span data-corto="" data-nombre="adulto">Elena</span></h2>
 <p class="m-sub">¿Qué quieres hacer hoy?</p>
 <div class="banner-recordatorio m-recordatorio" id="banner-actividad" role="alert">
 <div class="m-rec-cab"><span class="m-ficha ambar-fuerte"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg></span><p><strong>Es hora de tu actividad</strong> <span>Ejercicio de atención · Hoy, 3:00 p. m.</span></p></div>
@@ -280,7 +282,7 @@
 <p class="m-logo"><span aria-hidden="true" class="m-logo-c">C</span> CogniVida</p>
 <p aria-hidden="true" class="m-medalla"><svg class="ico"><use href="#i-medalla"></use></svg></p>
 <h2 class="m-titulo">¡Actividad completada!</h2>
-<p class="m-pildora verde"><svg aria-hidden="true" class="ico"><use href="#i-check"></use></svg> ¡Muy bien, Elena!</p>
+<p class="m-pildora verde"><svg aria-hidden="true" class="ico"><use href="#i-check"></use></svg> ¡Muy bien, <span data-corto="" data-nombre="adulto">Elena</span>!</p>
 <div class="m-caja m-resultado" id="ac-resultado">
 <p class="m-txt-sec">Resultado</p>
 <p class="m-puntaje" id="ac-puntaje">0 de 0 aciertos</p>
@@ -439,11 +441,11 @@
 <!-- ===== 01 Inicio ===== -->
 <div class="cu-panel" data-tab="" id="cu-inicio" tabindex="-1">
 <div class="cu-cab">
-<span aria-hidden="true" class="cu-avatar">DM</span>
+<span aria-hidden="true" class="cu-avatar" data-iniciales="cuidador">DM</span>
 <strong class="cu-marca">CogniVida</strong>
 <a class="cu-campana" href="#cu-inicio"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg><span class="num" id="num-avisos">1</span><span class="solo-lector"> avisos sin atender</span></a>
 </div>
-<h2 class="m-titulo cu-hola">Hola, Diego</h2>
+<h2 class="m-titulo cu-hola">Hola, <span data-corto="" data-nombre="cuidador">Diego</span></h2>
 <p class="cu-monitor">Monitoreando a: <strong>Elena Ramos</strong> (Madre · 70 años)</p>
 <p class="cu-linea"><span class="punto"></span> En línea (Tablet conectada)</p>
 <!-- HU-026: alerta de omisión de rutina -->
@@ -733,8 +735,8 @@
 <span aria-hidden="true" class="logo-c blanco">C</span><strong class="app-marca">CogniVida</strong>
 <span class="app-fecha" id="fecha-clinica"></span>
 <span class="campana redonda"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg></span>
-<span aria-hidden="true" class="avatar ambar">RG</span>
-<span class="app-medico"><strong>Dr. Ricardo Galleno</strong><small>Neurología · CMP 48213</small></span>
+<span aria-hidden="true" class="avatar ambar" data-iniciales="profesional">RG</span>
+<span class="app-medico"><strong data-nombre="profesional">Dr. Ricardo Galleno</strong><small>Neurología · CMP 48213</small></span>
 </div>
 <!-- VISTA 1: pacientes asignados (mockup WW-PS-02). HU-033 y HU-042 -->
 <div class="app-cuerpo" id="vista-pacientes" tabindex="-1">
