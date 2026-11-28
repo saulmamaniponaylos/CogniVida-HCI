@@ -29,11 +29,11 @@
 <script defer="" src="js/profesional.js"></script>
 <!-- S14: asistente de navegación (Saul Mamani) -->
 <script defer="" src="js/asistente.js"></script>
-<link href="css/portal.css" rel="stylesheet"/><script defer="" src="js/portal.js"></script></head>
+<link href="css/portal.css" rel="stylesheet"/><link href="css/movil.css" rel="stylesheet"/><script defer="" src="js/movil.js"></script><script defer="" src="js/portal.js"></script></head>
 <body class="portal-v2">
 <!-- ÍCONOS DE LÍNEA (estilo de los mockups). Se usan con <svg class="ico"><use href="#i-nombre"/></svg> -->
 <svg aria-hidden="true" class="sprite" focusable="false" height="0" width="0">
-<symbol id="i-calendario" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></symbol>
+<symbol id="i-izquierda" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="i-pausa" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol><symbol id="i-bombilla" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol><symbol id="i-pieza" viewBox="0 0 24 24"><path d="M4 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H4z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol><symbol id="i-documento" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-camara" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-subir" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></symbol><symbol id="i-compartir" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.6M8.2 13.2l7.6 4.6"/></symbol><symbol id="i-estrella" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol><symbol id="i-microfono" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol><symbol id="i-enviar" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></symbol><symbol id="i-casa" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 9.5V20h5v-6h4v6h5V9.5"/></symbol><symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol><symbol id="i-guardar" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7M8 14h8v7H8z"/></symbol><symbol id="i-corazon" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol><symbol id="i-calendario" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></symbol>
 <symbol id="i-reloj" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></symbol>
 <symbol id="i-campana" viewbox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"></path></symbol>
 <symbol id="i-ajustes" viewbox="0 0 24 24"><circle cx="12" cy="12" r="3.2"></circle><circle cx="12" cy="12" r="7"></circle><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"></path></symbol>
@@ -185,343 +185,477 @@
 </div>
 </section><section class="seccion" data-role="publico" id="perfiles" tabindex="-1"><div class="contenedor"><p class="portal-kicker">UNA PLATAFORMA, TRES EXPERIENCIAS</p><h2>Un espacio pensado para ti</h2><p>Elige cómo quieres conocer CogniVida.</p><div class="rol-grid"><article class="rol-card"><span class="rol-icon"><svg aria-hidden="true" class="ico"><use href="#i-cerebro"></use></svg></span><h3>Adulto mayor</h3><p>Realiza actividades, ejercita tu memoria y consulta tu rutina a tu ritmo.</p><a class="boton secundario" data-perfil="adulto" href="#acceso">Explorar mi espacio personal</a></article><article class="rol-card"><span class="rol-icon"><svg aria-hidden="true" class="ico"><use href="#i-usuario"></use></svg></span><h3>Cuidador familiar</h3><p>Organiza medicamentos, turnos y alertas de tu familiar.</p><a class="boton secundario" data-perfil="cuidador" href="#acceso">Explorar panel del cuidador</a></article><article class="rol-card"><span class="rol-icon"><svg aria-hidden="true" class="ico"><use href="#i-estetoscopio"></use></svg></span><h3>Profesional de la salud</h3><p>Consulta pacientes, evolución cognitiva y reportes de seguimiento.</p><a class="boton secundario" data-perfil="profesional" href="#acceso">Explorar panel clínico</a></article></div></div></section>
 <!-- TF1 - MÓDULO ADULTO MAYOR: HU-002, HU-003, HU-004, HU-006, HU-007, HU-011 (js/adulto.js) -->
-<section class="seccion modulo" data-role="adulto" hidden="" id="mi-dia" tabindex="-1"><div class="banner-recordatorio" id="banner-actividad" role="alert">
-<div class="contenedor banner-contenido">
-<div class="banner-txt"><span class="ficha-ico ambar-fuerte"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg></span><p><strong>Es hora de tu actividad</strong><br/>Memoria visual · Hoy, 10:00 a. m.</p></div>
-<div class="banner-acciones">
-<a class="boton" href="#orientador" id="btn-ver-actividad">Ver actividad</a>
-<button class="boton secundario" id="btn-cerrar-banner" type="button">Cerrar</button>
-</div>
-</div>
-</div>
-<div class="contenedor">
-<p class="etiqueta-modulo trazabilidad">Módulo · Adulto mayor</p>
-<h2>Mi día en CogniVida</h2>
-<p class="hu trazabilidad">HU-002 · HU-003 · HU-004 · HU-006 · HU-007 · HU-011</p>
-<div class="pantallas">
-<div class="columna">
-<!-- HU-002: inicio con accesos grandes (mockup AM-02) -->
+<!-- TF1 - MÓDULO ADULTO MAYOR (mockups AM-02 a AM-13, formato celular)
+     HU-002 · HU-003 · HU-004 · HU-005 · HU-006 · HU-007 · HU-011 · HU-012 · HU-013 · HU-014 · HU-016 -->
+<section class="seccion modulo movil" data-role="adulto" hidden="" id="mi-dia" tabindex="-1">
+<div class="tel">
+<!-- AM-02 Inicio (HU-002) con el recordatorio de HU-005 dentro de la pantalla -->
 <div class="pantalla" data-pantalla="" id="adulto-inicio" tabindex="-1">
-<p class="logo-app"><span aria-hidden="true" class="logo-c">C</span> CogniVida</p>
-<h3 class="titulo-app">Hola, Elena</h3>
-<p class="sub-app">Hoy es <span id="fecha-hoy"></span>. ¿Qué quieres hacer?</p>
-<nav aria-label="Accesos del adulto mayor" class="accesos">
-<a class="acceso" href="#actividades-hoy"><span class="ficha-ico azul"><svg aria-hidden="true" class="ico"><use href="#i-calendario"></use></svg></span><span class="acceso-txt">Mis actividades</span><svg aria-hidden="true" class="ico flecha"><use href="#i-derecha"></use></svg></a>
-<a class="acceso" href="#rutina-semana"><span class="ficha-ico azul"><svg aria-hidden="true" class="ico"><use href="#i-reloj"></use></svg></span><span class="acceso-txt">Mi rutina</span><svg aria-hidden="true" class="ico flecha"><use href="#i-derecha"></use></svg></a>
-<a class="acceso" href="#contacto"><span class="ficha-ico ambar"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg></span><span class="acceso-txt">Solicitar apoyo</span><svg aria-hidden="true" class="ico flecha"><use href="#i-derecha"></use></svg></a>
-<a class="acceso" href="#tamano"><span class="ficha-ico azul"><svg aria-hidden="true" class="ico"><use href="#i-ajustes"></use></svg></span><span class="acceso-txt">Configuración</span><svg aria-hidden="true" class="ico flecha"><use href="#i-derecha"></use></svg></a>
-<a class="acceso" href="#progreso-am"><span class="ficha-ico verde"><svg aria-hidden="true" class="ico"><use href="#i-barras"></use></svg></span><span class="acceso-txt">Progreso</span><svg aria-hidden="true" class="ico flecha"><use href="#i-derecha"></use></svg></a>
+<p class="m-logo"><span aria-hidden="true" class="m-logo-c">C</span> CogniVida</p>
+<h2 class="m-titulo">Hola, Elena</h2>
+<p class="m-sub">¿Qué quieres hacer hoy?</p>
+<div class="banner-recordatorio m-recordatorio" id="banner-actividad" role="alert">
+<div class="m-rec-cab"><span class="m-ficha ambar-fuerte"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg></span><p><strong>Es hora de tu actividad</strong><span>Ejercicio de atención · Hoy, 3:00 p. m.</span></p></div>
+<div class="m-dos">
+<a class="m-boton" data-actividad="atencion" href="#detalle-actividad" id="btn-ver-actividad">Ver actividad</a>
+<button class="m-boton blanco" id="btn-cerrar-banner" type="button">Cerrar</button>
+</div>
+</div>
+<nav aria-label="Accesos del adulto mayor" class="m-lista accesos">
+<a class="acceso m-fila" href="#actividades-hoy"><span class="m-ficha azul"><svg aria-hidden="true" class="ico"><use href="#i-calendario"></use></svg></span><span class="m-fila-txt">Mis actividades</span><svg aria-hidden="true" class="ico m-chev"><use href="#i-derecha"></use></svg></a>
+<a class="acceso m-fila" href="#rutina-semana"><span class="m-ficha azul"><svg aria-hidden="true" class="ico"><use href="#i-reloj"></use></svg></span><span class="m-fila-txt">Mi rutina</span><svg aria-hidden="true" class="ico m-chev"><use href="#i-derecha"></use></svg></a>
+<a class="acceso m-fila" href="#contacto"><span class="m-ficha ambar"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg></span><span class="m-fila-txt">Solicitar apoyo</span><svg aria-hidden="true" class="ico m-chev"><use href="#i-derecha"></use></svg></a>
+<a class="acceso m-fila" href="#tamano"><span class="m-ficha azul"><svg aria-hidden="true" class="ico"><use href="#i-ajustes"></use></svg></span><span class="m-fila-txt">Configuración</span><svg aria-hidden="true" class="ico m-chev"><use href="#i-derecha"></use></svg></a>
+<a class="acceso m-fila" href="#progreso-am"><span class="m-ficha verde"><svg aria-hidden="true" class="ico"><use href="#i-barras"></use></svg></span><span class="m-fila-txt">Progreso</span><svg aria-hidden="true" class="ico m-chev"><use href="#i-derecha"></use></svg></a>
 </nav>
 </div>
-<!-- HU-007: rutina de los próximos días (mockup AM-04) -->
-<div class="pantalla" data-pantalla="" id="rutina-semana" tabindex="-1">
-<h3 class="titulo-app">Mi rutina</h3>
-<p class="sub-app">Selecciona un día para ver tus actividades</p>
-<div aria-label="Elegir un día" class="chips-dias" id="chips-dias" role="group"></div>
-<p class="rutina-titulo" id="rutina-titulo"></p>
-<ul aria-live="polite" class="lista-actividades" id="rutina-dia"></ul>
+<!-- AM-03 Mis actividades (HU-003 y HU-006) -->
+<div class="pantalla" data-pantalla="" hidden="" id="actividades-hoy" tabindex="-1">
+<a class="m-volver" href="#adulto-inicio"><svg aria-hidden="true" class="ico"><use href="#i-izquierda"></use></svg> Volver al inicio</a>
+<h2 class="m-titulo">Mis actividades</h2>
+<p class="m-sub">Hoy, <span id="fecha-hoy"></span></p>
+<p class="solo-lector" id="avance-hoy" role="status"></p>
+<ul class="m-tarjetas lista-actividades" id="lista-actividades"></ul>
+<a class="m-boton contorno" href="#ejercicios"><svg aria-hidden="true" class="ico"><use href="#i-cerebro"></use></svg> Ejercicios disponibles</a>
+</div>
+<!-- AM-04 Mi rutina (HU-007) -->
+<div class="pantalla" data-pantalla="" hidden="" id="rutina-semana" tabindex="-1">
+<a class="m-volver" href="#adulto-inicio"><svg aria-hidden="true" class="ico"><use href="#i-izquierda"></use></svg> Volver al inicio</a>
+<h2 class="m-titulo">Mi rutina</h2>
+<p class="m-sub">Selecciona un día para ver tus actividades</p>
+<div aria-label="Elegir un día" class="chips-dias m-chips" id="chips-dias" role="group"></div>
+<h3 class="m-subtitulo" id="rutina-titulo"></h3>
+<ul aria-live="polite" class="m-tarjetas lista-actividades" id="rutina-dia"></ul>
+</div>
+<!-- AM-05 Instrucciones de la actividad (HU-004) -->
+<div aria-live="polite" class="pantalla detalle" data-pantalla="" hidden="" id="detalle-actividad" tabindex="-1">
+<a class="m-volver" href="#actividades-hoy"><svg aria-hidden="true" class="ico"><use href="#i-izquierda"></use></svg> Volver</a>
+<h2 class="m-titulo" id="detalle-titulo">Elige una actividad</h2>
+<p class="m-rotulo"><svg aria-hidden="true" class="ico"><use href="#i-cerebro"></use></svg> Instrucciones</p>
+<p class="solo-lector" id="detalle-texto"></p>
+<ol class="m-caja m-pasos" id="detalle-pasos"></ol>
+<button class="m-boton contorno" id="btn-escuchar-detalle" type="button"><svg aria-hidden="true" class="ico"><use href="#i-volumen"></use></svg> <span>Escuchar instrucciones</span></button>
+<a class="m-boton" href="#memoria-visual" id="detalle-comenzar">Comenzar</a>
+<a class="m-boton neutro" href="#contacto"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg> Solicitar apoyo</a>
+</div>
+<!-- AM-06 Memoria visual (ejercicio con figuras) -->
+<div class="pantalla" data-pantalla="" hidden="" id="memoria-visual" tabindex="-1">
+<a class="m-volver" data-volver-ejercicio="" href="#orientador"><svg aria-hidden="true" class="ico"><use href="#i-izquierda"></use></svg> Volver</a>
+<h2 class="m-titulo" id="mv-titulo">Memoria visual</h2>
+<p class="m-sub" id="mv-texto">Observa las figuras. Busca la imagen que se repite. Toca las imágenes iguales.</p>
+<div aria-label="Figuras del ejercicio" class="m-figuras" id="mv-figuras" role="group"></div>
+<p class="m-pista" hidden="" id="mv-pista" role="status"></p>
+<button class="m-boton amarillo" id="mv-indicacion" type="button"><svg aria-hidden="true" class="ico"><use href="#i-bombilla"></use></svg> Ver indicación</button>
+<div class="m-dos">
+<button aria-pressed="false" class="m-boton contorno" id="mv-pausar" type="button"><svg aria-hidden="true" class="ico"><use href="#i-pausa"></use></svg> <span>Pausar</span></button>
+<button class="m-boton verde" id="mv-termine" type="button"><svg aria-hidden="true" class="ico"><use href="#i-check"></use></svg> Terminé</button>
+</div>
+<p class="m-pausa" hidden="" id="mv-pausa" role="status">Ejercicio en pausa. Descansa lo que necesites y pulsa «Continuar» cuando quieras seguir.</p>
+</div>
+<!-- AM-08 Ejercicios: tipos de ejercicio -->
+<div class="pantalla" data-pantalla="" hidden="" id="ejercicios" tabindex="-1">
+<a class="m-volver" href="#adulto-inicio"><svg aria-hidden="true" class="ico"><use href="#i-izquierda"></use></svg> Volver al inicio</a>
+<h2 class="m-titulo">Ejercicios</h2>
+<p class="m-sub">Elige el tipo de ejercicio</p>
+<div class="m-lista">
+<a class="m-fila" data-tipo="memoria" href="#orientador"><span class="m-ficha azul"><svg aria-hidden="true" class="ico"><use href="#i-cerebro"></use></svg></span><span class="m-fila-txt">Memoria</span><svg aria-hidden="true" class="ico m-chev"><use href="#i-derecha"></use></svg></a>
+<a class="m-fila" data-tipo="atencion" href="#orientador"><span class="m-ficha verde"><svg aria-hidden="true" class="ico"><use href="#i-ojo"></use></svg></span><span class="m-fila-txt">Atención</span><svg aria-hidden="true" class="ico m-chev"><use href="#i-derecha"></use></svg></a>
+<a class="m-fila" data-tipo="lenguaje" href="#orientador"><span class="m-ficha ambar"><svg aria-hidden="true" class="ico"><use href="#i-chat"></use></svg></span><span class="m-fila-txt">Lenguaje</span><svg aria-hidden="true" class="ico m-chev"><use href="#i-derecha"></use></svg></a>
+<a class="m-fila" data-tipo="orientacion" href="#orientador"><span class="m-ficha azul"><svg aria-hidden="true" class="ico"><use href="#i-brujula"></use></svg></span><span class="m-fila-txt">Orientación</span><svg aria-hidden="true" class="ico m-chev"><use href="#i-derecha"></use></svg></a>
 </div>
 </div>
-<div class="columna">
-<!-- HU-003 y HU-006: actividades del día y registro (mockup AM-03) -->
-<div class="pantalla" data-pantalla="" id="actividades-hoy" tabindex="-1">
-<h3 class="titulo-app">Mis actividades</h3>
-<p class="sub-app" id="avance-hoy" role="status"></p>
-<ul class="lista-actividades" id="lista-actividades"></ul>
-<a class="boton secundario ancho" href="#orientador"><svg aria-hidden="true" class="ico"><use href="#i-cerebro"></use></svg> Ejercicios disponibles</a>
+<!-- AM-11 Ejercicio de lenguaje -->
+<div class="pantalla" data-pantalla="" hidden="" id="ejercicio-lenguaje" tabindex="-1">
+<a class="m-volver" data-volver-ejercicio="" href="#orientador"><svg aria-hidden="true" class="ico"><use href="#i-izquierda"></use></svg> Volver</a>
+<h2 class="m-titulo">Ejercicio</h2>
+<h3 class="m-pregunta">¿Qué animal es este?</h3>
+<div class="m-caja m-imagen"><svg aria-label="Dibujo de un pájaro" role="img" viewBox="0 0 220 150"><rect fill="#E8EFFD" height="150" rx="14" width="220"></rect><ellipse cx="95" cy="88" fill="#fff" rx="45" ry="30" stroke="#2563EA" stroke-width="3"></ellipse><circle cx="140" cy="58" fill="#fff" r="20" stroke="#2563EA" stroke-width="3"></circle><circle cx="146" cy="54" fill="#1E293B" r="3"></circle><path d="M159 58l16-4-14 10z" fill="#F3C84B" stroke="#C99A0E" stroke-width="2"></path><path d="M72 80q15 14 34 6" fill="none" stroke="#2563EA" stroke-width="3"></path><path d="M85 118v18M103 118v18M78 136h14M96 136h14" stroke="#1E293B" stroke-width="3"></path></svg></div>
+<p><label class="m-etiqueta" for="respuesta-animal">Escribe el nombre de este animal</label><input autocomplete="off" class="m-input" id="respuesta-animal" placeholder="Escribe aquí..." type="text"/></p>
+<p class="m-pista" hidden="" id="lenguaje-pista" role="status"></p>
+<button class="m-boton amarillo" id="lenguaje-ayuda" type="button"><svg aria-hidden="true" class="ico"><use href="#i-bombilla"></use></svg> Recibir ayuda</button>
+<button class="m-boton" id="lenguaje-continuar" type="button">Continuar</button>
 </div>
-<!-- Acceso a HU-008 (mockup AM-14); el envío se prueba en #contacto -->
-<div class="pantalla" data-pantalla="" id="adulto-apoyo-previo" tabindex="-1">
-<h3 class="titulo-app">Solicitar apoyo</h3>
-<p class="sub-app fuerte">¿Quieres pedir ayuda a Diego?</p>
-<div class="caja-blanca">
-<div class="persona"><span aria-hidden="true" class="avatar grande">D</span><p><strong>Diego</strong><br/><span class="txt-sec">Tu cuidador</span></p></div>
-<p>Le enviaremos una solicitud de apoyo con la actividad que estás haciendo.</p>
-<p class="nota-ambar"><svg aria-hidden="true" class="ico"><use href="#i-cerebro"></use></svg> <span>Actividad: Memoria visual</span></p>
+<!-- AM-07 Actividad completada (ejercicios y actividades de la rutina) -->
+<div class="pantalla m-centro" data-pantalla="" hidden="" id="actividad-completada" tabindex="-1">
+<p class="m-logo"><span aria-hidden="true" class="m-logo-c">C</span> CogniVida</p>
+<p aria-hidden="true" class="m-medalla"><svg class="ico"><use href="#i-medalla"></use></svg></p>
+<h2 class="m-titulo">¡Actividad completada!</h2>
+<p class="m-pildora verde"><svg aria-hidden="true" class="ico"><use href="#i-check"></use></svg> ¡Muy bien, Elena!</p>
+<div class="m-caja m-resultado" id="ac-resultado">
+<p class="m-txt-sec">Resultado</p>
+<p class="m-puntaje" id="ac-puntaje">0 de 0 aciertos</p>
+<div class="m-barra"><span id="ac-barra"></span></div>
 </div>
-<a class="boton ancho" href="#contacto"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg> Pedir apoyo</a>
-<a class="boton secundario ancho" href="#inicio">Volver al inicio</a>
+<p class="m-nota-azul"><svg aria-hidden="true" class="ico"><use href="#i-check"></use></svg> <span id="ac-resumen">Actividades terminadas hoy</span></p>
+<a class="m-boton" href="#actividades-hoy">Continuar</a>
+<a class="m-boton contorno" href="#adulto-inicio">Volver al inicio</a>
 </div>
-</div>
-<div class="columna">
-<!-- HU-004: instrucciones antes de comenzar (mockup AM-05) -->
-<div aria-live="polite" class="pantalla detalle" data-pantalla="" id="detalle-actividad" tabindex="-1">
-<h3 class="titulo-app" id="detalle-titulo">Elige una actividad</h3>
-<p class="rotulo"><svg aria-hidden="true" class="ico"><use href="#i-cerebro"></use></svg> Instrucciones</p>
-<p class="sub-app" id="detalle-texto">Presiona «Ver actividad» para conocer su objetivo y sus pasos antes de empezar.</p>
-<ol class="pasos" id="detalle-pasos"></ol>
-<a class="boton ancho" hidden="" href="#orientador" id="detalle-comenzar">Comenzar</a>
-<a class="boton neutro ancho" href="#contacto"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg> Solicitar apoyo</a>
-</div>
-<!-- HU-011: progreso semanal (mockup AM-12) -->
-<div class="pantalla" data-pantalla="" id="progreso-am" tabindex="-1">
-<h3 class="titulo-app">Mi progreso</h3>
-<p class="sub-app">Resumen semanal</p>
-<ul class="cifras">
-<li><span class="ficha-ico verde"><svg aria-hidden="true" class="ico"><use href="#i-check"></use></svg></span><span class="cifra-txt">Actividades completadas</span><strong class="c-verde" id="cifra-hechas">0</strong></li>
-<li><span class="ficha-ico azul"><svg aria-hidden="true" class="ico"><use href="#i-reloj"></use></svg></span><span class="cifra-txt">Pendientes de hoy</span><strong class="c-azul" id="cifra-hoy">0</strong></li>
-<li><span class="ficha-ico ambar"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg></span><span class="cifra-txt">Por hacer esta semana</span><strong class="c-ambar" id="cifra-semana">0</strong></li>
+<!-- AM-12 Mi progreso (HU-011) -->
+<div class="pantalla" data-pantalla="" hidden="" id="progreso-am" tabindex="-1">
+<a class="m-volver" href="#adulto-inicio"><svg aria-hidden="true" class="ico"><use href="#i-izquierda"></use></svg> Regresar</a>
+<h2 class="m-titulo">Mi progreso</h2>
+<p class="m-sub">Resumen semanal</p>
+<ul class="m-cifras">
+<li class="m-caja"><span class="m-ficha verde"><svg aria-hidden="true" class="ico"><use href="#i-check"></use></svg></span><span class="m-cifra-txt">Actividades completadas</span><strong class="c-verde" id="cifra-hechas">0</strong></li>
+<li class="m-caja"><span class="m-ficha azul"><svg aria-hidden="true" class="ico"><use href="#i-reloj"></use></svg></span><span class="m-cifra-txt">En progreso</span><strong class="c-azul" id="cifra-hoy">0</strong></li>
+<li class="m-caja"><span class="m-ficha ambar"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg></span><span class="m-cifra-txt">Pendiente</span><strong class="c-ambar" id="cifra-semana">0</strong></li>
 </ul>
-<div class="caja-blanca">
-<p class="caja-titulo">Últimos 7 días</p>
-<div class="barras" id="barras-progreso" role="img"></div>
+<div class="m-caja">
+<p class="m-caja-titulo">Esta semana</p>
+<div class="m-barras" id="barras-progreso" role="img"></div>
 </div>
-<p class="aviso-logro"><span class="ficha-ico ambar-fuerte"><svg aria-hidden="true" class="ico"><use href="#i-medalla"></use></svg></span><span id="mensaje-progreso"></span></p>
+<p class="m-logro"><span class="m-ficha ambar-fuerte"><svg aria-hidden="true" class="ico"><use href="#i-medalla"></use></svg></span><span id="mensaje-progreso"></span></p>
 </div>
-</div>
-</div>
-<p class="limite">Simulación con una rutina de ejemplo. Lo que marques como completado se guarda solo en este navegador.</p>
 </div>
 </section>
-<!-- HU-013 Seleccionar una actividad cognitiva (Paulo Arana)
-         Los radios y .resultados deben tener el MISMO padre (fieldset) -->
-<section class="seccion" data-role="adulto" hidden="" id="orientador" tabindex="-1">
-<div class="contenedor">
-<h2>Mis ejercicios</h2>
-<p class="hu trazabilidad">HU-013 · Seleccionar una actividad cognitiva</p>
-<p>Toca una opción para ver en qué consiste el ejercicio y su nivel sugerido.</p>
-<fieldset class="orientador">
-<legend>¿Qué quieres entrenar hoy?</legend>
+<!-- AM-09 Seleccionar ejercicio (HU-013, Paulo Arana) y AM-10 Instrucciones en audio (HU-012, Loy Abendaño)
+     Los radios y .resultados deben tener el MISMO padre (fieldset) -->
+<section class="seccion movil" data-paso="lista" data-role="adulto" hidden="" id="orientador" tabindex="-1">
+<div class="tel">
+<fieldset class="orientador m-orientador">
+<legend class="solo-lector">¿Qué ejercicio quieres hacer hoy?</legend>
+<a class="m-volver solo-lista" href="#ejercicios"><svg aria-hidden="true" class="ico"><use href="#i-izquierda"></use></svg> Volver</a>
+<button class="m-volver solo-instr" id="volver-lista" type="button"><svg aria-hidden="true" class="ico"><use href="#i-izquierda"></use></svg> Volver</button>
+<h2 class="m-titulo solo-lista">Ejercicios</h2>
+<p class="m-sub solo-lista">Selecciona el ejercicio a realizar:</p>
 <input id="memoria" name="ejercicio" type="radio"/>
-<label for="memoria"><span class="ficha-ico azul"><svg aria-hidden="true" class="ico"><use href="#i-cerebro"></use></svg></span><span class="op-txt"><strong>Memoria visual</strong><small>Recuerda las imágenes</small></span><span class="pildora verde">Nivel FÁCIL</span></label>
+<label class="m-opcion" for="memoria"><span class="m-opcion-cab"><span class="m-ficha azul"><svg aria-hidden="true" class="ico"><use href="#i-cerebro"></use></svg></span><span class="m-opcion-txt"><strong>Memoria visual</strong><small>Recuerda las imágenes</small></span><svg aria-hidden="true" class="ico m-chev"><use href="#i-derecha"></use></svg></span><span class="m-nivel verde"><svg aria-hidden="true" class="ico"><use href="#i-barras"></use></svg> Nivel FÁCIL</span></label>
+<input id="rompecabezas" name="ejercicio" type="radio"/>
+<label class="m-opcion" for="rompecabezas"><span class="m-opcion-cab"><span class="m-ficha azul"><svg aria-hidden="true" class="ico"><use href="#i-pieza"></use></svg></span><span class="m-opcion-txt"><strong>Rompecabezas</strong><small>Completa la imagen</small></span><svg aria-hidden="true" class="ico m-chev"><use href="#i-derecha"></use></svg></span><span class="m-nivel ambar"><svg aria-hidden="true" class="ico"><use href="#i-barras"></use></svg> Nivel MEDIO</span></label>
 <input id="atencion" name="ejercicio" type="radio"/>
-<label for="atencion"><span class="ficha-ico azul"><svg aria-hidden="true" class="ico"><use href="#i-ojo"></use></svg></span><span class="op-txt"><strong>Atención</strong><small>Encuentra la diferencia</small></span><span class="pildora ambar">Nivel MEDIO</span></label>
+<label class="m-opcion" for="atencion"><span class="m-opcion-cab"><span class="m-ficha azul"><svg aria-hidden="true" class="ico"><use href="#i-ojo"></use></svg></span><span class="m-opcion-txt"><strong>Atención</strong><small>Encuentra la diferencia</small></span><svg aria-hidden="true" class="ico m-chev"><use href="#i-derecha"></use></svg></span><span class="m-nivel azul"><svg aria-hidden="true" class="ico"><use href="#i-barras"></use></svg> Nivel DIFÍCIL</span></label>
+<input id="lenguaje" name="ejercicio" type="radio"/>
+<label class="m-opcion m-oculta" for="lenguaje">Lenguaje</label>
 <input id="orientacion" name="ejercicio" type="radio"/>
-<label for="orientacion"><span class="ficha-ico azul"><svg aria-hidden="true" class="ico"><use href="#i-brujula"></use></svg></span><span class="op-txt"><strong>Orientación</strong><small>Día, fecha y rutina</small></span><span class="pildora verde">Nivel FÁCIL</span></label>
+<label class="m-opcion m-oculta" for="orientacion">Orientación</label>
+<a class="m-boton neutro solo-lista" href="#tamano"><svg aria-hidden="true" class="ico"><use href="#i-ajustes"></use></svg> Configuración</a>
 <div class="resultados">
+<h2 class="m-titulo">Instrucciones</h2>
+<p class="m-sub">Escucha las siguientes instrucciones</p>
+<div class="m-caja m-audio">
+<span aria-hidden="true" class="m-parlante"><svg class="ico"><use href="#i-volumen"></use></svg></span>
 <p class="pista">Aún no eliges un ejercicio.</p>
-<div class="respuesta memoria">
-<h3>Memoria visual <span class="chip facil">Fácil</span></h3>
-<p>Observa 4 tarjetas durante el tiempo que necesites y luego encuentra las parejas. Sin cronómetro ni penalidades.</p>
-<a class="boton" href="#tamano">Ajustar la letra antes de empezar</a>
+<div class="respuesta memoria"><h3>Memoria visual <span class="m-nivel verde">Fácil</span></h3><p>Observa las figuras y toca las imágenes que se repiten. Sin cronómetro ni penalidades.</p></div>
+<div class="respuesta rompecabezas"><h3>Rompecabezas <span class="m-nivel ambar">Medio</span></h3><p>Busca las piezas iguales a la figura de ejemplo para completar la imagen.</p></div>
+<div class="respuesta atencion"><h3>Atención <span class="m-nivel azul">Difícil</span></h3><p>Encuentra la diferencia: toca solo los triángulos que aparecen entre otras figuras.</p></div>
+<div class="respuesta lenguaje"><h3>Lenguaje <span class="m-nivel verde">Fácil</span></h3><p>Mira el dibujo y escribe el nombre del animal. Si lo necesitas, pide una ayuda.</p></div>
+<div class="respuesta orientacion"><h3>Orientación <span class="m-nivel verde">Fácil</span></h3><p>Responde preguntas sencillas sobre el día, el lugar donde vives y tu rutina.</p></div>
+<p class="m-audio-txt">Presiona el botón para escuchar las indicaciones</p>
 </div>
-<div class="respuesta atencion">
-<h3>Atención <span class="chip medio">Medio</span></h3>
-<p>Toca solo las figuras azules que aparecen entre otras de distinto color. Las instrucciones se pueden escuchar en voz alta.</p>
-<a class="boton" href="#tamano">Ajustar la letra antes de empezar</a>
-</div>
-<div class="respuesta orientacion">
-<h3>Orientación <span class="chip facil">Fácil</span></h3>
-<p>Responde preguntas sencillas sobre el día, la fecha y tu rutina, con apoyo de imágenes y lectura en voz alta.</p>
-<a class="boton" href="#tamano">Ajustar la letra antes de empezar</a>
+<!-- S11 - HU-012 Escuchar instrucciones de la actividad (Loy Abendaño) -->
+<div class="audio-instrucciones" id="pantalla-am10">
+<button class="m-boton contorno boton-audio" id="btn-escuchar" type="button"><svg aria-hidden="true" class="ico"><use href="#i-volumen"></use></svg> <span id="texto-btn-audio">Escuchar instrucciones</span></button>
+<button class="m-boton" id="btn-siguiente" type="button">Siguiente</button>
+<p class="m-pista" hidden="" id="aviso-voz">Tu navegador no puede leer las instrucciones en voz alta. Puedes leerlas en el recuadro de arriba.</p>
 </div>
 </div>
 </fieldset>
-<!-- S11 - HU-012 Escuchar instrucciones de la actividad (Loy Abendaño)
-             Lee en voz alta las instrucciones del ejercicio elegido arriba. -->
-<div class="audio-instrucciones" id="pantalla-am10">
-<button class="boton boton-audio" id="btn-escuchar" type="button">
-<svg aria-hidden="true" class="ico"><use href="#i-volumen"></use></svg>
-<span id="texto-btn-audio">Escuchar instrucciones</span>
-</button>
-<button class="boton secundario" id="btn-siguiente" type="button">Comenzar ejercicio</button>
-<p class="aviso" hidden="" id="aviso-voz">Tu navegador no puede leer las instrucciones en voz alta. Puedes leerlas en el recuadro de arriba.</p>
-</div>
-<p class="limite">Simulación: el nivel mostrado es un ejemplo fijo; no se guarda tu elección. La voz depende del navegador.</p>
 </div>
 </section>
 <!-- S11 - HU-014 Recibir retroalimentación al finalizar un ejercicio (Paulo Arana) -->
-<section class="seccion fondo" data-role="adulto" hidden="" id="ejercicio" tabindex="-1">
-<div class="contenedor">
-<h2>Ejercicio de orientación</h2>
-<p class="hu trazabilidad">HU-014 · Recibir retroalimentación al finalizar un ejercicio</p>
-<p>Responde con calma: no hay límite de tiempo.</p>
+<section class="seccion movil" data-role="adulto" hidden="" id="ejercicio" tabindex="-1">
+<div class="tel">
+<a class="m-volver" data-volver-ejercicio="" href="#orientador"><svg aria-hidden="true" class="ico"><use href="#i-izquierda"></use></svg> Volver</a>
 <!-- Cuestionario: cada fieldset es una pregunta; data-correcta guarda la respuesta -->
-<div class="tarjeta cuestionario" id="cuestionario">
-<fieldset class="pregunta" id="pregunta-dia">
+<div class="cuestionario" id="cuestionario">
+<h2 class="m-titulo">Ejercicio</h2>
+<p class="m-sub">Orientación · responde con calma, no hay límite de tiempo.</p>
+<fieldset class="pregunta m-caja" id="pregunta-dia">
 <legend>1. ¿Qué día de la semana es hoy?</legend>
 <!-- resultado.js crea estas opciones con el día real del dispositivo -->
-<div class="opciones" id="opciones-dia"></div>
+<div class="opciones m-opciones" id="opciones-dia"></div>
 </fieldset>
-<fieldset class="pregunta" data-correcta="peru">
+<fieldset class="pregunta m-caja" data-correcta="peru">
 <legend>2. ¿En qué país vives?</legend>
-<div class="opciones">
+<div class="opciones m-opciones">
 <input id="p2-peru" name="p2" type="radio" value="peru"/><label for="p2-peru">Perú</label>
 <input id="p2-chile" name="p2" type="radio" value="chile"/><label for="p2-chile">Chile</label>
 <input id="p2-mexico" name="p2" type="radio" value="mexico"/><label for="p2-mexico">México</label>
 </div>
 </fieldset>
-<fieldset class="pregunta" data-correcta="desayuno">
+<fieldset class="pregunta m-caja" data-correcta="desayuno">
 <legend>3. ¿Qué comida se toma en la mañana?</legend>
-<div class="opciones">
+<div class="opciones m-opciones">
 <input id="p3-cena" name="p3" type="radio" value="cena"/><label for="p3-cena">Cena</label>
 <input id="p3-desayuno" name="p3" type="radio" value="desayuno"/><label for="p3-desayuno">Desayuno</label>
 <input id="p3-almuerzo" name="p3" type="radio" value="almuerzo"/><label for="p3-almuerzo">Almuerzo</label>
 </div>
 </fieldset>
-<p class="aviso" hidden="" id="aviso-ejercicio" role="alert"></p>
-<button class="boton" id="btn-terminar" type="button">Terminar</button>
+<p class="m-pista" hidden="" id="aviso-ejercicio" role="alert"></p>
+<button class="m-boton verde" id="btn-terminar" type="button"><svg aria-hidden="true" class="ico"><use href="#i-check"></use></svg> Terminar</button>
 </div>
 <!-- Panel de resultado (AM-07): oculto hasta presionar Terminar -->
-<div class="tarjeta resultado" hidden="" id="resultado-ejercicio" tabindex="-1">
-<p aria-hidden="true" class="medalla"><svg aria-hidden="true" class="ico"><use href="#i-medalla"></use></svg></p>
-<h3>¡Actividad completada!</h3>
-<p class="pildora verde felicita"><svg aria-hidden="true" class="ico"><use href="#i-check"></use></svg> <span id="mensaje-felicitacion"></span></p>
-<div class="caja-blanca resultado-caja">
-<p class="txt-sec">Resultado</p>
-<p class="puntaje"><span id="aciertos">0</span> de <span id="total-preguntas">3</span> aciertos</p>
-<div aria-label="Aciertos" aria-valuemax="3" aria-valuemin="0" aria-valuenow="0" class="barra-progreso" id="barra-progreso" role="progressbar">
-<span id="barra-relleno"></span>
+<div class="resultado m-centro" hidden="" id="resultado-ejercicio" tabindex="-1">
+<p class="m-logo"><span aria-hidden="true" class="m-logo-c">C</span> CogniVida</p>
+<p aria-hidden="true" class="m-medalla"><svg class="ico"><use href="#i-medalla"></use></svg></p>
+<h3 class="m-titulo">¡Actividad completada!</h3>
+<p class="m-pildora verde"><svg aria-hidden="true" class="ico"><use href="#i-check"></use></svg> <span id="mensaje-felicitacion"></span></p>
+<div class="m-caja m-resultado">
+<p class="m-txt-sec">Resultado</p>
+<p class="m-puntaje puntaje"><span id="aciertos">0</span> de <span id="total-preguntas">3</span> aciertos</p>
+<div aria-label="Aciertos" aria-valuemax="3" aria-valuemin="0" aria-valuenow="0" class="m-barra" id="barra-progreso" role="progressbar"><span id="barra-relleno"></span></div>
 </div>
+<p class="m-nota-azul"><svg aria-hidden="true" class="ico"><use href="#i-check"></use></svg> <span id="resumen-dia"></span></p>
+<button class="m-boton" id="btn-continuar" type="button">Continuar</button>
+<a class="m-boton contorno" href="#inicio" id="btn-volver-inicio">Volver al inicio</a>
 </div>
-<p class="nota-azul"><svg aria-hidden="true" class="ico"><use href="#i-check"></use></svg> <span id="resumen-dia"></span></p>
-<p class="acciones">
-<button class="boton" id="btn-continuar" type="button">Continuar</button>
-<a class="boton secundario" href="#inicio" id="btn-volver-inicio">Volver al inicio</a>
-</p>
-</div>
-<p class="limite">Simulación: las respuestas no se guardan; el resumen del día solo cuenta los intentos de esta visita.</p>
 </div>
 </section>
-<!-- HU-016 Personalizar el tamaño de los elementos (Luis Cruz) -->
-<section class="seccion fondo" data-role="adulto" hidden="" id="tamano" tabindex="-1">
-<div class="contenedor">
-<h2>Prueba: ajusta el tamaño de la letra</h2>
-<p class="hu trazabilidad">HU-016 · Personalizar el tamaño de los elementos</p>
-<fieldset class="selector-tamano">
-<legend>Tamaño del texto</legend>
+<!-- AM-13 Configuración de visualización · HU-016 Personalizar el tamaño de los elementos (Luis Cruz) -->
+<section class="seccion movil" data-role="adulto" hidden="" id="tamano" tabindex="-1">
+<div class="tel">
+<a class="m-volver" href="#adulto-inicio"><svg aria-hidden="true" class="ico"><use href="#i-izquierda"></use></svg> Regresar</a>
+<h2 class="m-titulo">Configuración de visualización</h2>
+<fieldset class="m-selector selector-tamano">
+<legend class="m-subtitulo">Tamaño de texto</legend>
 <input id="tam-pequeno" name="tamano" type="radio"/>
-<label for="tam-pequeno"><span aria-hidden="true" class="letra letra-pequeno">A</span><span>Pequeño</span></label>
+<label for="tam-pequeno"><span aria-hidden="true" class="m-letra p">A</span><span>Pequeño</span></label>
 <input checked="" id="tam-normal" name="tamano" type="radio"/>
-<label for="tam-normal"><span aria-hidden="true" class="letra letra-normal">A</span><span>Normal</span></label>
+<label for="tam-normal"><span aria-hidden="true" class="m-letra n">A</span><span>Normal</span></label>
 <input id="tam-grande" name="tamano" type="radio"/>
-<label for="tam-grande"><span aria-hidden="true" class="letra letra-grande">A</span><span>Grande</span></label>
-<div class="vista-previa">
-<svg aria-hidden="true" class="ico"><use href="#i-check"></use></svg><p><strong>Vista previa:</strong> Hoy tienes 2 actividades pendientes: «Memoria visual» a las 10:00 y «Caminata corta» a las 16:00.</p>
-</div>
+<label for="tam-grande"><span aria-hidden="true" class="m-letra g">A</span><span>Grande</span></label>
 </fieldset>
+<fieldset class="m-selector">
+<legend class="m-subtitulo">Tamaño de elementos</legend>
+<input id="el-pequeno" name="elementos" type="radio" value="pequeno"/>
+<label for="el-pequeno"><span aria-hidden="true" class="m-rombo p"></span><span>Pequeño</span></label>
+<input checked="" id="el-normal" name="elementos" type="radio" value="normal"/>
+<label for="el-normal"><span aria-hidden="true" class="m-rombo n"></span><span>Normal</span></label>
+<input id="el-grande" name="elementos" type="radio" value="grande"/>
+<label for="el-grande"><span aria-hidden="true" class="m-rombo g"></span><span>Grande</span></label>
+</fieldset>
+<p class="m-nota-azul vista-previa" id="vista-previa"><svg aria-hidden="true" class="ico"><use href="#i-check"></use></svg> <span>Así se verá el texto en tus actividades.</span></p>
 <!-- S11 - HU-016: JS aplica el tamaño a toda la página y lo recuerda -->
-<p class="acciones">
-<button class="boton" id="btn-guardar-tamano" type="button">Guardar cambios</button>
-<button class="boton secundario" id="btn-restablecer-tamano" type="button">Restablecer</button>
-</p>
-<p class="mensaje-estado" id="mensaje-tamano" role="status"></p>
-<p class="limite">Simulación: la preferencia se guarda solo en este navegador (localStorage).</p>
+<button class="m-boton" id="btn-guardar-tamano" type="button"><svg aria-hidden="true" class="ico"><use href="#i-check"></use></svg> Guardar cambios</button>
+<button class="m-enlace" id="btn-restablecer-tamano" type="button">Restablecer valores</button>
+<p class="m-estado" id="mensaje-tamano" role="status"></p>
 </div>
 </section>
-<!-- TF1 - MÓDULO CUIDADOR FAMILIAR: HU-018, 021, 022, 023, 026, 028, 029, 030, 032 (js/cuidador.js) -->
-<section class="seccion fondo modulo" data-role="cuidador" hidden="" id="cuidador" tabindex="-1">
-<div class="contenedor">
-<p class="etiqueta-modulo trazabilidad">Módulo · Cuidador familiar</p>
-<h2>Panel del cuidador</h2>
-<p class="hu trazabilidad">HU-018 · HU-021 · HU-022 · HU-023 · HU-026 · HU-027 · HU-028 · HU-029 · HU-030 · HU-032</p>
-<div class="app">
-<div class="app-cab clara">
-<span aria-hidden="true" class="avatar">DM</span>
-<strong class="app-marca">CogniVida</strong>
-<span class="campana"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg><span class="num" id="num-avisos">1</span><span class="solo-lector"> avisos sin atender</span></span>
+
+<!-- TF1 - MÓDULO CUIDADOR FAMILIAR (mockups Cuidador 01 a 05, formato celular con pestañas)
+     HU-018 · HU-021 · HU-022 · HU-023 · HU-026 · HU-027 · HU-028 · HU-029 · HU-030 · HU-032 (js/cuidador.js, js/medicamento.js) -->
+<section class="seccion modulo movil" data-role="cuidador" hidden="" id="cuidador" tabindex="-1">
+<div class="tel tel-cu">
+<!-- ===== 01 Inicio ===== -->
+<div class="cu-panel" data-tab="" id="cu-inicio" tabindex="-1">
+<div class="cu-cab">
+<span aria-hidden="true" class="cu-avatar">DM</span>
+<strong class="cu-marca">CogniVida</strong>
+<a class="cu-campana" href="#cu-inicio"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg><span class="num" id="num-avisos">1</span><span class="solo-lector"> avisos sin atender</span></a>
 </div>
-<!-- Inicio (mockup «Dashboard de Inicio») -->
-<div class="app-cuerpo">
-<div class="saludo-cuidador">
-<div>
-<h3 class="titulo-app">Hola, Diego</h3>
-<p class="sub-app">Monitoreando a: <strong>Elena Ramos</strong> (madre · 70 años)</p>
-<p class="pildora verde"><span class="punto"></span> En línea (tablet conectada)</p>
-</div>
-<button class="boton neutro boton-sm" id="btn-simular-omision" type="button">Simular 30 minutos sin actividad</button>
-</div>
+<h2 class="m-titulo cu-hola">Hola, Diego</h2>
+<p class="cu-monitor">Monitoreando a: <strong>Elena Ramos</strong> (Madre · 70 años)</p>
+<p class="cu-linea"><span class="punto"></span> En línea (Tablet conectada)</p>
 <!-- HU-026: alerta de omisión de rutina -->
-<div class="alerta" hidden="" id="alerta-omision" role="alert" tabindex="-1">
+<div class="cu-alerta ambar" hidden="" id="alerta-omision" role="alert" tabindex="-1">
+<p class="cu-alerta-rotulo">ALERTA DE RUTINA</p>
 <p id="texto-omision"></p>
-<p class="acciones">
-<a class="boton boton-sm" href="#cuidador-rutinas">Ver detalle de la rutina</a>
-<a class="boton secundario boton-sm" href="tel:+51987654321">Llamar a Elena</a>
-<button class="boton neutro boton-sm" id="btn-cerrar-omision" type="button">Entendido</button>
-</p>
+<a class="m-boton" href="#cuidador-rutinas">Ver detalle de la rutina</a>
+<div class="m-dos">
+<a class="m-boton blanco" href="tel:+51987654321"><svg aria-hidden="true" class="ico"><use href="#i-telefono"></use></svg> Llamar a Elena</a>
+<button class="m-boton blanco" id="btn-cerrar-omision" type="button">Entendido</button>
 </div>
-<div class="rejilla-2">
-<div class="columna">
+</div>
 <!-- HU-023: solicitudes de apoyo (llegan desde #contacto, HU-008) -->
-<ul aria-label="Solicitudes de apoyo" aria-live="polite" class="lista-solicitudes" id="lista-solicitudes"></ul>
-<div class="acciones-rapidas">
-<a class="rapida" href="tel:+51987654321"><svg aria-hidden="true" class="ico"><use href="#i-telefono"></use></svg><span><strong>Llamada directa</strong><small>Altavoz activado</small></span></a>
-<a class="rapida roja" href="tel:106"><svg aria-hidden="true" class="ico"><use href="#i-sirena"></use></svg><span><strong>Botón SOS</strong><small>SAMU 106 / RIS Central</small></span></a>
-</div>
-</div>
-<div class="columna">
+<ul aria-label="Solicitudes de apoyo" aria-live="polite" class="lista-solicitudes cu-solicitudes" id="lista-solicitudes"></ul>
 <!-- HU-018: progreso simplificado -->
-<div class="caja-blanca">
-<div class="caja-cab"><span class="ficha-ico azul"><svg aria-hidden="true" class="ico"><use href="#i-cerebro"></use></svg></span><p><small>Estado anímico y FINGER</small><strong>Progreso cognitivo</strong></p><span class="pildora verde">Óptimo</span></div>
-<p class="fila-entre"><strong>Rutinas de esta semana</strong><span class="c-verde" id="pct-hoy-cuidador">0% hoy</span></p>
-<div aria-label="Rutinas completadas por día" class="barras barras-sm" id="barras-cuidador" role="img"></div>
-<p class="sub-app centro" id="progreso-hoy-cuidador" role="status"></p>
-<details class="reporte-simple"><summary>Ver reporte evolutivo simple</summary>
+<div class="m-caja cu-card">
+<div class="cu-card-cab"><span class="m-ficha azul"><svg aria-hidden="true" class="ico"><use href="#i-cerebro"></use></svg></span><p><small>Estado Anímico &amp; FINGER</small><strong>Progreso Cognitivo</strong></p><span class="m-pildora verde">Óptimo</span></div>
+<p class="cu-fila"><strong>Rutinas cognitivas esta semana</strong><span class="c-verde" id="pct-hoy-cuidador">0% hoy</span></p>
+<div aria-label="Rutinas completadas por día" class="cu-barras" id="barras-cuidador" role="img"></div>
+<p class="cu-centro" id="progreso-hoy-cuidador" role="status"></p>
+<details class="cu-reporte"><summary>Ver reporte evolutivo simple <svg aria-hidden="true" class="ico"><use href="#i-derecha"></use></svg></summary>
 <ul class="semaforo">
-<li><span class="pildora verde">Mejorando</span> <span>Memoria: 7 de 10 aciertos en promedio esta semana.</span></li>
-<li><span class="pildora azul">Estable</span> <span>Orientación: igual que la semana pasada.</span></li>
-<li><span class="pildora ambar">Observar</span> <span>Atención: bajó 2 puntos; conviene acompañarla.</span></li>
+<li><span class="m-pildora verde">Mejorando</span> <span>Memoria: 7 de 10 aciertos en promedio esta semana.</span></li>
+<li><span class="m-pildora azul">Estable</span> <span>Orientación: igual que la semana pasada.</span></li>
+<li><span class="m-pildora ambar">Observar</span> <span>Atención: bajó 2 puntos; conviene acompañarla.</span></li>
 </ul>
 </details>
 </div>
-<div class="caja-blanca">
-<p class="fila-entre"><span class="con-ico"><svg aria-hidden="true" class="ico"><use href="#i-tablet"></use></svg><strong>Tiempo en tablet</strong></span><span class="c-verde">Dentro del límite</span></p>
-<div class="medidor"><span style="width:67%"></span></div>
-<p class="fila-entre txt-sec"><span>30 min acumulados</span><span>Máx. 45 min</span></p>
+<!-- HU-027 Registro de la bitácora de medicamentos (Erick Ticlla) -->
+<div class="m-caja cu-card medicamento" id="tarjeta-medicamento">
+<span class="cu-ancla" id="medicamentos"></span>
+<p class="cu-fila"><span class="cu-con-ico"><svg aria-hidden="true" class="ico c-azul"><use href="#i-pastilla"></use></svg><strong>Próxima toma médica</strong></span><span class="m-pildora gris">Dosis 2 de 3</span></p>
+<div class="cu-med"><div><h3>Losartán 50mg</h3><p>Prescripción: Hipertensión arterial</p></div><p class="cu-med-hora"><strong>18:00<br/>hrs</strong><span>En 45 min</span></p></div>
+<p class="cu-estado estado estado-pendiente" id="estado-medicamento">Pendiente de confirmar</p>
+<button class="m-boton verde-osc" id="btn-confirmar-toma" type="button"><svg aria-hidden="true" class="ico"><use href="#i-check"></use></svg> Confirmar toma administrada</button>
+<p class="cu-centro"><a class="cu-enlace-gris" href="#bitacora-hoy">Bitácora de medicamentos y dosis pasadas ›</a></p>
+<p class="m-estado" id="mensaje-sincronizacion" role="status"></p>
+</div>
+<div class="m-caja cu-card">
+<p class="cu-fila"><span class="cu-con-ico"><svg aria-hidden="true" class="ico"><use href="#i-tablet"></use></svg><strong>Tiempo en Tablet<br/>(Control Fatiga)</strong></span><span class="c-verde cu-der">Dentro del límite saludable</span></p>
+<div class="cu-medidor"><span style="width:67%"></span></div>
+<p class="cu-fila cu-gris"><span>30 min acumulados</span><span>Máx 45 min recomendados</span></p>
+</div>
+<div class="cu-rapidas">
+<a class="cu-rapida" href="tel:+51987654321"><strong><svg aria-hidden="true" class="ico"><use href="#i-telefono"></use></svg> Llamada Directa</strong><small><span class="punto"></span> Altavoz activado</small></a>
+<a class="cu-rapida roja" href="tel:106"><strong><svg aria-hidden="true" class="ico"><use href="#i-sirena"></use></svg> Botón SOS</strong><small>SAMU 106 / RIS Central</small></a>
+</div>
+<div class="cu-demo">
+<p><strong>Herramientas de demostración</strong> · simulan eventos para probar las alertas.</p>
+<button class="m-boton neutro" id="btn-simular-omision" type="button">Simular 30 minutos sin actividad</button>
 </div>
 </div>
+<!-- ===== 02 Historial y Evidencia ===== -->
+<div class="cu-panel" data-tab="" hidden="" id="cuidador-historial" tabindex="-1">
+<div class="cu-cab"><span class="cu-titulo-cab"><svg aria-hidden="true" class="ico"><use href="#i-documento"></use></svg> Historial y Evidencia</span><a class="cu-campana" href="#cu-inicio"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg><span class="solo-lector">Avisos</span></a></div>
+<div class="m-caja cu-card cu-tinte">
+<p class="cu-card-titulo"><span class="m-ficha azul"><svg aria-hidden="true" class="ico"><use href="#i-documento"></use></svg></span> Reporte Integral para Consulta Médica</p>
+<p class="cu-gris">Resumen evolutivo del mes listo para el geriatra. Incluye avance cognitivo (FINGER/MoCA), adherencia a medicación y registro de alertas de orientación.</p>
+<button class="m-boton azul-osc" data-aviso="Simulación: aquí se generaría el reporte mensual en PDF para el geriatra." type="button"><svg aria-hidden="true" class="ico"><use href="#i-descargar"></use></svg> Generar Reporte Mensual (PDF)</button>
 </div>
-<!-- Calendario y rutinas (mockup «Calendario y Rutinas»): HU-032 -->
-<div class="bloque-cab" id="cuidador-rutinas">
-<div><h3 class="titulo-app">Calendario y rutinas</h3><p class="sub-app">Planificación compartida y estímulos diarios</p></div>
-<button class="boton" data-abrir="#dlg-rutina" type="button"><svg aria-hidden="true" class="ico"><use href="#i-mas"></use></svg> Nueva rutina</button>
-</div>
-<div class="caja-blanca">
-<p class="cal-rango" id="cal-rango"></p>
-<div aria-live="polite" class="calendario" id="calendario-semana"></div>
-<p class="leyenda-fam"><span><i class="punto p-diego"></i> Diego</span><span><i class="punto p-carmen"></i> Carmen</span><span><i class="punto p-rosa"></i> Rosa</span><span><i class="punto p-libre"></i> Sin responsable</span></p>
-<p class="turno-hoy"><span class="punto"></span><span><strong>Turno de hoy: <span id="turno-hoy-nombre"></span></strong> · 08:00 a 20:00 hrs</span></p>
-</div>
-<div class="rejilla-3">
-<!-- HU-022: rutinas y recordatorios -->
-<div class="caja-blanca">
-<p class="caja-titulo">Rutinas programadas</p>
-<ul class="linea-tiempo" id="lista-recordatorios"></ul>
-<p class="mensaje-estado" id="ok-recordatorio" role="status"></p>
-</div>
-<!-- HU-028: turnos de cuidado -->
-<div class="caja-blanca">
-<p class="caja-titulo">Turnos de cuidado</p>
-<div class="turnos" id="tabla-turnos"></div>
-<button class="boton ancho" id="btn-guardar-turnos" type="button">Guardar turnos</button>
-<p class="mensaje-estado" id="msg-turnos" role="status"></p>
-</div>
-<!-- HU-029: citas médicas -->
-<div class="caja-blanca">
-<p class="caja-titulo">Citas y teleconsulta</p>
-<ul class="linea-tiempo" id="lista-citas"></ul>
-<button class="boton secundario ancho" data-abrir="#dlg-cita" type="button"><svg aria-hidden="true" class="ico"><use href="#i-calendario"></use></svg> Registrar cita</button>
-<p class="mensaje-estado" id="ok-cita" role="status"></p>
+<div class="m-caja cu-card">
+<p class="cu-card-titulo"><svg aria-hidden="true" class="ico c-azul"><use href="#i-documento"></use></svg> Digitalizar Nuevo Documento</p>
+<div class="m-dos">
+<button class="cu-doc-btn" data-aviso="Simulación: aquí se abriría la cámara para fotografiar la receta o el aviso." type="button"><svg aria-hidden="true" class="ico"><use href="#i-camara"></use></svg><span><strong>Tomar foto</strong><small>Receta o aviso</small></span></button>
+<button class="cu-doc-btn" data-aviso="Simulación: aquí se elegiría un PDF o un escaneo del dispositivo." type="button"><svg aria-hidden="true" class="ico"><use href="#i-subir"></use></svg><span><strong>Subir archivo</strong><small>PDF o escaneo</small></span></button>
 </div>
 </div>
-<div class="rejilla-2" id="cuidador-familia">
-<!-- HU-021: botones SOS (mockup «Perfil y Tablet») -->
-<div class="caja-blanca">
-<div class="caja-cab"><span class="ficha-ico roja"><svg aria-hidden="true" class="ico"><use href="#i-sirena"></use></svg></span><p><strong>Botones SOS en la tablet</strong><small>Accesos directos de un solo toque para Elena</small></p></div>
-<ul class="lista-sos" id="lista-sos"></ul>
-<button class="boton secundario ancho" data-abrir="#dlg-sos" type="button"><svg aria-hidden="true" class="ico"><use href="#i-mas"></use></svg> Agregar contacto SOS</button>
-<p class="mensaje-estado" id="ok-sos" role="status"></p>
+<p class="cu-buscar"><label class="solo-lector" for="buscar-doc">Buscar documentos</label><svg aria-hidden="true" class="ico"><use href="#i-buscar"></use></svg><input id="buscar-doc" placeholder="Buscar por médico, diagnóstico o fecha..." type="search"/></p>
+<div aria-label="Filtrar documentos" class="cu-chips" id="filtro-docs" role="group">
+<button aria-pressed="true" data-filtro="todos" type="button">Todos <span>3</span></button>
+<button aria-pressed="false" data-filtro="receta" type="button">Recetas médicas</button>
+<button aria-pressed="false" data-filtro="examen" type="button">Exámenes</button>
+<button aria-pressed="false" data-filtro="guia" type="button">Guías</button>
+</div>
+<p class="cu-fila"><strong>Documentos Disponibles</strong><small class="cu-gris">Orden: Más reciente</small></p>
+<ul class="cu-docs" id="lista-docs">
+<li class="m-caja cu-doc" data-tipo="receta"><div class="cu-doc-cab"><span class="m-ficha roja"><svg aria-hidden="true" class="ico"><use href="#i-documento"></use></svg></span><p><strong>Receta_Neurologia_Oct2026.pdf</strong><small>Dr. Galleno · 02 Oct 2026 · 248 KB</small></p><span class="m-pildora verde">Receta Activa</span></div><p class="cu-doc-nota"><strong>Fármacos:</strong> Losartán 50mg (Mañana), Donepezilo 5mg (Noche)</p><div class="m-dos"><button class="m-boton suave" data-aviso="Simulación: aquí se abriría el PDF de la receta." type="button"><svg aria-hidden="true" class="ico"><use href="#i-ojo"></use></svg> Ver PDF</button><button class="m-boton suave gris" data-aviso="Simulación: aquí se compartiría el documento con el médico." type="button"><svg aria-hidden="true" class="ico"><use href="#i-compartir"></use></svg> Compartir</button></div></li>
+<li class="m-caja cu-doc" data-tipo="examen"><div class="cu-doc-cab"><span class="m-ficha azul"><svg aria-hidden="true" class="ico"><use href="#i-documento"></use></svg></span><p><strong>Analisis_PerfilLipidico_Sept2026.pdf</strong><small>Laboratorio · 18 Sep 2026 · 1.2 MB</small></p><span class="m-pildora azul">Examen Clínico</span></div><p class="cu-doc-nota"><strong>Resultados:</strong> Colesterol y glucosa controlados según metas RIS</p><div class="m-dos"><button class="m-boton suave" data-aviso="Simulación: aquí se abriría el PDF del examen." type="button"><svg aria-hidden="true" class="ico"><use href="#i-ojo"></use></svg> Ver PDF</button><button class="m-boton suave gris" data-aviso="Simulación: aquí se compartiría el documento con el médico." type="button"><svg aria-hidden="true" class="ico"><use href="#i-compartir"></use></svg> Compartir</button></div></li>
+<li class="m-caja cu-doc" data-tipo="guia"><div class="cu-doc-cab"><span class="m-ficha ambar"><svg aria-hidden="true" class="ico"><use href="#i-cubiertos"></use></svg></span><p><strong>Pauta_Dieta_Mediterranea_FINGER.pdf</strong><small>Nutrición Preventiva · 05 Sep 2026 · 520 KB</small></p><span class="m-pildora ambar">Guía FINGER</span></div><p class="cu-doc-nota"><strong>Pauta:</strong> Menú adaptado para preservación cognitiva y neuroprotección</p><div class="m-dos"><button class="m-boton suave" data-aviso="Simulación: aquí se abriría el PDF de la guía." type="button"><svg aria-hidden="true" class="ico"><use href="#i-ojo"></use></svg> Ver PDF</button><button class="m-boton suave gris" data-aviso="Simulación: aquí se compartiría el documento con el médico." type="button"><svg aria-hidden="true" class="ico"><use href="#i-compartir"></use></svg> Compartir</button></div></li>
+</ul>
+<p class="cu-gris cu-vacio-docs" hidden="" id="docs-vacio">No hay documentos que coincidan con la búsqueda.</p>
+<!-- HU-027: bitácora de tomas -->
+<div class="m-caja cu-card">
+<h3 class="cu-card-titulo" id="bitacora-hoy" tabindex="-1"><svg aria-hidden="true" class="ico c-azul"><use href="#i-pastilla"></use></svg> Bitácora de medicamentos</h3>
+<ul class="historial cu-historial" id="historial-tomas"><li class="vacio">Aún no hay tomas registradas hoy.</li></ul>
 </div>
 <!-- HU-030: estado de ánimo -->
-<div class="caja-blanca">
-<div class="caja-cab"><span class="ficha-ico azul"><svg aria-hidden="true" class="ico"><use href="#i-cara-bien"></use></svg></span><p><strong>¿Cómo estuvo Elena hoy?</strong><small>Lo verá su médico en la bitácora</small></p></div>
-<form class="form-panel" id="form-animo" novalidate="">
-<fieldset class="animos"><legend>Estado de ánimo</legend>
+<div class="m-caja cu-card">
+<p class="cu-card-titulo"><svg aria-hidden="true" class="ico c-azul"><use href="#i-cara-bien"></use></svg> ¿Cómo estuvo Elena hoy?</p>
+<form class="cu-form" id="form-animo" novalidate="">
+<fieldset class="cu-animos"><legend class="solo-lector">Estado de ánimo</legend>
 <input id="an-1" name="animo" type="radio" value="Tranquila"/><label for="an-1"><svg aria-hidden="true" class="ico"><use href="#i-cara-bien"></use></svg> Tranquila</label>
 <input id="an-2" name="animo" type="radio" value="Neutral"/><label for="an-2"><svg aria-hidden="true" class="ico"><use href="#i-cara-normal"></use></svg> Neutral</label>
 <input id="an-3" name="animo" type="radio" value="Irritable"/><label for="an-3"><svg aria-hidden="true" class="ico"><use href="#i-cara-inquieta"></use></svg> Irritable</label>
 <input id="an-4" name="animo" type="radio" value="Triste"/><label for="an-4"><svg aria-hidden="true" class="ico"><use href="#i-cara-triste"></use></svg> Triste</label>
 </fieldset>
-<p><label for="animo-nota">Observación</label><textarea id="animo-nota" placeholder="Ej.: caminó veinte minutos y conversó con la vecina." rows="3"></textarea></p>
-<button class="boton ancho" type="submit">Guardar observación</button>
-<p class="mensaje-estado" id="msg-animo" role="status"></p>
+<p><label class="m-etiqueta" for="animo-nota">Observación</label><textarea class="m-input" id="animo-nota" placeholder="Ej.: caminó veinte minutos y conversó con la vecina." rows="3"></textarea></p>
+<button class="m-boton" type="submit">Guardar observación</button>
+<p class="m-estado" id="msg-animo" role="status"></p>
 </form>
-<ul class="linea-tiempo" id="lista-animo"><li class="vacio">Aún no hay observaciones hoy.</li></ul>
+<ul class="cu-linea-tiempo" id="lista-animo"><li class="vacio">Aún no hay observaciones hoy.</li></ul>
+</div>
+<p class="cu-ris"><svg aria-hidden="true" class="ico"><use href="#i-escudo"></use></svg> <span>Todos los reportes están sincronizados con la historia clínica electrónica del <strong>RIS Lima Centro</strong>.</span></p>
+</div>
+<!-- ===== 03 Calendario y Rutinas (HU-022, HU-028, HU-029, HU-032) ===== -->
+<div class="cu-panel" data-tab="" hidden="" id="cuidador-rutinas" tabindex="-1">
+<div class="cu-cab solo-campana"><a class="cu-campana" href="#cu-inicio"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg><span class="cu-punto-rojo"></span><span class="solo-lector">Avisos</span></a></div>
+<div class="cu-titular">
+<div><h2 class="m-titulo">Calendario y Rutinas</h2><p class="cu-gris">Planificación compartida y estímulos diarios</p></div>
+<button class="m-boton azul-osc cu-nueva" data-abrir="#dlg-rutina" type="button"><svg aria-hidden="true" class="ico"><use href="#i-mas"></use></svg> Nueva Rutina</button>
+</div>
+<div class="m-caja cu-card">
+<p class="cu-semana"><svg aria-hidden="true" class="ico cu-girar"><use href="#i-derecha"></use></svg><span><strong id="cal-rango"></strong><small>Protocolo Integral FINGER</small></span><svg aria-hidden="true" class="ico"><use href="#i-derecha"></use></svg></p>
+<div aria-live="polite" class="calendario cu-calendario" id="calendario-semana"></div>
+<p class="cu-leyenda"><span><i class="punto p-diego"></i> Diego</span><span><i class="punto p-carmen"></i> Carmen</span><span><i class="punto p-rosa"></i> Rosa</span><span><i class="punto p-libre"></i> Sin responsable</span></p>
+<div class="cu-turno"><span class="punto"></span><p><strong>Turno activo hoy: <span id="turno-hoy-nombre"></span></strong><small>08:00 - 20:00 hrs</small></p><button aria-controls="panel-turnos" aria-expanded="false" class="cu-relevar" id="btn-relevar" type="button">Relevar</button></div>
+<!-- HU-028: turnos de cuidado -->
+<div class="cu-turnos" hidden="" id="panel-turnos">
+<p class="cu-card-titulo">Turnos de cuidado de la semana</p>
+<div class="turnos" id="tabla-turnos"></div>
+<button class="m-boton" id="btn-guardar-turnos" type="button">Guardar turnos</button>
+<p class="m-estado" id="msg-turnos" role="status"></p>
 </div>
 </div>
+<div class="m-caja cu-card cu-voz">
+<p class="cu-card-titulo"><span class="m-ficha azul"><svg aria-hidden="true" class="ico"><use href="#i-usuario"></use></svg></span><span>Voz afectiva para Elena<small>Se reproduce con volumen optimizado en su tablet</small></span></p>
+<p class="cu-cita" id="texto-voz">"Hola mamá, soy Diego. Recuerda tomar tu agua y luego almorzamos juntos."</p>
+<div class="cu-grabacion"><span class="cu-mic"><svg aria-hidden="true" class="ico"><use href="#i-microfono"></use></svg></span><span class="cu-onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><small>00:16 / 00:30 seg</small></div>
+<div class="m-dos"><button class="m-boton suave gris" id="btn-probar-voz" type="button"><svg aria-hidden="true" class="ico"><use href="#i-play"></use></svg> Probar</button><button class="m-boton azul-osc" data-aviso="Simulación: el mensaje de voz se enviaría a la tablet de Elena." type="button"><svg aria-hidden="true" class="ico"><use href="#i-enviar"></use></svg> Enviar a Tablet</button></div>
 </div>
+<h3 class="cu-seccion">Rutinas de Hoy <span class="m-pildora azul" id="num-rutinas">0 tareas</span></h3>
+<ul class="cu-rutinas" id="lista-recordatorios"></ul>
+<p class="m-estado" id="ok-recordatorio" role="status"></p>
+<h3 class="cu-seccion">Citas y teleconsulta</h3>
+<ul class="cu-rutinas" id="lista-citas"></ul>
+<button class="m-boton contorno" data-abrir="#dlg-cita" type="button"><svg aria-hidden="true" class="ico"><use href="#i-calendario"></use></svg> Registrar cita</button>
+<p class="m-estado" id="ok-cita" role="status"></p>
 </div>
-<!-- Ventanas (mockups «Nueva Rutina de Cuidado» y «Agregar Contacto SOS») -->
+<!-- ===== 04 Apoyo al cuidador ===== -->
+<div class="cu-panel" data-tab="" hidden="" id="cuidador-apoyo" tabindex="-1">
+<div class="cu-cab solo-campana"><a class="cu-campana" href="#cu-inicio"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg><span class="cu-punto-rojo"></span><span class="solo-lector">Avisos</span></a></div>
+<div class="m-caja cu-card cu-tinte">
+<h2 class="cu-h2">Cuidando de ti para cuidar con serenidad a Elena</h2>
+<p class="cu-gris">Tómate 5 minutos diarios para descomprimir la sobrecarga emocional y fortalecer tu salud mental.</p>
+</div>
+<div class="m-caja cu-card">
+<div class="cu-card-cab"><span class="m-ficha verde"><svg aria-hidden="true" class="ico"><use href="#i-telefono"></use></svg></span><p><strong>Línea 113 Salud Minsa <span class="m-pildora verde">Opción 5</span></strong><small>Soporte psicológico gratuito y confidencial 24/7 para cuidadores de la red RIS.</small></p></div>
+<a class="m-boton verde-osc" href="tel:113"><svg aria-hidden="true" class="ico"><use href="#i-telefono"></use></svg> Llamar ahora a Asistencia Psicológica</a>
+</div>
+<p class="cu-buscar"><label class="solo-lector" for="buscar-apoyo">Buscar recursos</label><svg aria-hidden="true" class="ico"><use href="#i-buscar"></use></svg><input id="buscar-apoyo" placeholder="Buscar consejos, ejercicios o talleres" type="search"/></p>
+<div aria-label="Filtrar recursos" class="cu-chips" id="filtro-apoyo" role="group">
+<button aria-pressed="true" data-filtro="todos" type="button">Todos</button>
+<button aria-pressed="false" data-filtro="conducta" type="button">Manejo Conductual</button>
+<button aria-pressed="false" data-filtro="respiracion" type="button">Respiración</button>
+<button aria-pressed="false" data-filtro="red" type="button">Red de apoyo</button>
+</div>
+<p class="cu-fila"><strong class="cu-seccion">Píldoras y recursos de hoy</strong><small class="c-azul">3 módulos</small></p>
+<ul class="cu-docs" id="lista-apoyo">
+<li class="m-caja cu-pildora" data-tipo="conducta"><p class="cu-fila"><span><span class="m-pildora azul">Técnica de Validación</span> <small class="cu-gris">3 min lectura</small></span><button aria-label="Guardar en favoritos" aria-pressed="false" class="cu-estrella" type="button"><svg aria-hidden="true" class="ico"><use href="#i-estrella"></use></svg></button></p><h3>Cómo responder con calma ante preguntas repetitivas</h3><p class="cu-gris">Estrategia compasiva para evitar la confrontación cuando Elena olvida una respuesta reciente y pregunta reiteradamente por sus llaves.</p><p class="cu-extra" hidden="">Escucha la pregunta, responde con frases cortas y reconoce la emoción («Veo que te preocupa»). Redirige con una actividad agradable en lugar de corregirla.</p><p class="cu-fila"><small class="cu-gris"><svg aria-hidden="true" class="ico"><use href="#i-check-circulo"></use></svg> Aprobado por Neurología RIS</small><button class="m-boton contorno chico" data-leer="" type="button">Leer guía rápida</button></p></li>
+<li class="m-caja cu-pildora" data-tipo="respiracion"><p class="cu-fila"><span><span class="m-pildora ambar">Autocuidado Rápido</span> <small class="cu-gris">2 min · Audio guiado</small></span><button aria-label="Guardar en favoritos" aria-pressed="true" class="cu-estrella" type="button"><svg aria-hidden="true" class="ico"><use href="#i-estrella"></use></svg></button></p><h3>Pausa activa: Respiración diafragmática 4×4</h3><p class="cu-gris">Inhala en 4, sostén en 4 y exhala en 4. Diseñado para regular la presión arterial y desacelerar la respuesta de estrés en momentos de sobrecarga.</p><button class="m-boton azul-osc" id="btn-respirar" type="button"><svg aria-hidden="true" class="ico"><use href="#i-play"></use></svg> <span>Iniciar ejercicio guiado</span></button></li>
+<li class="m-caja cu-pildora" data-tipo="red"><p class="cu-fila"><span><span class="m-pildora verde">Red Comunitaria RIS</span> <span class="m-pildora verde">Cupos Libres</span></span><button aria-label="Guardar en favoritos" aria-pressed="false" class="cu-estrella" type="button"><svg aria-hidden="true" class="ico"><use href="#i-estrella"></use></svg></button></p><h3>Círculo de Cuidadores Familiares - RIS Lima Centro</h3><p class="cu-gris">Espacio presencial y virtual para compartir vivencias, desahogo guiado por especialistas y soporte mutuo comunitario.</p><p class="cu-gris"><svg aria-hidden="true" class="ico"><use href="#i-calendario"></use></svg> Este jueves · 5:00 PM (Modalidad Híbrida)</p><button class="m-boton contorno" id="btn-inscribirme" type="button">Inscribirme gratis</button></li>
+</ul>
+</div>
+<!-- ===== 05 Perfil y Tablet (HU-021) ===== -->
+<div class="cu-panel" data-tab="" hidden="" id="cuidador-perfil" tabindex="-1">
+<div class="cu-cab solo-campana"><a class="cu-campana" href="#cu-inicio"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg><span class="cu-punto-rojo"></span><span class="solo-lector">Avisos</span></a></div>
+<div class="m-caja cu-card">
+<div class="cu-card-cab"><span class="m-ficha azul"><svg aria-hidden="true" class="ico"><use href="#i-tablet"></use></svg></span><p><strong>Tablet de Elena <span class="m-pildora verde">En línea</span></strong><small>Samsung Galaxy Tab A9 · Sala principal</small></p><small class="cu-gris cu-der">Hace 2 min<br/>RIS Lima Centro</small></div>
+<div class="cu-estados"><span><strong class="c-verde">84%</strong>Batería</span><span><strong class="c-azul">80%</strong>Volumen alto</span><span><strong class="c-ambar">Activo</strong>Luz adaptable</span></div>
+<div class="m-dos"><button class="m-boton suave" data-aviso="Simulación: la tablet de Elena emitiría un sonido para encontrarla." type="button"><svg aria-hidden="true" class="ico"><use href="#i-volumen"></use></svg> Sonar Ping</button><button class="m-boton suave gris" data-aviso="Simulación: la tablet se bloqueará a las 21:00 para cuidar el descanso." type="button"><svg aria-hidden="true" class="ico"><use href="#i-reloj"></use></svg> Bloqueo 21:00</button></div>
+</div>
+<div class="m-caja cu-card">
+<h2 class="cu-h3"><svg aria-hidden="true" class="ico c-azul"><use href="#i-libro"></use></svg> Intereses y Estimulación</h2>
+<p class="cu-gris">Estos temas personalizan automáticamente los juegos y ejercicios de memoria en su tablet, evitando frustración.</p>
+<p class="cu-fila cu-rotulo"><span>MÚSICA FAMILIAR</span><small class="c-azul">2 seleccionados</small></p>
+<div class="cu-intereses"><button aria-pressed="true" type="button">Música Criolla</button><button aria-pressed="true" type="button">Boleros de los 60</button><button aria-pressed="false" type="button">Huayno tradicional</button></div>
+<p class="cu-fila cu-rotulo"><span>RECUERDOS SIGNIFICATIVOS</span><small class="c-azul">3 seleccionados</small></p>
+<div class="cu-intereses"><button aria-pressed="true" type="button">Jardinería y Rosas</button><button aria-pressed="true" type="button">Cocina Limeña</button><button aria-pressed="true" type="button">Barrios de Lima Antigua</button><button aria-pressed="false" type="button">Costura</button></div>
+<p class="cu-fila cu-rotulo"><span>FAMILIARES EN EJERCICIOS</span><small class="c-verde">Fotos cargadas</small></p>
+<div class="cu-familiares"><span><i>M</i> Nieto Mateo (7a)</span><span><i>C</i> Hija Carmen</span><span><i>R</i> Hermana Rosa</span></div>
+<button class="m-boton punteado" data-aviso="Simulación: aquí se añadiría un nuevo recuerdo o preferencia." type="button"><svg aria-hidden="true" class="ico"><use href="#i-mas"></use></svg> Añadir nuevo recuerdo o preferencia</button>
+</div>
+<!-- HU-021: botones SOS -->
+<div class="m-caja cu-card">
+<h2 class="cu-h3"><svg aria-hidden="true" class="ico c-rojo"><use href="#i-sirena"></use></svg> Botones SOS en la Tablet</h2>
+<p class="cu-gris">Aparecen como accesos directos gigantes de un solo toque en la pantalla de inicio de su tablet.</p>
+<ul class="cu-sos lista-sos" id="lista-sos"></ul>
+<button class="m-boton suave gris" data-abrir="#dlg-sos" type="button"><svg aria-hidden="true" class="ico"><use href="#i-ajustes"></use></svg> Reordenar o agregar contacto SOS</button>
+<p class="m-estado" id="ok-sos" role="status"></p>
+</div>
+<div class="m-caja cu-card">
+<h2 class="cu-h3"><svg aria-hidden="true" class="ico c-azul"><use href="#i-ajustes"></use></svg> Adaptación Sensorial y Rutina</h2>
+<p class="cu-gris">Configuración neurocognitiva aplicada en tiempo real a la interfaz de Elena.</p>
+<ul class="cu-ajustes">
+<li><label for="aj-1"><strong>Modo interfaz simplificada</strong><small>Botones gigantes (mínimo 56px) y tipografía máxima sin barras de navegación complejas.</small></label><input checked="" id="aj-1" type="checkbox"/></li>
+<li><label for="aj-2"><strong>Límite de fatiga cognitiva</strong><small>Pausa automática con melodía suave tras 45 min continuos de uso.</small></label><input checked="" id="aj-2" type="checkbox"/></li>
+<li><label for="aj-3"><strong>Recepción automática de mensajes afectivos</strong><small>Reproduce notas de voz de familiares autorizados como recordatorio cálido.</small></label><input checked="" id="aj-3" type="checkbox"/></li>
+</ul>
+<p class="cu-ris verde"><svg aria-hidden="true" class="ico"><use href="#i-escudo"></use></svg> <span>Sincronizado bajo el protocolo de teleasistencia geriátrica de la Red Integrada de Salud (RIS Lima).</span></p>
+</div>
+<button class="m-boton azul-osc" data-aviso="Cambios aplicados: la tablet de Elena se actualizará en unos segundos (simulación)." type="button"><svg aria-hidden="true" class="ico"><use href="#i-guardar"></use></svg> Aplicar cambios a la tablet</button>
+</div>
+<!-- Barra de pestañas inferior (mockups del cuidador) -->
+<nav aria-label="Secciones del cuidador" class="cu-tabs" id="cu-tabs">
+<a data-tab-link="cu-inicio" href="#cuidador"><svg aria-hidden="true" class="ico"><use href="#i-casa"></use></svg>Inicio</a>
+<a data-tab-link="cuidador-historial" href="#cuidador-historial"><svg aria-hidden="true" class="ico"><use href="#i-reloj"></use></svg>Historial</a>
+<a data-tab-link="cuidador-rutinas" href="#cuidador-rutinas"><svg aria-hidden="true" class="ico"><use href="#i-calendario"></use></svg>Calendario</a>
+<a data-tab-link="cuidador-apoyo" href="#cuidador-apoyo"><svg aria-hidden="true" class="ico"><use href="#i-corazon"></use></svg>Apoyo</a>
+<a data-tab-link="cuidador-perfil" href="#cuidador-perfil"><svg aria-hidden="true" class="ico"><use href="#i-usuario"></use></svg>Perfil</a>
+</nav>
+</div>
+<!-- Ventanas (mockups «Nueva Rutina de Cuidado», «Registrar cita» y «Agregar Contacto SOS») -->
 <dialog aria-labelledby="t-rutina" class="ventana" id="dlg-rutina">
 <form class="form-panel" id="form-recordatorio" novalidate="">
 <div class="ventana-cab"><div><h3 id="t-rutina">Nueva rutina de cuidado</h3><p class="txt-sec">Para Elena Ramos</p></div><button aria-label="Cerrar" class="cerrar" data-cerrar="" type="button"><svg aria-hidden="true" class="ico"><use href="#i-cerrar"></use></svg></button></div>
@@ -573,35 +707,12 @@
 <div class="ventana-pie"><button class="boton neutro" data-cerrar="" type="button">Cancelar</button><button class="boton" type="submit">Guardar y vincular</button></div>
 </form>
 </dialog>
-<p class="limite">Simulación: contactos, turnos, citas y observaciones existen solo durante esta visita; no se envían ni se guardan.</p>
-</div>
-</section>
-<!-- HU-027 Registro de la bitácora de medicamentos (Erick Ticlla) -->
-<section class="seccion" data-role="cuidador" hidden="" id="medicamentos" tabindex="-1">
-<div class="contenedor">
-<h2>Medicamentos</h2>
-<p class="hu trazabilidad">HU-027 · Registro y programación de la bitácora de medicamentos</p>
-<!-- S11 - HU-027: el checkbox de S10 se reemplaza por un botón y un dialog -->
-<div class="bitacora">
-<div class="tarjeta medicamento" id="tarjeta-medicamento">
-<p class="fila-entre med-cab"><span class="con-ico"><svg aria-hidden="true" class="ico"><use href="#i-pastilla"></use></svg><strong>Próxima toma médica</strong></span><span class="pildora azul">Dosis 1 de 2</span></p>
-<div class="med-caja"><div><h3>Donepezilo 5 mg</h3><p class="txt-sec">1 tableta con el desayuno</p></div><p class="med-hora">08:00 a. m.</p></div>
-<p class="estado estado-pendiente" id="estado-medicamento">Pendiente de confirmar</p>
-<button class="boton verde ancho" id="btn-confirmar-toma" type="button">Confirmar toma administrada</button>
-<p class="centro"><a href="#bitacora-hoy">Bitácora de medicamentos y dosis pasadas</a></p>
-<p class="mensaje-estado" id="mensaje-sincronizacion" role="status"></p>
-</div>
-<h3 id="bitacora-hoy" tabindex="-1">Bitácora de hoy</h3>
-<ul class="historial" id="historial-tomas">
-<li class="vacio">Aún no hay tomas registradas.</li>
-</ul>
-</div>
-<!-- Ventana de confirmación (overlay M4). dialog también se cierra con Escape -->
+<!-- Ventana de confirmación de la toma (overlay M4). dialog también se cierra con Escape -->
 <dialog aria-labelledby="titulo-dialogo" class="dialogo" id="dialogo-toma">
 <h3 id="titulo-dialogo">Confirmar medicación administrada</h3>
 <dl class="detalle-toma">
-<dt>Medicamento</dt><dd>Donepezilo</dd>
-<dt>Dosis</dt><dd>5 mg · 1 tableta</dd>
+<dt>Medicamento</dt><dd>Losartán</dd>
+<dt>Dosis</dt><dd>50 mg · 1 tableta</dd>
 <dt>Hora actual</dt><dd id="hora-toma">--:--</dd>
 </dl>
 <p class="acciones">
@@ -609,9 +720,8 @@
 <button class="boton secundario" id="btn-dialogo-cancelar" type="button">Cancelar</button>
 </p>
 </dialog>
-<p class="limite">Simulación: el medicamento es ficticio y la confirmación no se guarda ni se envía.</p>
-</div>
 </section>
+
 <!-- TF1 - MÓDULO PROFESIONAL DE LA SALUD: HU-033, 034, 035, 036, 038, 039, 042, 045, 046 (js/profesional.js) -->
 <section class="seccion modulo" data-role="profesional" hidden="" id="profesional" tabindex="-1">
 <div class="contenedor">
@@ -800,42 +910,38 @@
 </section>
 <!-- TESTIMONIOS (Erick Ticlla) -->
 
-<!-- CONTÁCTANOS + HU-008 Solicitar apoyo a mi cuidador (Fabrizio Aguirre)
-         Los campos no llevan name: no se agregan datos a la URL -->
-<section class="seccion" data-role="adulto" hidden="" id="contacto" tabindex="-1">
-<div class="contenedor dos-columnas">
-<div>
-<h2>Solicitar apoyo</h2>
-<p class="hu trazabilidad">HU-008 · Solicitar apoyo a mi cuidador</p>
-
-
-
+<!-- AM-14 Solicitar apoyo · HU-008 Solicitar apoyo a mi cuidador (Fabrizio Aguirre)
+     Los campos no llevan name: no se agregan datos a la URL -->
+<section class="seccion movil" data-role="adulto" hidden="" id="contacto" tabindex="-1">
+<div class="tel">
+<a class="m-volver" href="#adulto-inicio"><svg aria-hidden="true" class="ico"><use href="#i-izquierda"></use></svg> Volver</a>
+<h2 class="m-titulo">Solicitar apoyo</h2>
 <!-- S11 - HU-008 Solicitar apoyo a mi cuidador (Fabrizio Aguirre) -->
 <div class="apoyo-accesible" id="contenedor-apoyo">
 <!-- Botón inicial -->
-<button class="btn-accesible btn-primario" id="btn-solicitar-apoyo" type="button">Solicitar apoyo</button>
+<button class="m-boton" id="btn-solicitar-apoyo" type="button"><svg aria-hidden="true" class="ico"><use href="#i-campana"></use></svg> Solicitar apoyo</button>
 <!-- Panel de confirmación oculto por defecto -->
 <div aria-live="polite" class="oculto" id="panel-apoyo">
-<div class="persona"><span aria-hidden="true" class="avatar grande">D</span><p><strong>Diego</strong><br/><span class="txt-sec">Tu cuidador</span></p></div>
-<p class="texto-grande" id="mensaje-apoyo">
-                ¿Pedir ayuda a <strong>Diego</strong> con la actividad <strong>Memoria visual</strong>?
-              </p>
-<div class="grupo-botones" id="acciones-apoyo">
-<button class="btn-accesible btn-primario" id="btn-enviar-solicitud" type="button">Enviar solicitud</button>
-<button class="btn-accesible btn-secundario" id="btn-cancelar-apoyo" type="button">Cancelar</button>
+<h3 class="m-pregunta">¿Quieres pedir ayuda a Diego?</h3>
+<div class="m-caja m-persona-caja">
+<div class="m-persona"><span aria-hidden="true" class="m-avatar">D</span><p><strong>Diego</strong><span>Tu cuidador</span></p></div>
+<p class="m-texto" id="mensaje-apoyo">Le enviaremos una solicitud de apoyo general.</p>
+<p class="m-nota-ambar"><svg aria-hidden="true" class="ico"><use href="#i-cerebro"></use></svg> <span>Actividad: Memoria visual</span></p>
+</div>
+<div class="m-grupo" id="acciones-apoyo">
+<button class="m-boton" id="btn-enviar-solicitud" type="button">Enviar solicitud</button>
+<button class="m-boton contorno" id="btn-cancelar-apoyo" type="button">Cancelar</button>
 </div>
 <!-- Casilla para demostrar el CA03 sin desconectar el equipo -->
-<p class="simular">
+<p class="m-simular">
 <input id="simular-sin-conexion" type="checkbox"/>
-<label for="simular-sin-conexion">Simular sin conexión (prueba del CA03)</label>
+<label for="simular-sin-conexion">Demostración: simular sin conexión</label>
 </p>
 </div>
 </div>
-
-<p class="limite">Demostración local: no se envía una solicitud real.</p></div>
-
 </div>
 </section>
+
 </main>
 <!-- PIE DE PÁGINA -->
 <footer class="pie">

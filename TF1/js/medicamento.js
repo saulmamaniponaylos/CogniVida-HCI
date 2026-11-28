@@ -63,7 +63,7 @@ botonDialogoConfirmar.addEventListener('click', function () {
   const vacio = historial.querySelector('.vacio');
   if (vacio) vacio.remove();
   const item = document.createElement('li');
-  item.textContent = 'Donepezilo 5 mg (programado 08:00 a. m.) — administrado a las ' + hora;
+  item.textContent = 'Losartán 50 mg (programado 18:00 hrs) — administrado a las ' + hora;
   historial.append(item);
 
   dialogo.close();

@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .find(panel => getComputedStyle(panel).display !== 'none');
 
         if (!panelVisible) {
-            return 'Primero elige un ejercicio: memoria visual, atención u orientación. Luego presiona escuchar instrucciones.';
+            return 'Primero elige un ejercicio: memoria visual, rompecabezas o atención. Luego presiona escuchar instrucciones.';
         }
         const titulo = panelVisible.querySelector('h3').firstChild.textContent.trim();
         const descripcion = panelVisible.querySelector('p').textContent.trim();
@@ -105,6 +105,12 @@ document.addEventListener('DOMContentLoaded', () => {
         restablecerEstadoBoton();
 
         // 2. CAMBIO: en vez de ocultar pantallas, se lleva al usuario a #ejercicio (HU-014)
+        // CAMBIO (versión final): cada ejercicio abre su propia pantalla (AM-06, AM-11 o el cuestionario)
+        const elegido = document.querySelector('#orientador input[name="ejercicio"]:checked');
+        if (window.CogniMovil && elegido) {
+            window.CogniMovil.iniciar(elegido.id);
+            return;
+        }
         if (seccionEjercicio) {
             location.hash = '#ejercicio';
             seccionEjercicio.focus({ preventScroll: true });

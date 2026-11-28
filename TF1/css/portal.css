@@ -3,7 +3,7 @@
 .rol-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:1.7rem}.rol-card{background:white;border:1px solid #CBD5E1;border-radius:20px;padding:1.5rem;display:flex;flex-direction:column;align-items:flex-start;gap:.9rem;box-shadow:0 8px 24px #1e293b0a;text-align:left;color:var(--azul-oscuro);font:inherit;min-width:0}.rol-card h3,.rol-card strong{font-size:1.22rem;color:var(--azul-oscuro);margin:0;line-height:1.25}.rol-card p{margin:0;flex:1}.rol-card .boton{margin-top:auto;width:100%;white-space:normal;text-align:center}.rol-icon{background:#E8EFFD;color:var(--azul-principal);display:grid;place-items:center;width:60px;height:60px;border-radius:16px}.rol-icon .ico{width:32px;height:32px}.selector-rol{cursor:pointer}.selector-rol:hover,.selector-rol:focus-visible{border-color:var(--azul-principal);box-shadow:0 0 0 2px #2563ea25}.rol-link{color:var(--azul-principal);font-weight:700;margin-top:auto}
 .acceso-page{min-height:80vh;background:var(--fondo-azul);padding:2.5rem 0 4rem}.acceso-head{text-align:center;max-width:650px;margin:0 auto 2rem}.acceso-head img{margin:0 auto 1rem;border-radius:16px;background:white}.acceso-head h1{font-size:clamp(1.9rem,3vw,2.7rem);margin-bottom:.6rem}.volver-publico{display:inline-flex;min-height:48px;align-items:center;margin-bottom:1rem;font-weight:700}.login-card{max-width:480px;margin:0 auto;padding:clamp(1.2rem,4vw,2rem);background:white;border:1px solid var(--borde);border-radius:20px;box-shadow:var(--sombra)}.login-card h2{margin-top:1.2rem;font-size:1.6rem}.login-card label{display:block;font-weight:700;margin:1rem 0 .35rem}.login-card input{width:100%;min-width:0;min-height:52px;padding:.7rem .8rem;border:1px solid #64748B;border-radius:10px;font:inherit;color:var(--azul-oscuro);background:white}.login-card input[readonly]{background:#F1F5F9}.clave-row{display:flex;gap:.5rem;align-items:stretch}.clave-row input{flex:1}.demo-ayuda,.demo-note{font-size:.88rem;color:var(--texto-secundario);margin:1rem 0}.demo-note{text-align:center;margin-top:2rem}#login-error{color:#991B1B;background:#FEF2F2;padding:.7rem;border-radius:8px}
 .portal-bar{background:#fff;border-bottom:1px solid var(--borde);position:sticky;top:0;z-index:100;box-shadow:0 3px 16px #1e293b0c}.portal-bar-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.8rem 0}.portal-bar .portal-kicker{margin:0;font-size:.66rem}.portal-bar strong{font-size:1rem;white-space:nowrap}.portal-bar nav{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem}.portal-bar nav a{display:flex;min-height:44px;align-items:center;padding:.4rem .65rem;border-radius:9px;text-decoration:none;font-weight:700;font-size:.86rem;color:var(--azul-oscuro)}.portal-bar nav a[aria-current]{background:#E8EFFD;color:#2563EA}.portal-bar nav a:hover{background:#F1F5F9}.portal-bar #salir-demo{min-height:48px;font-size:.86rem;white-space:nowrap}
-.portal-v2[data-modo=adulto] main,.portal-v2[data-modo=cuidador] main,.portal-v2[data-modo=profesional] main{min-height:85vh}.portal-v2[data-modo=adulto] main>section{padding:2rem 0}.portal-v2[data-modo=adulto] main>section>.contenedor{max-width:600px}.portal-v2[data-modo=adulto] #mi-dia .pantallas,.portal-v2[data-modo=adulto] #mi-dia .columna{display:block}.portal-v2[data-modo=adulto] #mi-dia .pantalla{padding:1.4rem;background:white}.portal-v2[data-modo=adulto] #mi-dia .contenedor>h2{display:none}.portal-v2[data-modo=adulto] #contacto .dos-columnas{display:block}.portal-v2[data-modo=adulto] .acceso{min-height:64px}.portal-v2[data-modo=adulto] #banner-actividad{margin-top:-2rem;margin-bottom:1.5rem}.portal-v2[data-modo=adulto] #orientador .orientador,.portal-v2[data-modo=adulto] #ejercicio .cuestionario{max-width:100%}.portal-v2[data-modo=cuidador] main>section,.portal-v2[data-modo=profesional] main>section{padding:2rem 0}.portal-v2[data-modo=cuidador] .contenedor,.portal-v2[data-modo=profesional] .contenedor{max-width:1296px}.portal-v2 #cuidador-rutinas,.portal-v2 #cuidador-familia,.portal-v2 #bitacora-hoy{scroll-margin-top:160px}.portal-v2 .asis-contenedor{z-index:101}
+.portal-v2[data-modo=adulto] main,.portal-v2[data-modo=cuidador] main,.portal-v2[data-modo=profesional] main{min-height:85vh}.portal-v2[data-modo=cuidador] main>section,.portal-v2[data-modo=profesional] main>section{padding:2rem 0}.portal-v2[data-modo=cuidador] .contenedor,.portal-v2[data-modo=profesional] .contenedor{max-width:1296px}.portal-v2 #cuidador-rutinas,.portal-v2 #cuidador-familia,.portal-v2 #bitacora-hoy{scroll-margin-top:160px}.portal-v2 .asis-contenedor{z-index:101}
 @media(max-width:900px){.rol-grid{grid-template-columns:1fr}.rol-card{gap:.7rem}.portal-bar-inner{gap:.5rem}.portal-bar nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:.3rem}.portal-bar nav a{white-space:nowrap}.portal-v2[data-modo=adulto] .portal-bar{position:relative}.portal-v2 .hero{padding:2.5rem 0}}
 @media(max-width:600px){.portal-bar strong{font-size:.9rem}.portal-bar #salir-demo{font-size:.78rem;padding:.5rem .65rem}.portal-bar .portal-kicker{font-size:.58rem}.portal-v2 .hero h1{max-width:none}.rol-card{padding:1.2rem}.acceso-page{padding-top:1.2rem}.clave-row{gap:.3rem}.clave-row button{padding:.5rem}}
 
@@ -49,7 +49,6 @@
 /* Barra del portal en una sola fila en escritorio */
 @media(min-width:1000px){.portal-bar-inner{flex-wrap:nowrap}.portal-bar nav{flex:1;justify-content:center;flex-wrap:nowrap}.portal-bar nav a{padding:.4rem .55rem;white-space:nowrap}}
 /* AM-09: ejercicios en lista, uno por fila */
-.portal-v2[data-modo=adulto] .orientador label{flex:1 1 100%}
 /* Aviso de llamadas simuladas */
 .aviso-portal{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;max-width:min(92vw,520px);margin:0;padding:.9rem 1.2rem;border-radius:14px;background:var(--azul-oscuro);color:#fff;font-weight:700;box-shadow:0 10px 30px #1e293b40}
 .aviso-portal[hidden]{display:none}
@@ -63,26 +62,4 @@
 .portal-v2[data-acceso=adulto] .acceso-head,.portal-v2[data-acceso=cuidador] .acceso-head{display:none}
 .login-card[data-rol=adulto],.login-card[data-rol=cuidador]{max-width:400px;border-radius:28px;box-shadow:0 18px 40px #1e293b1f}
 .portal-v2[data-acceso=adulto] .volver-publico,.portal-v2[data-acceso=cuidador] .volver-publico{display:block;max-width:400px;margin:0 auto 1rem}
-.portal-v2[data-modo=adulto] main>section>.contenedor,
-.portal-v2[data-modo=cuidador] main>section>.contenedor{max-width:430px;width:calc(100% - 32px)}
-.portal-v2[data-modo=adulto] main,.portal-v2[data-modo=cuidador] main{background:#EEF2F7}
-.portal-v2[data-modo=adulto] main>section,.portal-v2[data-modo=cuidador] main>section{background:transparent}
-.portal-v2[data-modo=adulto] #mi-dia .pantalla{border-radius:28px;box-shadow:0 18px 40px #1e293b1a}
-.portal-v2[data-modo=cuidador] .app{border-radius:28px;font-size:.92rem;box-shadow:0 18px 40px #1e293b1f}
-.portal-v2[data-modo=cuidador] .app-cuerpo{padding:1rem}
-.portal-v2[data-modo=cuidador] .rejilla-2,.portal-v2[data-modo=cuidador] .rejilla-3{grid-template-columns:1fr}
-.portal-v2[data-modo=cuidador] .rejilla-2.compacta{grid-template-columns:1fr 1fr}
-.portal-v2[data-modo=cuidador] .bloque-cab .boton{width:100%}
-.portal-v2[data-modo=cuidador] .acciones-rapidas{grid-template-columns:1fr 1fr}
 /* Calendario en filas, como en celular */
-.portal-v2[data-modo=cuidador] .calendario{grid-template-columns:1fr}
-.portal-v2[data-modo=cuidador] .cal-dia{display:grid;grid-template-columns:3rem 2.2rem 2.6rem 1fr;align-items:center;gap:.3rem .5rem;padding:.5rem .8rem;text-align:left}
-.portal-v2[data-modo=cuidador] .cal-dia p,.portal-v2[data-modo=cuidador] .cal-dia .avatar{margin:0}
-.portal-v2[data-modo=cuidador] .cal-dia .cal-item,.portal-v2[data-modo=cuidador] .cal-dia .cal-turno{grid-column:4}
-.portal-v2[data-modo=cuidador] .lista-sos li{flex-wrap:wrap}
-.portal-v2[data-modo=cuidador] .lista-sos .boton{width:100%}
-.portal-v2[data-modo=cuidador] .medicamento{max-width:none}
-.portal-v2[data-modo=cuidador] #medicamentos .bitacora{max-width:none}
-.portal-v2[data-modo=adulto] .resultado,.portal-v2[data-modo=adulto] .cuestionario{max-width:none}
-.portal-v2[data-modo=adulto] .selector-tamano label{min-height:96px;padding:.6rem .3rem}
-.portal-v2[data-modo=adulto] .audio-instrucciones .boton,.portal-v2[data-modo=adulto] .acciones .boton{flex:1 1 100%}

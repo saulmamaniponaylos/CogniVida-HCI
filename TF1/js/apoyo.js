@@ -69,7 +69,7 @@ btnEnviar.addEventListener('click', () => {
 
 // Función de apoyo para reiniciar los textos del panel
 function restaurarPanelConfirmacion() {
-    mensajeApoyo.innerHTML = `¿Pedir ayuda a <strong>${cuidador}</strong> con la actividad <strong>${actividad}</strong>?`;
+    mensajeApoyo.innerHTML = `Le enviaremos una solicitud de apoyo general.`; // CAMBIO (versión final): texto del mockup AM-14
     mensajeApoyo.classList.remove('error');                     // CAMBIO
     accionesApoyo.classList.remove('oculto');
     chkSinConexion.parentElement.classList.remove('oculto');    // CAMBIO

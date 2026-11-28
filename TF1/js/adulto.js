@@ -17,7 +17,7 @@
     { id: 'memoria', hora: '09:00', nombre: 'Ejercicio de memoria', tipo: 'Ejercicio cognitivo', icono: 'cerebro',
       objetivo: 'Entrenar la memoria encontrando figuras iguales, sin límite de tiempo.',
       pasos: ['Observa la figura de ejemplo.', 'Busca una figura igual entre las opciones.', 'Toca la figura que elegiste.'],
-      enlace: '#orientador' },
+      enlace: '#orientador', ejercicio: 'memoria' },
     { id: 'lectura', hora: '11:00', nombre: 'Lectura breve', tipo: 'Actividad cotidiana', icono: 'libro',
       objetivo: 'Leer unos minutos para ejercitar el lenguaje y la concentración.',
       pasos: ['Elige una lectura que te guste.', 'Lee en voz alta durante 10 minutos.', 'Marca la actividad como completada.'],
@@ -29,7 +29,7 @@
     { id: 'atencion', hora: '15:00', nombre: 'Ejercicio de atención', tipo: 'Ejercicio cognitivo', icono: 'ojo',
       objetivo: 'Entrenar la atención y la orientación con preguntas sencillas.',
       pasos: ['Lee o escucha cada pregunta.', 'Elige la respuesta que creas correcta.', 'Presiona «Terminar» para ver tu resultado.'],
-      enlace: '#ejercicio' },
+      enlace: '#ejercicio', ejercicio: 'atencion' },
   ];
   // Hora en formato de 12 horas, como en los mockups
   const hora12 = h => { const [a, b] = h.split(':').map(Number); return ((a + 11) % 12 + 1) + ':' + String(b).padStart(2, '0') + (a < 12 ? ' a. m.' : ' p. m.'); };
@@ -81,7 +81,7 @@
 
   // HU-002: fecha actual completa en el saludo
   fechaHoy.textContent = DIAS[hoy.getDay()] + ' ' + hoy.getDate() + ' de ' +
-    hoy.toLocaleDateString('es-PE', { month: 'long' }).toLowerCase() + ' de ' + hoy.getFullYear();
+    hoy.toLocaleDateString('es-PE', { month: 'long' }).toLowerCase();   // CAMBIO (versión final): como el mockup AM-03
 
   // PASO 3. HU-003 + HU-006: lista de actividades de hoy, ordenadas por hora
   function pintarActividades() {
@@ -91,17 +91,17 @@
       .forEach(act => {
         const hecha = hechas.includes(act.id);
         const li = document.createElement('li');
-        li.className = 'actividad' + (hecha ? ' hecha' : '');
+        // CAMBIO (versión final): tarjeta igual al mockup AM-03. El registro de HU-006
+        // se hace al terminar la actividad (pantalla AM-07); el botón queda para lectores de pantalla.
+        li.className = 'm-caja m-act actividad' + (hecha ? ' hecha' : '');
         li.innerHTML =
-          '<div class="actividad-info"><span class="ficha-ico azul">' + ico(act.icono) + '</span><div>' +
-          '<p class="actividad-nombre">' + act.nombre + '</p>' +
-          '<p class="actividad-hora" data-hora="' + act.hora + '">Hora: ' + hora12(act.hora) + '</p></div></div>' +
-          '<p class="pildora actividad-estado ' + (hecha ? 'verde' : 'ambar') + '">' + ico(hecha ? 'check' : 'reloj') + ' ' + (hecha ? 'Completada' : 'Pendiente') + '</p>' +
-          '<div class="actividad-acciones">' +
-          '<button type="button" class="boton" data-ver="' + act.id + '">Ver actividad</button>' +
-          '<button type="button" class="boton neutro" data-hecha="' + act.id + '" aria-pressed="' + hecha + '">' +
-          (hecha ? 'Deshacer' : 'Marcar como completada') + '</button>' +
-          '</div>';
+          '<div class="m-act-cab"><span class="m-ficha azul">' + ico(act.icono) + '</span><div>' +
+          '<p class="m-act-nombre actividad-nombre">' + act.nombre + '</p>' +
+          '<p class="m-act-hora actividad-hora" data-hora="' + act.hora + '">Hora: ' + hora12(act.hora) + '</p></div></div>' +
+          '<p class="m-pildora actividad-estado ' + (hecha ? 'verde' : 'ambar') + '">' + ico(hecha ? 'check' : 'reloj') + ' ' + (hecha ? 'Completada' : 'Pendiente') + '</p>' +
+          '<button type="button" class="m-boton" data-ver="' + act.id + '">Ver actividad</button>' +
+          '<button type="button" class="solo-lector" data-hecha="' + act.id + '" aria-pressed="' + hecha + '">' +
+          (hecha ? 'Deshacer: ' : 'Marcar como completada: ') + act.nombre + '</button>';
         lista.appendChild(li);
       });
     const total = idsHoy.length;
@@ -142,13 +142,10 @@
       li.innerHTML = '<span class="num-paso" aria-hidden="true">' + (i + 1) + '</span><span>' + p + '</span>';
       detallePasos.appendChild(li);
     });
-    if (act.enlace) {
-      detalleComenzar.hidden = false;
-      detalleComenzar.setAttribute('href', act.enlace);
-      detalleComenzar.textContent = 'Comenzar';
-    } else {
-      detalleComenzar.hidden = true;
-    }
+    // CAMBIO (versión final): «Comenzar» siempre visible; movil.js decide a qué ejercicio ir (AM-06)
+    detalleComenzar.hidden = false;
+    detalleComenzar.dataset.actividad = act.id;
+    detalleComenzar.textContent = 'Comenzar';
     if (!sinFoco) { if (window.CogniPortal) window.CogniPortal.ir('detalle-actividad'); else detalle.focus(); }
   }
 
@@ -184,10 +181,10 @@
     }
     ids.map(actividadPorId).sort((a, b) => a.hora.localeCompare(b.hora)).forEach(act => {
       const li = document.createElement('li');
-      li.className = 'actividad';
-      li.innerHTML = '<div class="actividad-info"><span class="ficha-ico azul">' + ico(act.icono) + '</span><div>' +
-        '<p class="actividad-nombre">' + act.nombre + '</p><p class="actividad-hora">' + hora12(act.hora) + '</p></div></div>' +
-        '<div class="actividad-acciones"><button type="button" class="boton" data-ver="' + act.id + '">Ver actividad</button></div>';
+      li.className = 'm-caja m-act actividad';
+      li.innerHTML = '<div class="m-act-cab"><span class="m-ficha azul">' + ico(act.icono) + '</span><div>' +
+        '<p class="m-act-nombre actividad-nombre">' + act.nombre + '</p><p class="m-act-hora">' + hora12(act.hora) + '</p></div></div>' +
+        '<button type="button" class="m-boton" data-ver="' + act.id + '">Ver actividad</button>';
       rutinaDia.appendChild(li);
     });
   }
@@ -220,7 +217,7 @@
       dias.push({ nombre: i === 0 ? 'Hoy' : LETRAS[dia], pct: pct, hoy: i === 0 });
       const col = document.createElement('div');
       col.className = 'dia-barra' + (i === 0 ? ' hoy' : '');
-      col.innerHTML = '<div class="barra-pista"><div class="barra-valor' + (pct ? '' : ' cero') + '" style="height:' + pct + '%"></div></div><p class="barra-etq">' + (i === 0 ? 'Hoy' : LETRAS[dia]) + '</p>';
+      col.innerHTML = '<div class="barra-pista"><div class="barra-valor' + (pct ? '' : ' cero') + '" style="height:' + pct + '%"></div></div><p class="barra-etq">' + LETRAS[dia] + '</p>';
       barras.appendChild(col);
     }
     let porHacer = 0;                                       // resto de la semana, hasta el domingo
@@ -231,9 +228,36 @@
     window.cognividaSemana = dias;      // lo usa el gráfico del panel del cuidador (HU-018)
     barras.setAttribute('aria-label', 'Actividades completadas en los últimos 7 días: ' + sumaHechas + ' de ' + sumaTotal + '.');
     const pctSemana = sumaTotal ? Math.round((sumaHechas / sumaTotal) * 100) : 0;
-    mensajeProgreso.textContent = (pctSemana >= 60 ? '¡Vas muy bien esta semana!' : '¡Cada actividad cuenta, sigue así!') +
-      ' Completaste ' + sumaHechas + ' de ' + sumaTotal + '.';
+    // CAMBIO (versión final): el mockup AM-12 muestra solo el mensaje; la cifra queda para lectores de pantalla
+    mensajeProgreso.innerHTML = (pctSemana >= 60 ? '¡Vas muy bien esta semana!' : '¡Cada actividad cuenta, sigue así!') +
+      '<span class="solo-lector"> Completaste ' + sumaHechas + ' de ' + sumaTotal + '.</span>';
+    // CAMBIO (versión final): barras de lunes a domingo de la semana actual, como el mockup AM-12
+    barras.innerHTML = '';
+    const lunes = new Date(hoy); lunes.setDate(hoy.getDate() - ((hoy.getDay() + 6) % 7));
+    ['L', 'M', 'X', 'J', 'V', 'S', 'D'].forEach((letra, k) => {
+      const f = new Date(lunes); f.setDate(lunes.getDate() + k);
+      const dia = f.getDay(), esHoy = isoLocal(f) === isoLocal(hoy), futuro = f > hoy && !esHoy;
+      const totalDia = esHoy ? idsHoy.length : RUTINA[dia].length;
+      const hechasDia = futuro ? 0 : esHoy ? hechas.length : Math.round(totalDia * EJEMPLO_SEMANA[k]);
+      const pct = totalDia ? Math.round(hechasDia / totalDia * 100) : 0;
+      const col = document.createElement('div');
+      col.className = 'dia-barra' + (esHoy ? ' hoy' : '');
+      col.innerHTML = '<div class="barra-pista"><div class="barra-valor' + (pct ? '' : ' cero') + '" style="height:' + pct + '%"></div></div><p class="barra-etq">' + letra + '</p>';
+      barras.appendChild(col);
+    });
   }
+
+  // CAMBIO (versión final): funciones que usa movil.js (banner, «Comenzar» y AM-07)
+  window.CogniAdulto = {
+    actividad: id => actividadPorId(id),
+    verDetalle: id => { const a = actividadPorId(id); if (a) mostrarDetalle(a, true); },
+    marcar: id => {
+      if (!idsHoy.includes(id) || hechas.includes(id)) return;
+      hechas = hechas.concat(id);
+      guardarHechas(hechas);
+      pintarActividades();
+    },
+  };
 
   pintarChips();
   pintarActividades();

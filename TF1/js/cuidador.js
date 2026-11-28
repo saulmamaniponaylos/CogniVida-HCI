@@ -32,7 +32,10 @@
       { actividad: 'Hidratación y caminata ligera', hora: '10:00', dias: [0, 2, 4] },
       { actividad: 'Almuerzo saludable', hora: '13:30', dias: [0, 1, 2, 3, 4] },
     ],
-    citas: [],
+    citas: [(function () {   // ejemplo del mockup: teleconsulta geriátrica de mañana
+      const f = new Date(); f.setDate(f.getDate() + 1);
+      return { fecha: f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2, '0') + '-' + String(f.getDate()).padStart(2, '0'), hora: '16:30', especialidad: 'Geriatría RIS Lima', modalidad: 'Teleconsulta', medico: 'Con Dr. Ricardo Galleno · evaluación mensual' };
+    })()],
   };
 
   // Utilidad: mensaje de estado bajo un formulario
@@ -97,14 +100,14 @@
     const vacio = listaSolicitudes.querySelector('.vacio');
     if (vacio) vacio.remove();
     const li = document.createElement('li');
+    // CAMBIO (versión final): tarjeta roja del mockup «Dashboard de Inicio»
     li.className = 'solicitud';
-    li.innerHTML = '<div class="solicitud-cab"><span class="ficha-ico">' + ico('mano') + '</span><div class="solicitud-txt">' +
-      '<p class="solicitud-rotulo">SOLICITUD DE APOYO <span>' + (detalle.hace || horaActual()) + '</span></p>' +
-      '<p class="solicitud-titulo">Elena solicita asistencia</p>' +
-      '<p>Tiene dudas con el ejercicio «' + detalle.actividad + '».</p>' +
-      '<p class="estado-solicitud estado-pendiente">Pendiente de atención</p></div></div>' +
-      '<div class="solicitud-acc"><button type="button" class="boton" data-atender>' + ico('check') + ' Atender solicitud</button>' +
-      '<a class="boton neutro" href="tel:+51987654321">' + ico('telefono') + ' Llamar a tablet</a></div>';
+    li.innerHTML = '<p class="cu-alerta-rotulo"><span class="cu-alerta-ico">' + ico('sirena') + '</span>ALERTA PRIORITARIA RIS <span class="cu-hace">' + (detalle.hace || 'Ahora, ' + horaActual()) + '</span></p>' +
+      '<p class="solicitud-titulo">¡Elena solicita asistencia!</p>' +
+      '<p class="solicitud-detalle">Tiene dudas con el ejercicio de estimulación «' + detalle.actividad + '».</p>' +
+      '<p class="estado-solicitud estado-pendiente">Pendiente de atención</p>' +
+      '<div class="solicitud-acc"><button type="button" class="m-boton azul-osc" data-atender>' + ico('mano') + ' Atender solicitud</button>' +
+      '<a class="m-boton blanco" href="tel:+51987654321">' + ico('telefono') + ' Llamar a Tablet</a></div>';
     listaSolicitudes.prepend(li);
     contarAvisos();
   }
@@ -130,9 +133,10 @@
     const li = document.createElement('li');
     const emergencia = telefono.length < 9;
     if (emergencia) li.className = 'emergencia';
-    li.innerHTML = '<span class="orden">' + (listaSos.children.length + 1) + '</span><span class="crece"><strong>' + nombre + '</strong><small>' +
-      (emergencia ? '' : telefono.replace(/(\d{3})(?=\d)/g, '$1 ') + ' · ') + relacion + '</small></span>' +
-      '<a class="boton secundario boton-sm" href="tel:' + (emergencia ? '' : '+51') + telefono + '">' + ico('telefono') + ' Llamar</a>';
+    // CAMBIO (versión final): fila del mockup «Botones SOS en la Tablet»
+    li.innerHTML = '<span class="orden">' + (listaSos.children.length + 1) + '</span><span class="cu-sos-av" aria-hidden="true">' + nombre.charAt(0) + '</span><span class="crece"><strong>' + nombre + '</strong><small>' +
+      (emergencia ? '' : '+51 ' + telefono.replace(/(\d{3})(?=\d)/g, '$1 ') + ' · ') + relacion + '</small></span>' +
+      '<a class="cu-llamar" href="tel:' + (emergencia ? '' : '+51') + telefono + '" aria-label="Llamar a ' + nombre + '">' + ico('telefono') + '</a>';
     listaSos.appendChild(li);
   }
   agregarContacto('Diego Martínez (tú)', 'Llamada directa', '987654321');
@@ -160,10 +164,15 @@
     listaRec.innerHTML = '';
     estado.recordatorios.slice().sort((a, b) => a.hora.localeCompare(b.hora)).forEach(r => {
       const li = document.createElement('li');
-      li.innerHTML = '<span class="ficha-ico azul">' + ico(/Medica/.test(r.actividad) ? 'pastilla' : /memoria/i.test(r.actividad) ? 'cerebro' : /Llamar/.test(r.actividad) ? 'telefono' : /Almuerzo/.test(r.actividad) ? 'cubiertos' : 'caminar') + '</span>' +
-        '<span class="crece"><small>' + r.hora + ' hrs</small><strong>' + r.actividad + '</strong><small>' + (r.dias.length === 7 ? 'Todos los días' : r.dias.map(d => DIAS[d]).join(' ')) + '</small></span>';
+      // CAMBIO (versión final): tarjeta del mockup «Calendario y Rutinas»
+      li.className = 'm-caja cu-rutina';
+      li.innerHTML = '<span class="m-ficha verde">' + ico(/Medica/.test(r.actividad) ? 'pastilla' : /memoria/i.test(r.actividad) ? 'cerebro' : /Llamar/.test(r.actividad) ? 'telefono' : /Almuerzo/.test(r.actividad) ? 'cubiertos' : 'caminar') + '</span>' +
+        '<span class="crece"><small>' + r.hora + ' hrs</small><strong>' + r.actividad + '</strong><small>' + (r.dias.length === 7 ? 'Todos los días' : r.dias.map(d => DIAS[d]).join(' ')) + '</small></span>' +
+        '<button type="button" class="cu-check" aria-pressed="false" aria-label="Marcar como realizado: ' + r.actividad + '">' + ico('check') + '</button>';
       listaRec.appendChild(li);
     });
+    const num = document.querySelector('#num-rutinas');
+    if (num) num.textContent = estado.recordatorios.length + ' tareas';
   }
   formRec.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -220,8 +229,10 @@
     estado.citas.slice().sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora)).forEach(c => {
       const li = document.createElement('li');
       const fecha = new Date(c.fecha + 'T00:00').toLocaleDateString('es-PE', { weekday: 'short', day: 'numeric', month: 'short' });
-      li.innerHTML = '<span class="ficha-ico azul">' + ico(c.modalidad === 'Teleconsulta' ? 'video' : 'estetoscopio') + '</span><span class="crece"><small>' + fecha + ' · ' + c.hora + ' hrs</small><strong>' + c.especialidad + '</strong><small>' + c.modalidad + '</small>' +
-        (c.modalidad === 'Teleconsulta' ? '<a class="boton boton-sm" href="#cuidador" data-tele>' + ico('video') + ' Unirse a la teleconsulta</a>' : '') + '</span>';
+      // CAMBIO (versión final): tarjeta del mockup (teleconsulta RIS)
+      li.className = 'm-caja cu-rutina cita';
+      li.innerHTML = '<span class="m-ficha azul">' + ico(c.modalidad === 'Teleconsulta' ? 'video' : 'estetoscopio') + '</span><span class="crece"><small>' + fecha + ' · ' + c.hora + ' hrs</small><strong>' + (c.modalidad === 'Teleconsulta' ? 'Teleconsulta ' : 'Cita de ') + c.especialidad + '</strong><small>' + (c.medico || c.modalidad) + '</small>' +
+        (c.modalidad === 'Teleconsulta' ? '<a class="m-boton chico" href="#cuidador-rutinas" data-tele>' + ico('video') + ' Unirse a Teleconsulta</a>' : '') + '</span>';
       listaCitas.appendChild(li);
     });
   }
@@ -281,11 +292,13 @@
       const col = document.createElement('div');
       col.className = 'cal-dia' + (iso === hoyISO ? ' hoy' : '');
       const t = estado.turnos[i];
-      let html = '<p class="cal-titulo">' + d.toUpperCase() + '</p><p class="cal-num">' + String(fecha.getDate()).padStart(2, '0') + '</p>' +
+      // CAMBIO (versión final): franja semanal del mockup; turno y eventos quedan para lectores de pantalla
+      let html = '<p class="cal-titulo">' + d.replace('.', '').toUpperCase() + '</p><p class="cal-num">' + String(fecha.getDate()).padStart(2, '0') + '</p>' +
+        (iso === hoyISO ? '<small>HOY</small>' : '') +
         '<span class="avatar t-' + (t ? t.toLowerCase() : 'libre') + '" aria-hidden="true">' + (t ? t[0] : '?') + '</span>' +
-        '<p class="cal-turno' + (t ? '' : ' libre') + '">' + (t || 'Sin responsable') + '</p>';
-      estado.recordatorios.filter(r => r.dias.includes(i)).sort((a, b) => a.hora.localeCompare(b.hora)).forEach(r => { html += '<p class="cal-item">' + r.hora + ' ' + r.actividad + '</p>'; });
-      estado.citas.filter(c => c.fecha === iso).forEach(c => { html += '<p class="cal-item cal-cita">' + c.hora + ' ' + c.especialidad + '</p>'; });
+        '<p class="cal-turno solo-lector' + (t ? '' : ' libre') + '">' + (t || 'Sin responsable') + '</p>';
+      estado.recordatorios.filter(r => r.dias.includes(i)).sort((a, b) => a.hora.localeCompare(b.hora)).forEach(r => { html += '<p class="cal-item solo-lector">' + r.hora + ' ' + r.actividad + '</p>'; });
+      estado.citas.filter(c => c.fecha === iso).forEach(c => { html += '<p class="cal-item cal-cita solo-lector">' + c.hora + ' ' + c.especialidad + '</p>'; });
       if (iso === hoyISO) document.querySelector('#turno-hoy-nombre').textContent = t || 'sin responsable';
       col.innerHTML = html;
       calendario.appendChild(col);
@@ -298,7 +311,7 @@
     const f = new Date(l);
     f.setDate(l.getDate() + 6);
     const largo = d => d.toLocaleDateString('es-PE', { day: 'numeric', month: 'long' });
-    document.querySelector('#cal-rango').textContent = 'Semana del ' + largo(l) + ' al ' + largo(f) + ' de ' + f.getFullYear();
+    document.querySelector('#cal-rango').textContent = 'Semana del ' + largo(l) + ' al ' + largo(f) + ', ' + f.getFullYear();
   })();
   pintarRecordatorios();
   pintarCitas();
